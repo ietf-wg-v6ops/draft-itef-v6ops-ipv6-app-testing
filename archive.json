@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-11-26T06:51:45.529480+00:00",
+  "timestamp": "2026-11-29T05:38:26.372493+00:00",
   "repo": "ietf-wg-v6ops/draft-itef-v6ops-ipv6-app-testing",
   "labels": [
     {
@@ -368,16 +368,24 @@
       "id": "I_kwDOQpLumc8AAAABfyazWA",
       "title": "Decide whether to move Section 5 to appendix",
       "url": "https://github.com/ietf-wg-v6ops/draft-itef-v6ops-ipv6-app-testing/issues/45",
-      "state": "OPEN",
+      "state": "CLOSED",
       "author": "philsbln",
       "authorAssociation": "COLLABORATOR",
       "assignees": [],
       "labels": [],
       "body": "",
       "createdAt": "2026-11-16T18:44:47Z",
-      "updatedAt": "2026-11-16T18:44:47Z",
-      "closedAt": null,
-      "comments": []
+      "updatedAt": "2026-11-27T12:17:29Z",
+      "closedAt": "2026-11-27T12:17:29Z",
+      "comments": [
+        {
+          "author": "philsbln",
+          "authorAssociation": "COLLABORATOR",
+          "body": "Closed with #49 ",
+          "createdAt": "2026-11-27T12:17:29Z",
+          "updatedAt": "2026-11-27T12:17:29Z"
+        }
+      ]
     }
   ],
   "pulls": [
@@ -2420,24 +2428,26 @@
       "id": "PR_kwDOQpLumc8AAAABRqFU_A",
       "title": "Address issues raised in Carsten Bormann's ARTART review",
       "url": "https://github.com/ietf-wg-v6ops/draft-itef-v6ops-ipv6-app-testing/pull/48",
-      "state": "OPEN",
+      "state": "MERGED",
       "author": "philsbln",
       "authorAssociation": "COLLABORATOR",
       "assignees": [],
       "labels": [],
       "body": "",
       "createdAt": "2026-11-24T20:38:42Z",
-      "updatedAt": "2026-11-25T12:44:04Z",
+      "updatedAt": "2026-11-26T12:41:56Z",
       "baseRepository": "ietf-wg-v6ops/draft-itef-v6ops-ipv6-app-testing",
       "baseRefName": "main",
       "baseRefOid": "cdfd1c03b7035ba121d4ca45522d8e0bdfa22b4a",
       "headRepository": "ietf-wg-v6ops/draft-itef-v6ops-ipv6-app-testing",
       "headRefName": "artart-review-fixes",
       "headRefOid": "e59a51d17908d6c3224a58ff83b4b2ae02b7c803",
-      "closedAt": null,
-      "mergedAt": null,
-      "mergedBy": null,
-      "mergeCommit": null,
+      "closedAt": "2026-11-26T12:41:56Z",
+      "mergedAt": "2026-11-26T12:41:56Z",
+      "mergedBy": "philsbln",
+      "mergeCommit": {
+        "oid": "5838027ca17644bedcda923352d6e4b82a3c07d6"
+      },
       "comments": [],
       "reviews": [
         {
@@ -2647,6 +2657,323 @@
           "body": "",
           "createdAt": "2026-11-25T12:44:04Z",
           "updatedAt": "2026-11-25T12:44:04Z",
+          "comments": []
+        }
+      ]
+    },
+    {
+      "number": 49,
+      "id": "PR_kwDOQpLumc8AAAABSUnsqQ",
+      "title": "Addressed issues from Tim Wicinski's DNSDIR review",
+      "url": "https://github.com/ietf-wg-v6ops/draft-itef-v6ops-ipv6-app-testing/pull/49",
+      "state": "MERGED",
+      "author": "philsbln",
+      "authorAssociation": "COLLABORATOR",
+      "assignees": [],
+      "labels": [],
+      "body": "This also moves contemporary parts of Section 5.3 to appendix B",
+      "createdAt": "2026-11-27T09:48:15Z",
+      "updatedAt": "2026-11-27T11:29:26Z",
+      "baseRepository": "ietf-wg-v6ops/draft-itef-v6ops-ipv6-app-testing",
+      "baseRefName": "main",
+      "baseRefOid": "5838027ca17644bedcda923352d6e4b82a3c07d6",
+      "headRepository": "ietf-wg-v6ops/draft-itef-v6ops-ipv6-app-testing",
+      "headRefName": "dnsdir-review-fixes",
+      "headRefOid": "6068edc83aed79f1a8ae9628652e595b10dc15dc",
+      "closedAt": "2026-11-27T11:29:26Z",
+      "mergedAt": "2026-11-27T11:29:26Z",
+      "mergedBy": "philsbln",
+      "mergeCommit": {
+        "oid": "4e91cc438d8fea0e78857bec6e075ca235c739ea"
+      },
+      "comments": [],
+      "reviews": [
+        {
+          "id": "PRR_kwDOQpLumc8AAAABasYmkQ",
+          "commit": {
+            "abbreviatedOid": "3216097"
+          },
+          "author": "boucadair",
+          "authorAssociation": "CONTRIBUTOR",
+          "state": "CHANGES_REQUESTED",
+          "body": "",
+          "createdAt": "2026-11-27T09:53:54Z",
+          "updatedAt": "2026-11-27T10:08:59Z",
+          "comments": [
+            {
+              "originalPosition": 13,
+              "body": "```suggestion\nThis document provides guidance for application developers and Software-as-a-Service (SaaS) providers on how to approach testing for IPv4-only, Dual-stack (IPv4+IPv6), and IPv6-only scenarios, including \"IPv6-only-strict\" scenarios without any connectivity towards any relevant IPv4 endpoint.\n```",
+              "createdAt": "2026-11-27T09:53:54Z",
+              "updatedAt": "2026-11-27T10:08:59Z"
+            },
+            {
+              "originalPosition": 62,
+              "body": "```suggestion\nFor the IPv6-only data center case, where servers may be exposed to the IPv4-only Internet using NAT46 (e.g., {{?RFC7755}}), the case marked as IPv6-only-DC in {{scn_combinations}} SHOULD also be considered. This case MAY be omitted for deployments targeting IPv6-only clients.\n```",
+              "createdAt": "2026-11-27T09:58:03Z",
+              "updatedAt": "2026-11-27T10:08:59Z"
+            },
+            {
+              "originalPosition": 62,
+              "body": "as there is no formal NAT46 spec and that one is an example",
+              "createdAt": "2026-11-27T09:58:28Z",
+              "updatedAt": "2026-11-27T10:08:59Z"
+            },
+            {
+              "originalPosition": 81,
+              "body": "```suggestion\nAlso, HTTPS and SVCB resource records {{?RFC9460}} may contain false or stale `ipv4hint` and `ipv6hint` values.\n```",
+              "createdAt": "2026-11-27T09:59:55Z",
+              "updatedAt": "2026-11-27T10:08:59Z"
+            },
+            {
+              "originalPosition": 84,
+              "body": "```suggestion\nTesting with IPv4-only and IPv6-only-strict clients SHOULD be conducted to reveal this failure mode in deployments. If no such tests were conducted, failures may be observed during operations; troubleshooting and root cause analysis may be complicated.\n```",
+              "createdAt": "2026-11-27T10:03:33Z",
+              "updatedAt": "2026-11-27T10:08:59Z"
+            },
+            {
+              "originalPosition": 4,
+              "body": "I don't think this is a good idea to include HEv3 as normative at this stage.\n\nWe can mention that HEv3 is under dev and can be considered if available, bit no normative dependency please.\n\n",
+              "createdAt": "2026-11-27T10:05:36Z",
+              "updatedAt": "2026-11-27T10:08:59Z"
+            },
+            {
+              "originalPosition": 90,
+              "body": "```suggestion\n```",
+              "createdAt": "2026-11-27T10:06:13Z",
+              "updatedAt": "2026-11-27T10:08:59Z"
+            },
+            {
+              "originalPosition": 96,
+              "body": "```suggestion\nlocal IPv6 address synthesis (e.g., as part of a Happy Eyeballs v2 {{RFC8305}} implementation).\n```",
+              "createdAt": "2026-11-27T10:06:40Z",
+              "updatedAt": "2026-11-27T10:08:59Z"
+            }
+          ]
+        },
+        {
+          "id": "PRR_kwDOQpLumc8AAAABasyvIw",
+          "commit": {
+            "abbreviatedOid": "3216097"
+          },
+          "author": "philsbln",
+          "authorAssociation": "COLLABORATOR",
+          "state": "COMMENTED",
+          "body": "",
+          "createdAt": "2026-11-27T10:30:46Z",
+          "updatedAt": "2026-11-27T10:30:46Z",
+          "comments": [
+            {
+              "originalPosition": 90,
+              "body": "Can we go with a lower-case \"should consider testing\" and make HEv3 a informative reference?",
+              "createdAt": "2026-11-27T10:30:46Z",
+              "updatedAt": "2026-11-27T10:30:46Z"
+            }
+          ]
+        },
+        {
+          "id": "PRR_kwDOQpLumc8AAAABas_stg",
+          "commit": {
+            "abbreviatedOid": "3216097"
+          },
+          "author": "boucadair",
+          "authorAssociation": "CONTRIBUTOR",
+          "state": "COMMENTED",
+          "body": "",
+          "createdAt": "2026-11-27T10:47:43Z",
+          "updatedAt": "2026-11-27T10:47:43Z",
+          "comments": [
+            {
+              "originalPosition": 90,
+              "body": "What about:\r\n\r\n\"Note that Happy Eyeballs v3 {{?HEv3}} includes support for for SVCB/HTTPS resource  records. Tests might be considered with HEv3 to assess whether false/stale `ipv4hint` and `ipv6hint` values in HTTPS and SVCB records are gracefully handled.\"",
+              "createdAt": "2026-11-27T10:47:43Z",
+              "updatedAt": "2026-11-27T10:48:17Z"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 50,
+      "id": "PR_kwDOQpLumc8AAAABSU-AKQ",
+      "title": "IPv6-only server case",
+      "url": "https://github.com/ietf-wg-v6ops/draft-itef-v6ops-ipv6-app-testing/pull/50",
+      "state": "MERGED",
+      "author": "boucadair",
+      "authorAssociation": "CONTRIBUTOR",
+      "assignees": [],
+      "labels": [],
+      "body": "The communication is from a IPv4-only client to an IPv6-only server.  The translation is done by a NAT46, not a NAT64",
+      "createdAt": "2026-11-27T10:15:49Z",
+      "updatedAt": "2026-11-27T11:32:58Z",
+      "baseRepository": "ietf-wg-v6ops/draft-itef-v6ops-ipv6-app-testing",
+      "baseRefName": "main",
+      "baseRefOid": "5838027ca17644bedcda923352d6e4b82a3c07d6",
+      "headRepository": "ietf-wg-v6ops/draft-itef-v6ops-ipv6-app-testing",
+      "headRefName": "boucadair-patch-4",
+      "headRefOid": "163de8c45b3791627fe5bb8673e7d8ff4f8cfddb",
+      "closedAt": "2026-11-27T11:32:58Z",
+      "mergedAt": "2026-11-27T11:32:58Z",
+      "mergedBy": "philsbln",
+      "mergeCommit": {
+        "oid": "17cbacb0ddffa8230ed5913439fecf5eb41592ee"
+      },
+      "comments": [],
+      "reviews": [
+        {
+          "id": "PRR_kwDOQpLumc8AAAABas-auA",
+          "commit": {
+            "abbreviatedOid": "ad7532e"
+          },
+          "author": "philsbln",
+          "authorAssociation": "COLLABORATOR",
+          "state": "COMMENTED",
+          "body": "",
+          "createdAt": "2026-11-27T10:46:21Z",
+          "updatedAt": "2026-11-27T10:46:22Z",
+          "comments": [
+            {
+              "originalPosition": 5,
+              "body": "Do we need to mention this case also in the Base connectivity scenarios above?",
+              "createdAt": "2026-11-27T10:46:21Z",
+              "updatedAt": "2026-11-27T10:46:22Z"
+            }
+          ]
+        },
+        {
+          "id": "PRR_kwDOQpLumc8AAAABatDkTA",
+          "commit": {
+            "abbreviatedOid": "ad7532e"
+          },
+          "author": "boucadair",
+          "authorAssociation": "CONTRIBUTOR",
+          "state": "COMMENTED",
+          "body": "",
+          "createdAt": "2026-11-27T10:52:49Z",
+          "updatedAt": "2026-11-27T10:52:49Z",
+          "comments": [
+            {
+              "originalPosition": 5,
+              "body": "Maybe add a note under \"IPv6-only with NAT64\" to say that this is drawn from a client perspective and that for servers this is \"IPv6-only with NAT46\"",
+              "createdAt": "2026-11-27T10:52:49Z",
+              "updatedAt": "2026-11-27T10:52:49Z"
+            }
+          ]
+        },
+        {
+          "id": "PRR_kwDOQpLumc8AAAABate0Mg",
+          "commit": {
+            "abbreviatedOid": "163de8c"
+          },
+          "author": "philsbln",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-11-27T11:32:12Z",
+          "updatedAt": "2026-11-27T11:32:12Z",
+          "comments": []
+        }
+      ]
+    },
+    {
+      "number": 51,
+      "id": "PR_kwDOQpLumc8AAAABSVhz7Q",
+      "title": "Update RFC6146-bis classification",
+      "url": "https://github.com/ietf-wg-v6ops/draft-itef-v6ops-ipv6-app-testing/pull/51",
+      "state": "MERGED",
+      "author": "boucadair",
+      "authorAssociation": "CONTRIBUTOR",
+      "assignees": [],
+      "labels": [],
+      "body": "RFC6146-bis is needed to understand all the claims about NAT64 in the doc (there are plenty).\n\nRFC6146-bis is already normative for IPV6-ONLY which is in turn normative for this one.",
+      "createdAt": "2026-11-27T11:00:35Z",
+      "updatedAt": "2026-11-27T11:35:43Z",
+      "baseRepository": "ietf-wg-v6ops/draft-itef-v6ops-ipv6-app-testing",
+      "baseRefName": "main",
+      "baseRefOid": "5838027ca17644bedcda923352d6e4b82a3c07d6",
+      "headRepository": "ietf-wg-v6ops/draft-itef-v6ops-ipv6-app-testing",
+      "headRefName": "boucadair-patch-5",
+      "headRefOid": "243606d170e5ea9e004511d6fa3f7435bb780d93",
+      "closedAt": "2026-11-27T11:35:43Z",
+      "mergedAt": "2026-11-27T11:35:43Z",
+      "mergedBy": "philsbln",
+      "mergeCommit": {
+        "oid": "b291ab966e3d9af2ec8417635b91e8f21ce6d04d"
+      },
+      "comments": [],
+      "reviews": [
+        {
+          "id": "PRR_kwDOQpLumc8AAAABatJkuQ",
+          "commit": {
+            "abbreviatedOid": "7cb6eeb"
+          },
+          "author": "github-actions",
+          "authorAssociation": "NONE",
+          "state": "COMMENTED",
+          "body": "",
+          "createdAt": "2026-11-27T11:01:03Z",
+          "updatedAt": "2026-11-27T11:01:03Z",
+          "comments": [
+            {
+              "originalPosition": 4,
+              "body": "````suggestion\n  RFC6146-bis: I-D.ietf-v6ops-rfc6146-bis\n````",
+              "createdAt": "2026-11-27T11:01:03Z",
+              "updatedAt": "2026-11-27T11:01:03Z"
+            }
+          ]
+        },
+        {
+          "id": "PRR_kwDOQpLumc8AAAABatguOA",
+          "commit": {
+            "abbreviatedOid": "243606d"
+          },
+          "author": "philsbln",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "LGTM",
+          "createdAt": "2026-11-27T11:35:12Z",
+          "updatedAt": "2026-11-27T11:35:12Z",
+          "comments": []
+        }
+      ]
+    },
+    {
+      "number": 52,
+      "id": "PR_kwDOQpLumc8AAAABSWf8Og",
+      "title": "nits",
+      "url": "https://github.com/ietf-wg-v6ops/draft-itef-v6ops-ipv6-app-testing/pull/52",
+      "state": "MERGED",
+      "author": "boucadair",
+      "authorAssociation": "CONTRIBUTOR",
+      "assignees": [],
+      "labels": [],
+      "body": "",
+      "createdAt": "2026-11-27T12:20:23Z",
+      "updatedAt": "2026-11-27T12:37:18Z",
+      "baseRepository": "ietf-wg-v6ops/draft-itef-v6ops-ipv6-app-testing",
+      "baseRefName": "main",
+      "baseRefOid": "4695ce2d3be657bc3ba81873ca1de89534b4f490",
+      "headRepository": "ietf-wg-v6ops/draft-itef-v6ops-ipv6-app-testing",
+      "headRefName": "boucadair-patch-6",
+      "headRefOid": "58943e8f020a1016bed4030ee98d6137ef02daca",
+      "closedAt": "2026-11-27T12:37:18Z",
+      "mergedAt": "2026-11-27T12:37:18Z",
+      "mergedBy": "philsbln",
+      "mergeCommit": {
+        "oid": "572b8fa87ebb1dcec9c61b3a63de91edde1c3906"
+      },
+      "comments": [],
+      "reviews": [
+        {
+          "id": "PRR_kwDOQpLumc8AAAABauM7AA",
+          "commit": {
+            "abbreviatedOid": "58943e8"
+          },
+          "author": "philsbln",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-11-27T12:37:07Z",
+          "updatedAt": "2026-11-27T12:37:07Z",
           "comments": []
         }
       ]
