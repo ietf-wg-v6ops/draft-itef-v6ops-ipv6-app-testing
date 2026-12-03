@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-11-29T05:38:26.372493+00:00",
+  "timestamp": "2026-12-03T23:45:57.152770+00:00",
   "repo": "ietf-wg-v6ops/draft-itef-v6ops-ipv6-app-testing",
   "labels": [
     {
@@ -2974,6 +2974,46 @@
           "body": "",
           "createdAt": "2026-11-27T12:37:07Z",
           "updatedAt": "2026-11-27T12:37:07Z",
+          "comments": []
+        }
+      ]
+    },
+    {
+      "number": 53,
+      "id": "PR_kwDOQpLumc8AAAABT611BQ",
+      "title": "Addressed underline/emph nits raised by Miek Gieben",
+      "url": "https://github.com/ietf-wg-v6ops/draft-itef-v6ops-ipv6-app-testing/pull/53",
+      "state": "OPEN",
+      "author": "philsbln",
+      "authorAssociation": "COLLABORATOR",
+      "assignees": [],
+      "labels": [],
+      "body": "",
+      "createdAt": "2026-12-03T17:38:05Z",
+      "updatedAt": "2026-12-03T18:10:32Z",
+      "baseRepository": "ietf-wg-v6ops/draft-itef-v6ops-ipv6-app-testing",
+      "baseRefName": "main",
+      "baseRefOid": "572b8fa87ebb1dcec9c61b3a63de91edde1c3906",
+      "headRepository": "ietf-wg-v6ops/draft-itef-v6ops-ipv6-app-testing",
+      "headRefName": "nits-miek-gieben",
+      "headRefOid": "220acbb9b1558efed1fa5b2e7f3e848ccda2b597",
+      "closedAt": null,
+      "mergedAt": null,
+      "mergedBy": null,
+      "mergeCommit": null,
+      "comments": [],
+      "reviews": [
+        {
+          "id": "PRR_kwDOQpLumc8AAAABcBmcIQ",
+          "commit": {
+            "abbreviatedOid": "220acbb"
+          },
+          "author": "boucadair",
+          "authorAssociation": "CONTRIBUTOR",
+          "state": "CHANGES_REQUESTED",
+          "body": "I would not cite {{V6MOPS}} here as this is about terminology + these terms are \"grabbed\" from draft-ietf-v6ops-ipv6-only. \n\nV6MOPS is already cited under that entry in V6ONLY:\n\n   \"IPv6-Mostly\" is similar to Dual-Stack, with two additional key\n   elements that allow an endpoint to act as IPv6-Only.  Those elements\n   are a stateful NAT64 [I-D.ietf-v6ops-rfc6146-bis] and an\n   infrastructure such as DHCPv4 [RFC2131] operating Option 108\n   [RFC8925].  Optionally, there may be also a DNS64 function [RFC6147].\n   In doing so, in a Dual-Stack network scope, a mix of IPv4-Only, Dual-\n   Stack or IPv6-Only endpoints are supported, depending on the\n   endpoint's capabilities or configuration.  IPv6-Mostly can be seen as\n   a solution to provide IPv4 support on demand.  Refer to\n   [I-D.ietf-v6ops-6mops] for more architectural details.\n",
+          "createdAt": "2026-12-03T18:10:32Z",
+          "updatedAt": "2026-12-03T18:10:32Z",
           "comments": []
         }
       ]
