@@ -164,12 +164,12 @@ IPv4-only:
 
 Dual-stack:
 : A node or application that has native connectivity towards all endpoints relevant for the test scenario using IPv4 as well as using IPv6.
-: This case covers the *Dual-stack* and *IPv6-mostly (for clients not supporting DHCP Option 108 {{?RFC8925}})* cases in {{IPv6-ONLY}} and
+: This case covers the *Dual-stack* and *IPv6-mostly* (for clients not supporting DHCP Option 108 {{?RFC8925}}) cases in {{IPv6-ONLY}} and
 narrows it down by defining the scope as test-relevant endpoints.
 
 IPv6-only with NAT64:
 : A node or application that has native connectivity towards all endpoints relevant for the test scenario using IPv6 and connectivity towards IPv4 endpoints using a transition technology such as NAT64, e.g., NAT64 in combination with CLAT {{?RFC6877}}, DNS64 {{?RFC6147}}, or local address synthesis. This document does not differentiate between stateful {{RFC6146-bis}} and stateless {{?RFC7915}} NAT64 variants.
-: This case covers the *IPv6-only* as well as *IPv6-mostly (for clients supporting DHCP Option 108 {{?RFC8925}})* cases in {{IPv6-ONLY}} and
+: This case covers the *IPv6-only* as well as *IPv6-mostly* (for clients supporting DHCP Option 108 {{?RFC8925}}) cases in {{IPv6-ONLY}} and
 narrows them down by defining the scope as test-relevant endpoints.
 : The symmetric case for servers (e.g., described in {{?RFC7755}}) is called *IPv6-only with NAT46* throughout this document.
 
