@@ -150,6 +150,9 @@ Finally, {{ops}} describes operational considerations to keep in mind while desi
 
 ## Base Connectivity Scenarios
 
+Consistent with {{Section 3 of IPv6-ONLY}}, native IP connectivity means that IP packets run directly
+over a layer 2 (logical link layer) interface without anything at layer 3 being encapsulated within an IP packet of another IP shim.
+
 This document defines the following four "base connectivity scenarios"
 in which applications ought to be verified for availability and functional correctness:
 
@@ -159,12 +162,12 @@ in which applications ought to be verified for availability and functional corre
 
 IPv4-only:
 : A node or application that has native IPv4 connectivity towards all endpoints relevant for the test scenario and no connectivity towards any relevant IPv6 endpoints.
-: The definition is narrower than the one from {{IPv6-ONLY}} and mirrors the *IPv6-only-strict* scenario.
+: The definition is narrower than the one from {{Section 4 of IPv6-ONLY}} and mirrors the *IPv6-only-strict* scenario.
 : This document refrains from calling the scenario *IPv4-only-strict* for the sake of simplicity, as transition technologies allowing IPv4-only endpoints to talk to arbitrary IPv6-only endpoints are not widely deployed. Transition technologies using encapsulation are covered by either the *Dual-stack* or *IPv6-only with NAT64* case.
 
 Dual-stack:
 : A node or application that has native connectivity towards all endpoints relevant for the test scenario using IPv4 as well as using IPv6.
-: This case covers the *Dual-stack* and *IPv6-mostly* (for clients not supporting DHCP Option 108 {{?RFC8925}}) cases in {{IPv6-ONLY}} and
+: This case covers the *Dual-stack* and *IPv6-mostly* (for clients not supporting DHCP Option 108 {{?RFC8925}}) cases in {{Sections 6 and 8 of IPv6-ONLY}} and
 narrows it down by defining the scope as test-relevant endpoints.
 
 IPv6-only with NAT64:
@@ -175,7 +178,7 @@ narrows them down by defining the scope as test-relevant endpoints.
 
 IPv6-only-strict:
 : A node or application that has native IPv6 connectivity towards all endpoints relevant for the test scenario and no connectivity towards any relevant IPv4 endpoints, neither encapsulated nor translated.
-: This definition narrows down the *IPv6-only-strict* definition from {{IPv6-ONLY}} by defining the scope as test-relevant endpoints.
+: This definition narrows down the *IPv6-only-strict* definition from {{Section 9 of IPv6-ONLY}} by defining the scope as test-relevant endpoints.
 
 ## Lifecycle Functions {#lifecycle-functions}
 
