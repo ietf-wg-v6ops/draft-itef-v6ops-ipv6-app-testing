@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-12-03T23:45:57.152770+00:00",
+  "timestamp": "2026-12-06T05:49:44.218478+00:00",
   "repo": "ietf-wg-v6ops/draft-itef-v6ops-ipv6-app-testing",
   "labels": [
     {
@@ -2983,24 +2983,26 @@
       "id": "PR_kwDOQpLumc8AAAABT611BQ",
       "title": "Addressed underline/emph nits raised by Miek Gieben",
       "url": "https://github.com/ietf-wg-v6ops/draft-itef-v6ops-ipv6-app-testing/pull/53",
-      "state": "OPEN",
+      "state": "MERGED",
       "author": "philsbln",
       "authorAssociation": "COLLABORATOR",
       "assignees": [],
       "labels": [],
       "body": "",
       "createdAt": "2026-12-03T17:38:05Z",
-      "updatedAt": "2026-12-03T18:10:32Z",
+      "updatedAt": "2026-12-04T18:36:04Z",
       "baseRepository": "ietf-wg-v6ops/draft-itef-v6ops-ipv6-app-testing",
       "baseRefName": "main",
       "baseRefOid": "572b8fa87ebb1dcec9c61b3a63de91edde1c3906",
       "headRepository": "ietf-wg-v6ops/draft-itef-v6ops-ipv6-app-testing",
       "headRefName": "nits-miek-gieben",
-      "headRefOid": "220acbb9b1558efed1fa5b2e7f3e848ccda2b597",
-      "closedAt": null,
-      "mergedAt": null,
-      "mergedBy": null,
-      "mergeCommit": null,
+      "headRefOid": "8698389300c49b25d70f20337a1fa8156063c255",
+      "closedAt": "2026-12-04T18:36:04Z",
+      "mergedAt": "2026-12-04T18:36:04Z",
+      "mergedBy": "philsbln",
+      "mergeCommit": {
+        "oid": "ee084e8c154e5b34576800af1431dd4d62c41a7d"
+      },
       "comments": [],
       "reviews": [
         {
@@ -3017,6 +3019,58 @@
           "comments": []
         }
       ]
+    },
+    {
+      "number": 54,
+      "id": "PR_kwDOQpLumc8AAAABUPfB3g",
+      "title": "Rewrite Section 4.1 for more clarity about what preventing DNS64 means ",
+      "url": "https://github.com/ietf-wg-v6ops/draft-itef-v6ops-ipv6-app-testing/pull/54",
+      "state": "OPEN",
+      "author": "philsbln",
+      "authorAssociation": "COLLABORATOR",
+      "assignees": [],
+      "labels": [],
+      "body": "",
+      "createdAt": "2026-12-04T19:55:21Z",
+      "updatedAt": "2026-12-04T19:55:21Z",
+      "baseRepository": "ietf-wg-v6ops/draft-itef-v6ops-ipv6-app-testing",
+      "baseRefName": "main",
+      "baseRefOid": "ee084e8c154e5b34576800af1431dd4d62c41a7d",
+      "headRepository": "ietf-wg-v6ops/draft-itef-v6ops-ipv6-app-testing",
+      "headRefName": "dns64-miek-gieben",
+      "headRefOid": "9b408c9bff41301912180961147b30deb3c6d63c",
+      "closedAt": null,
+      "mergedAt": null,
+      "mergedBy": null,
+      "mergeCommit": null,
+      "comments": [],
+      "reviews": []
+    },
+    {
+      "number": 55,
+      "id": "PR_kwDOQpLumc8AAAABUWzQVQ",
+      "title": "Remind what \"native\" means",
+      "url": "https://github.com/ietf-wg-v6ops/draft-itef-v6ops-ipv6-app-testing/pull/55",
+      "state": "OPEN",
+      "author": "boucadair",
+      "authorAssociation": "CONTRIBUTOR",
+      "assignees": [],
+      "labels": [],
+      "body": "This would address several of the points raised by Marc.",
+      "createdAt": "2026-12-05T09:02:49Z",
+      "updatedAt": "2026-12-05T09:02:50Z",
+      "baseRepository": "ietf-wg-v6ops/draft-itef-v6ops-ipv6-app-testing",
+      "baseRefName": "main",
+      "baseRefOid": "ee084e8c154e5b34576800af1431dd4d62c41a7d",
+      "headRepository": "ietf-wg-v6ops/draft-itef-v6ops-ipv6-app-testing",
+      "headRefName": "boucadair-patch-7",
+      "headRefOid": "c1ed2a390f5ccc49a8d90fe78fe2950109816871",
+      "closedAt": null,
+      "mergedAt": null,
+      "mergedBy": null,
+      "mergeCommit": null,
+      "comments": [],
+      "reviews": []
     }
   ]
 }
