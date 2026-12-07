@@ -259,9 +259,10 @@ consisting of base scenarios towards the proxy and (assuming the same scenarios 
 | IPv6-only-strict     | Dual-stack           | IPv6-only-strict |
 {: #scn_proxy title="Base scenario combinations including a proxy to consider for IPv6 testing"}
 
-Depending on the architecture of an application to be tested, communications across
-load-balancers and reverse proxies SHOULD either be tested analogously to other proxies
-or as separate communications before and after the load-balancer (as discussed in {{complex-apps}}).
+Depending on the architecture of an application to be tested, communications
+may also cross load-balancers or reverse proxies. Testing of such architectures may
+be carried our analogously to other proxies or considered as separate communications
+before and after the load-balancer (as discussed in {{complex-apps}}).
 
 ## Testing Name Resolution Issues
 
