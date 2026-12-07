@@ -158,24 +158,24 @@ in which applications ought to be verified for availability and functional corre
 [^1]: **Note to the RFC-Editor:** The capitalization of the following terms should be consistent with {{IPv6-ONLY}}.
 
 IPv4-only:
-: A node or application that has native IPv4 connectivity towards all endpoints relevant for the test scenario and no connectivity towards any relevant IPv6 endpoints.
-: The definition is narrower than the one from {{IPv6-ONLY}} and mirrors the *IPv6-only-strict* scenario.
+: A node or application that has IPv4 connectivity towards all endpoints relevant for the test scenario and no connectivity towards any relevant IPv6 endpoints.
+: The definition is narrower than the one from {{Section 4 of IPv6-ONLY}} and mirrors the *IPv6-only-strict* scenario.
 : This document refrains from calling the scenario *IPv4-only-strict* for the sake of simplicity, as transition technologies allowing IPv4-only endpoints to talk to arbitrary IPv6-only endpoints are not widely deployed. Transition technologies using encapsulation are covered by either the *Dual-stack* or *IPv6-only with NAT64* case.
 
 Dual-stack:
-: A node or application that has native connectivity towards all endpoints relevant for the test scenario using IPv4 as well as using IPv6.
-: This case covers the *Dual-stack* and *IPv6-mostly* (for clients not supporting DHCP Option 108 {{?RFC8925}}) cases in {{IPv6-ONLY}} and
+: A node or application that has connectivity towards all endpoints relevant for the test scenario using IPv4 as well as using IPv6.
+: This case covers the *Dual-stack* and *IPv6-mostly* (for clients not supporting DHCP Option 108 {{?RFC8925}}) cases in {{Sections 6 and 8 of IPv6-ONLY}} and
 narrows it down by defining the scope as test-relevant endpoints.
 
 IPv6-only with NAT64:
-: A node or application that has native connectivity towards all endpoints relevant for the test scenario using IPv6 and connectivity towards IPv4 endpoints using a transition technology such as NAT64, e.g., NAT64 in combination with CLAT {{?RFC6877}}, DNS64 {{?RFC6147}}, or local address synthesis. This document does not differentiate between stateful {{RFC6146-bis}} and stateless {{?RFC7915}} NAT64 variants.
+: A node or application that has connectivity towards all endpoints relevant for the test scenario using IPv6 and connectivity towards IPv4 endpoints using a transition technology such as NAT64, e.g., NAT64 in combination with CLAT {{?RFC6877}}, DNS64 {{?RFC6147}}, or local address synthesis. This document does not differentiate between stateful {{RFC6146-bis}} and stateless {{?RFC7915}} NAT64 variants.
 : This case covers the *IPv6-only* as well as *IPv6-mostly* (for clients supporting DHCP Option 108 {{?RFC8925}}) cases in {{IPv6-ONLY}} and
 narrows them down by defining the scope as test-relevant endpoints.
 : The symmetric case for servers (e.g., described in {{?RFC7755}}) is called *IPv6-only with NAT46* throughout this document.
 
 IPv6-only-strict:
-: A node or application that has native IPv6 connectivity towards all endpoints relevant for the test scenario and no connectivity towards any relevant IPv4 endpoints, neither encapsulated nor translated.
-: This definition narrows down the *IPv6-only-strict* definition from {{IPv6-ONLY}} by defining the scope as test-relevant endpoints.
+: A node or application that has IPv6 connectivity towards all endpoints relevant for the test scenario and no connectivity towards any relevant IPv4 endpoints, neither encapsulated nor translated.
+: This definition narrows down the *IPv6-only-strict* definition from {{Section 9 of IPv6-ONLY}} by defining the scope as test-relevant endpoints.
 
 ## Lifecycle Functions {#lifecycle-functions}
 
