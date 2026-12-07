@@ -5,9 +5,9 @@
 v6ops                                                       P. S. Tiesel
 Internet-Draft                                                    SAP SE
 Intended status: Best Current Practice                      K. Ouellette
-Expires: 7 June 2027                                           B. Patton
+Expires: 10 June 2027                                          B. Patton
                                                                  UNH-IOL
-                                                         4 December 2026
+                                                         7 December 2026
 
 
             Recommendations for IPv6 Testing of Applications
@@ -50,7 +50,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 7 June 2027.
+   This Internet-Draft will expire on 10 June 2027.
 
 Copyright Notice
 
@@ -800,14 +800,14 @@ Table of Contents
    mobile OSes, an IPv6-only-strict environment is needed.
 
    In both cases, it has to be ensured that there is no way to access
-   IPv4-only resources natively, through a tunnel, or through a
-   transition technology.  This can usually be achieved by, disabling
-   CLAT [CLAT], blocking the Well-known NAT64 Prefix (WKP) [RFC6052] for
-   these clients, and validating that DNS resolvers used in the test do
-   not perform DNS64 address synthesis [RFC6147].  In addition, VPN
-   services including privacy services such as [iCloud-Private-Relay]
-   need to be disabled as they can provide connectivity towards the IPv4
-   Internet.
+   IPv4-only resources using plain IPv4 forwarding, through a tunnel, or
+   through a transition mechanism.  This can usually be achieved by
+   disabling CLAT [CLAT], blocking the Well-known NAT64 Prefix (WKP)
+   [RFC6052] for these clients, and ensuring that DNS resolvers used in
+   the test do not perform DNS64 address synthesis [RFC6147].  In
+   addition, VPN services including privacy services such as
+   [iCloud-Private-Relay] need to be disabled as they can provide
+   connectivity towards the IPv4 Internet.
 
    A note on the applicability of disabling IPv4: Before disabling IPv4
    make sure the environment supports IPv6-only operation.  Many desktop
