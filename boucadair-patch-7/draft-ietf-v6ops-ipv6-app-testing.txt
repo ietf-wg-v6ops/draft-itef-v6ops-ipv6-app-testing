@@ -5,9 +5,9 @@
 v6ops                                                       P. S. Tiesel
 Internet-Draft                                                    SAP SE
 Intended status: Best Current Practice                      K. Ouellette
-Expires: 8 June 2027                                           B. Patton
+Expires: 10 June 2027                                          B. Patton
                                                                  UNH-IOL
-                                                         5 December 2026
+                                                         7 December 2026
 
 
             Recommendations for IPv6 Testing of Applications
@@ -50,7 +50,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 8 June 2027.
+   This Internet-Draft will expire on 10 June 2027.
 
 Copyright Notice
 
@@ -212,11 +212,6 @@ Table of Contents
 
 2.2.  Base Connectivity Scenarios
 
-   Consistent with Section 3 of [IPv6-ONLY], native IP connectivity
-   means that IP packets run directly over a layer 2 (logical link
-   layer) interface without anything at layer 3 being encapsulated
-   within an IP packet of another IP shim.
-
    This document defines the following four "base connectivity
    scenarios" in which applications ought to be verified for
    availability and functional correctness:
@@ -225,9 +220,9 @@ Table of Contents
    // *Note to the RFC-Editor:* The capitalization of the following
    // terms should be consistent with [IPv6-ONLY].
 
-   IPv4-only:  A node or application that has native IPv4 connectivity
-      towards all endpoints relevant for the test scenario and no
-      connectivity towards any relevant IPv6 endpoints.
+   IPv4-only:  A node or application that has IPv4 connectivity towards
+      all endpoints relevant for the test scenario and no connectivity
+      towards any relevant IPv6 endpoints.
 
       The definition is narrower than the one from Section 4 of
       [IPv6-ONLY] and mirrors the _IPv6-only-strict_ scenario.
@@ -239,22 +234,22 @@ Table of Contents
       encapsulation are covered by either the _Dual-stack_ or _IPv6-only
       with NAT64_ case.
 
-   Dual-stack:  A node or application that has native connectivity
-      towards all endpoints relevant for the test scenario using IPv4 as
-      well as using IPv6.
+   Dual-stack:  A node or application that has connectivity towards all
+      endpoints relevant for the test scenario using IPv4 as well as
+      using IPv6.
 
       This case covers the _Dual-stack_ and _IPv6-mostly_ (for clients
       not supporting DHCP Option 108 [RFC8925]) cases in Sections 6 and
       8 of [IPv6-ONLY] and narrows it down by defining the scope as
       test-relevant endpoints.
 
-   IPv6-only with NAT64:  A node or application that has native
-      connectivity towards all endpoints relevant for the test scenario
-      using IPv6 and connectivity towards IPv4 endpoints using a
-      transition technology such as NAT64, e.g., NAT64 in combination
-      with CLAT [RFC6877], DNS64 [RFC6147], or local address synthesis.
-      This document does not differentiate between stateful
-      [RFC6146-bis] and stateless [RFC7915] NAT64 variants.
+   IPv6-only with NAT64:  A node or application that has connectivity
+      towards all endpoints relevant for the test scenario using IPv6
+      and connectivity towards IPv4 endpoints using a transition
+      technology such as NAT64, e.g., NAT64 in combination with CLAT
+      [RFC6877], DNS64 [RFC6147], or local address synthesis.  This
+      document does not differentiate between stateful [RFC6146-bis] and
+      stateless [RFC7915] NAT64 variants.
 
       This case covers the _IPv6-only_ as well as _IPv6-mostly_ (for
       clients supporting DHCP Option 108 [RFC8925]) cases in [IPv6-ONLY]
@@ -264,9 +259,9 @@ Table of Contents
       The symmetric case for servers (e.g., described in [RFC7755]) is
       called _IPv6-only with NAT46_ throughout this document.
 
-   IPv6-only-strict:  A node or application that has native IPv6
-      connectivity towards all endpoints relevant for the test scenario
-      and no connectivity towards any relevant IPv4 endpoints, neither
+   IPv6-only-strict:  A node or application that has IPv6 connectivity
+      towards all endpoints relevant for the test scenario and no
+      connectivity towards any relevant IPv4 endpoints, neither
       encapsulated nor translated.
 
       This definition narrows down the _IPv6-only-strict_ definition
