@@ -423,10 +423,10 @@ Table of Contents
                         consider for IPv6 testing
 
    Depending on the architecture of an application to be tested,
-   communications across load-balancers and reverse proxies SHOULD
-   either be tested analogously to other proxies or as separate
-   communications before and after the load-balancer (as discussed in
-   Section 3.8).
+   communications may also cross load-balancers or reverse proxies.
+   Testing of such architectures may be carried our analogously to other
+   proxies or considered as separate communications before and after the
+   load-balancer (as discussed in Section 3.8).
 
 3.3.  Testing Name Resolution Issues
 
