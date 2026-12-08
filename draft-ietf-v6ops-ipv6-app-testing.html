@@ -1050,7 +1050,7 @@ svg {
 <table class="ears">
 <thead><tr>
 <td class="left">Internet-Draft</td>
-<td class="center">ipv6-app-testing</td>
+<td class="center">IPv6 Application Testing</td>
 <td class="right">December 2026</td>
 </tr></thead>
 <tfoot><tr>
@@ -1934,8 +1934,8 @@ presents strategies to meet the relevant testing objective by modifying Dual-sta
         </h3>
 <p id="section-4.1-1">Testing from an IPv6-only-strict client is the most natural way to test whether an application behaves correctly in an IPv6-only-strict scenario.
 The client device is either placed in a network without IPv4 connectivity or the IPv4 stack is disabled on the device while it is in a Dual-stack network.
-While most desktop OSes allow disabling IPv4, mobile OSes, such as Android and iOS, do not.
-For mobile OSes, an IPv6-only-strict environment is needed.<a href="#section-4.1-1" class="pilcrow">¶</a></p>
+At the time of writing this document, most desktop OSes allow disabling IPv4, while mobile OSes, such as Android and iOS, do not.
+Currently, an IPv6-only-strict environment is needed to test with mobile OSes.<a href="#section-4.1-1" class="pilcrow">¶</a></p>
 <p id="section-4.1-2">In both cases, it has to be ensured that there is no way to access IPv4-only resources using plain IPv4 forwarding, through a tunnel, or through a transition mechanism.
 This can usually be achieved by disabling CLAT <span>[<a href="#CLAT" class="cite xref">CLAT</a>]</span>, blocking the Well-known NAT64 Prefix (WKP) <span>[<a href="#RFC6052" class="cite xref">RFC6052</a>]</span> for these clients,
 and ensuring that DNS resolvers used in the test do not perform DNS64 address synthesis <span>[<a href="#RFC6147" class="cite xref">RFC6147</a>]</span>.
