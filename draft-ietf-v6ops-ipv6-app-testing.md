@@ -479,10 +479,9 @@ The client device is either placed in a network without IPv4 connectivity or the
 While most desktop OSes allow disabling IPv4, mobile OSes, such as Android and iOS, do not.
 For mobile OSes, an IPv6-only-strict environment is needed.
 
-In both cases, it has to be ensured that there is no way to access IPv4-only resources.
-In particular, fallback to NAT64 must be prevented by disabling CLAT {{CLAT}},
-making sure DNS resolution does not perform DNS64 address synthesis {{!RFC6147}}
-and blocking the Well-known Prefix (WKP) {{!RFC6052}} for these clients.
+In both cases, it has to be ensured that there is no way to access IPv4-only resources using plain IPv4 forwarding, through a tunnel, or through a transition mechanism.
+This can usually be achieved by disabling CLAT {{CLAT}}, blocking the Well-known NAT64 Prefix (WKP) {{!RFC6052}} for these clients,
+and ensuring that DNS resolvers used in the test do not perform DNS64 address synthesis {{!RFC6147}}.
 In addition, VPN services including privacy services such as {{iCloud-Private-Relay}} need to be disabled as they can provide connectivity towards the IPv4 Internet.
 
 A note on the applicability of disabling IPv4:
