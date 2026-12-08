@@ -22,7 +22,9 @@ keyword:
 
 venue:
   github: ietf-wg-v6ops/draft-itef-v6ops-ipv6-app-testing
-  group: "IPv6 Operations"
+  group: v6ops
+  type: Working Group
+  mail: v6ops@ietf.org
 
 author:
  -
@@ -295,7 +297,7 @@ Testing with IPv4-only and IPv6-only-strict clients SHOULD be conducted to revea
 For Dual-stack clients, it MUST be tested whether they can use the working IPv4-only or IPv6-only connectivity scenario,
 either by using Happy Eyeballs {{!RFC8305}} or trying the next resolved address candidate after timeout.
 Especially for the latter, it is advisable to verify whether the connection delay is acceptable for the desired use case.
-Note that Happy Eyeballs v3 {{?HEv3}} also includes support for SVCB/HTTPS resource records. Tests might be considered with HEv3 to assess whether false/stale ipv4hint and ipv6hint values in HTTPS and SVCB records are gracefully handled.
+Note that Happy Eyeballs v3 {{HEv3}} also includes support for SVCB/HTTPS resource records. Tests might be considered with HEv3 to assess whether false/stale ipv4hint and ipv6hint values in HTTPS and SVCB records are gracefully handled.
 
 IPv6-only clients with NAT64 are only expected to work with broken AAAA records when deployed with
 CLAT (should behave like Dual-stack as discussed in {{scenarios}}) or
@@ -842,3 +844,50 @@ Special thanks to Jen Linkova and Timothy Winters for advise on how to shape the
 as well as Mohamed Boucadair for numerous fruitful discussions and suggestions.
 
 {{example}} has been written with the help of Anthropic Opus 4.8.
+
+# Changelog
+{:unnumbered}
+
+[^99]
+
+[^99]: **Note to the RFC-Editor:** Please remove this Appendix before publication
+
+## Changes from -11 to -12
+{:unnumbered}
+
+- Rewrote Section 4.1 for more clarity about what preventing DNS64 means.
+- Removed the term "native" and replaced it with references to IPv6-ONLY throughout.
+- Added text about load-balancers to the intermediaries section.
+- Addressed nits raised by Marc Blanchet and Miek Gieben.
+
+## Changes from -10 to -11
+{:unnumbered}
+
+- Addressed issue from Carsten Bormann's ARTART review: Added a section about IPv4-mapped/converted addresses.
+- Addressed issue from Tim Wicinski's DNSDIR review: Moved contemporary parts of the former Section 5.3 to the appendix.
+- Clarified server case using NAT46 as ingress
+- Updated RFC6146-bis classification to normative.
+- Fixed minor reference and idnits issues.
+- Addressed nits raised by Carsten Bormann
+
+## Changes from -09 to -10
+{:unnumbered}
+
+- Fixed BCP14 boilerplate.
+- Added an test strategy example as an appendix.
+
+## Changes from -08 to -09
+{:unnumbered}
+
+- Fixed BCP14 boilerplate.
+- Addressed issues from Barry Leiba's SECDIR review:
+  - Updated the Introduction
+  - Fixed BCP14 language
+- Rewrote the Destination Address Selection section to address ULA behavior concerns raised by Brian Carpenter.
+- Updated the document title based on Russ Housley's GENART review.
+- Rewrote Section 3.4 based on Michael Scharf's TSVART review:
+  - Added more examples
+  - Removed half-baked MTU/fragmentation text
+  - Clarified document scope limitations
+  - Added sections on testing with different transports and on DNS reverse records.
+- Fixed reference nits.
