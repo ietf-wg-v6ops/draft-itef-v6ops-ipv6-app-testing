@@ -4,7 +4,7 @@ stand_alone: yes
 smart_quotes: no
 pi: [toc, sortrefs, symrefs]
 title: "Recommendations for IPv6 Testing of Applications"
-abbrev: "ipv6-app-testing"
+abbrev: "IPv6 Application Testing"
 docname: draft-ietf-v6ops-ipv6-app-testing-latest
 submissiontype: IETF
 category: bcp
@@ -480,8 +480,8 @@ presents strategies to meet the relevant testing objective by modifying Dual-sta
 
 Testing from an IPv6-only-strict client is the most natural way to test whether an application behaves correctly in an IPv6-only-strict scenario.
 The client device is either placed in a network without IPv4 connectivity or the IPv4 stack is disabled on the device while it is in a Dual-stack network.
-While most desktop OSes allow disabling IPv4, mobile OSes, such as Android and iOS, do not.
-For mobile OSes, an IPv6-only-strict environment is needed.
+At the time of writing this document, most desktop OSes allow disabling IPv4, while mobile OSes, such as Android and iOS, do not.
+Currently, an IPv6-only-strict environment is needed to test with mobile OSes.
 
 In both cases, it has to be ensured that there is no way to access IPv4-only resources using plain IPv4 forwarding, through a tunnel, or through a transition mechanism.
 This can usually be achieved by disabling CLAT {{CLAT}}, blocking the Well-known NAT64 Prefix (WKP) {{!RFC6052}} for these clients,
