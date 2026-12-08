@@ -239,9 +239,9 @@ For P2P applications and applications with complex connection handling such as u
 | IPv6-only-strict     | IPv6-only-strict     | extended       |
 {: #scn_combinations title="Connectivity scenario combinations to consider"}
 
-## Testing with Intermediaries (e.g., Proxies)  {#intermediaries}
+## Testing with Intermediaries (e.g., Proxies and Load-Balancers)  {#intermediaries}
 
-Many application protocols support communicating across intermediaries, most commonly HTTP CONNECT {{?RFC9110}}, SOCKS {{?RFC1928}}, or MASQUE {{MASQUE}} proxies.
+Many application protocols support communicating across intermediaries, including HTTP CONNECT {{?RFC9110}}, SOCKS {{?RFC1928}}, or MASQUE {{MASQUE}} proxies.
 P2P applications often support TURN {{?RFC8656}} as an intermediary to traverse NAT and provide connectivity between IPv4-only and IPv6-only hosts.
 When testing connectivity scenarios for such an application, the additional test cases including a proxy MUST also be validated.
 
@@ -259,6 +259,10 @@ consisting of base scenarios towards the proxy and (assuming the same scenarios 
 | IPv6-only-strict     | Dual-stack           | IPv6-only-strict |
 {: #scn_proxy title="Base scenario combinations including a proxy to consider for IPv6 testing"}
 
+Depending on the architecture of an application to be tested, communications
+may also cross load-balancers or reverse proxies. Testing of such architectures may
+be carried our analogously to other proxies or considered as separate communications
+before and after the load-balancer (as discussed in {{complex-apps}}).
 
 ## Testing Name Resolution Issues
 
@@ -675,7 +679,7 @@ These tests predate any IPv6 testing effort and verify the functional correctnes
 While the frontend runs in a Web browser in the user's side, the application is delivered and served from a cloud-based backend operated by the bookshop, and it additionally loads a third-party analytics solution directly into the customer's browser.
 The backend is composed of the following components:
 
-- a Load Balancer (LB) that terminates TLS, serves the static content, and reverse-proxies API requests to the business logic;
+- a Load-Balancer (LB) that terminates TLS, serves the static content, and reverse-proxies API requests to the business logic;
 - a Business Microservice (BMS) that implements the shop's business logic;
 - a Database (DB) that keeps the business state (catalog, customer accounts, carts, and orders);
 - an Audit Log Service (ALS), internal to the backend, to which the BMS writes audit records of security-relevant business operations; each record includes the originating client's IP address and other request metadata; and
