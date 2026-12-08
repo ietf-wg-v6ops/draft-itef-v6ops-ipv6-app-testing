@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-12-06T05:49:44.218478+00:00",
+  "timestamp": "2026-12-08T09:50:08.144024+00:00",
   "repo": "ietf-wg-v6ops/draft-itef-v6ops-ipv6-app-testing",
   "labels": [
     {
@@ -3025,50 +3025,239 @@
       "id": "PR_kwDOQpLumc8AAAABUPfB3g",
       "title": "Rewrite Section 4.1 for more clarity about what preventing DNS64 means ",
       "url": "https://github.com/ietf-wg-v6ops/draft-itef-v6ops-ipv6-app-testing/pull/54",
-      "state": "OPEN",
+      "state": "MERGED",
       "author": "philsbln",
       "authorAssociation": "COLLABORATOR",
       "assignees": [],
       "labels": [],
       "body": "",
       "createdAt": "2026-12-04T19:55:21Z",
-      "updatedAt": "2026-12-04T19:55:21Z",
+      "updatedAt": "2026-12-08T07:29:59Z",
       "baseRepository": "ietf-wg-v6ops/draft-itef-v6ops-ipv6-app-testing",
       "baseRefName": "main",
       "baseRefOid": "ee084e8c154e5b34576800af1431dd4d62c41a7d",
       "headRepository": "ietf-wg-v6ops/draft-itef-v6ops-ipv6-app-testing",
       "headRefName": "dns64-miek-gieben",
-      "headRefOid": "9b408c9bff41301912180961147b30deb3c6d63c",
-      "closedAt": null,
-      "mergedAt": null,
-      "mergedBy": null,
-      "mergeCommit": null,
+      "headRefOid": "024bf2699725245b7c7e4c3712dbff13e6b0f6fa",
+      "closedAt": "2026-12-08T07:29:59Z",
+      "mergedAt": "2026-12-08T07:29:59Z",
+      "mergedBy": "philsbln",
+      "mergeCommit": {
+        "oid": "b5d0590ee41bc876c18b1c345c012492409112cf"
+      },
       "comments": [],
-      "reviews": []
+      "reviews": [
+        {
+          "id": "PRR_kwDOQpLumc8AAAABctjqcA",
+          "commit": {
+            "abbreviatedOid": "9b408c9"
+          },
+          "author": "boucadair",
+          "authorAssociation": "CONTRIBUTOR",
+          "state": "CHANGES_REQUESTED",
+          "body": "",
+          "createdAt": "2026-12-07T13:08:13Z",
+          "updatedAt": "2026-12-07T13:09:24Z",
+          "comments": [
+            {
+              "originalPosition": 8,
+              "body": "```suggestion\nIn both cases, it has to be ensured that there is no way to access IPv4-only resources using plain IPv4 forwarding, through a tunnel, or through a transition mechanism.\n```\n\navoid \"natively\" thing",
+              "createdAt": "2026-12-07T13:08:14Z",
+              "updatedAt": "2026-12-07T13:09:24Z"
+            },
+            {
+              "originalPosition": 9,
+              "body": "```suggestion\nThis can usually be achieved by disabling CLAT {{CLAT}}, blocking the Well-known NAT64 Prefix (WKP) {{!RFC6052}} for these clients,\n```",
+              "createdAt": "2026-12-07T13:08:55Z",
+              "updatedAt": "2026-12-07T13:09:24Z"
+            },
+            {
+              "originalPosition": 10,
+              "body": "```suggestion\nand ensuring that DNS resolvers used in the test do not perform DNS64 address synthesis {{!RFC6147}}.\n```",
+              "createdAt": "2026-12-07T13:09:15Z",
+              "updatedAt": "2026-12-07T13:09:24Z"
+            }
+          ]
+        },
+        {
+          "id": "PRR_kwDOQpLumc8AAAABczwBLA",
+          "commit": {
+            "abbreviatedOid": "024bf26"
+          },
+          "author": "boucadair",
+          "authorAssociation": "CONTRIBUTOR",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-12-07T19:36:59Z",
+          "updatedAt": "2026-12-07T19:36:59Z",
+          "comments": []
+        }
+      ]
     },
     {
       "number": 55,
       "id": "PR_kwDOQpLumc8AAAABUWzQVQ",
       "title": "Remind what \"native\" means",
       "url": "https://github.com/ietf-wg-v6ops/draft-itef-v6ops-ipv6-app-testing/pull/55",
-      "state": "OPEN",
+      "state": "MERGED",
       "author": "boucadair",
       "authorAssociation": "CONTRIBUTOR",
       "assignees": [],
       "labels": [],
       "body": "This would address several of the points raised by Marc.",
       "createdAt": "2026-12-05T09:02:49Z",
-      "updatedAt": "2026-12-05T09:02:50Z",
+      "updatedAt": "2026-12-07T12:25:26Z",
       "baseRepository": "ietf-wg-v6ops/draft-itef-v6ops-ipv6-app-testing",
       "baseRefName": "main",
       "baseRefOid": "ee084e8c154e5b34576800af1431dd4d62c41a7d",
       "headRepository": "ietf-wg-v6ops/draft-itef-v6ops-ipv6-app-testing",
       "headRefName": "boucadair-patch-7",
-      "headRefOid": "c1ed2a390f5ccc49a8d90fe78fe2950109816871",
-      "closedAt": null,
-      "mergedAt": null,
-      "mergedBy": null,
-      "mergeCommit": null,
+      "headRefOid": "644e1f2b6581af525167cb034dbace43847db80f",
+      "closedAt": "2026-12-07T12:25:26Z",
+      "mergedAt": "2026-12-07T12:25:26Z",
+      "mergedBy": "philsbln",
+      "mergeCommit": {
+        "oid": "dc91463a4f7cbcc400275eadc89c970096ded02f"
+      },
+      "comments": [
+        {
+          "author": "philsbln",
+          "authorAssociation": "COLLABORATOR",
+          "body": "Thanks for the good discussion and suggestions. I copied the updated references and decided to remove the undefined term *native*.",
+          "createdAt": "2026-12-07T12:23:46Z",
+          "updatedAt": "2026-12-07T12:23:46Z"
+        }
+      ],
+      "reviews": [
+        {
+          "id": "PRR_kwDOQpLumc8AAAABcr45xA",
+          "commit": {
+            "abbreviatedOid": "c1ed2a3"
+          },
+          "author": "philsbln",
+          "authorAssociation": "COLLABORATOR",
+          "state": "COMMENTED",
+          "body": "",
+          "createdAt": "2026-12-07T11:04:35Z",
+          "updatedAt": "2026-12-07T11:04:36Z",
+          "comments": [
+            {
+              "originalPosition": 6,
+              "body": "I am a little reluctant to stress native too much here, because I actually don't care.\r\n\r\n@boucadair how about just stripping *native* from the definitions below?",
+              "createdAt": "2026-12-07T11:04:36Z",
+              "updatedAt": "2026-12-07T11:04:36Z"
+            }
+          ]
+        },
+        {
+          "id": "PRR_kwDOQpLumc8AAAABcsHykg",
+          "commit": {
+            "abbreviatedOid": "c1ed2a3"
+          },
+          "author": "boucadair",
+          "authorAssociation": "CONTRIBUTOR",
+          "state": "COMMENTED",
+          "body": "",
+          "createdAt": "2026-12-07T11:21:46Z",
+          "updatedAt": "2026-12-07T11:21:47Z",
+          "comments": [
+            {
+              "originalPosition": 6,
+              "body": "The call is yours:\n\n* If you use \"native\", then you need to clarify what is meant. \n* If you delete it, then the pb is solved\n\nI see that deleting it would work as the text says that the other connectivity is not there.\n\n   IPv4-only:  A node or application that has native IPv4 connectivity\n      towards all endpoints relevant for the test scenario and no\n      connectivity towards any relevant IPv6 endpoints.\n",
+              "createdAt": "2026-12-07T11:21:46Z",
+              "updatedAt": "2026-12-07T11:21:47Z"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 56,
+      "id": "PR_kwDOQpLumc8AAAABU0g2jw",
+      "title": "Add text abould load-balancers to the intermediares Section",
+      "url": "https://github.com/ietf-wg-v6ops/draft-itef-v6ops-ipv6-app-testing/pull/56",
+      "state": "MERGED",
+      "author": "philsbln",
+      "authorAssociation": "COLLABORATOR",
+      "assignees": [],
+      "labels": [],
+      "body": "Addresses an issue raised by Marc Blancet",
+      "createdAt": "2026-12-07T13:18:04Z",
+      "updatedAt": "2026-12-08T07:31:01Z",
+      "baseRepository": "ietf-wg-v6ops/draft-itef-v6ops-ipv6-app-testing",
+      "baseRefName": "main",
+      "baseRefOid": "dc91463a4f7cbcc400275eadc89c970096ded02f",
+      "headRepository": "ietf-wg-v6ops/draft-itef-v6ops-ipv6-app-testing",
+      "headRefName": "philsbln-lb-intermediaries",
+      "headRefOid": "98871c5453d6991854369efd68a5ed11132346fa",
+      "closedAt": "2026-12-08T07:31:01Z",
+      "mergedAt": "2026-12-08T07:31:00Z",
+      "mergedBy": "philsbln",
+      "mergeCommit": {
+        "oid": "fdb1946648c7689eef1904644789cdc49ea10a6d"
+      },
+      "comments": [],
+      "reviews": [
+        {
+          "id": "PRR_kwDOQpLumc8AAAABcwGsUQ",
+          "commit": {
+            "abbreviatedOid": "36e761b"
+          },
+          "author": "boucadair",
+          "authorAssociation": "CONTRIBUTOR",
+          "state": "COMMENTED",
+          "body": "",
+          "createdAt": "2026-12-07T15:46:26Z",
+          "updatedAt": "2026-12-07T15:46:44Z",
+          "comments": [
+            {
+              "originalPosition": 16,
+              "body": "LBs configuration may be customized let alone the various types out there (e.g.,, https://datatracker.ietf.org/doc/draft-ietf-quic-load-balancers/). Can we assume that SHOULD would be easily followed?\n\nI'm tempted to push back against having a reco, but instead highlight that the presence of such elements may impact sessions. ",
+              "createdAt": "2026-12-07T15:46:27Z",
+              "updatedAt": "2026-12-07T15:46:44Z"
+            }
+          ]
+        },
+        {
+          "id": "PRR_kwDOQpLumc8AAAABczvNGg",
+          "commit": {
+            "abbreviatedOid": "98871c5"
+          },
+          "author": "boucadair",
+          "authorAssociation": "CONTRIBUTOR",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-12-07T19:35:59Z",
+          "updatedAt": "2026-12-07T19:35:59Z",
+          "comments": []
+        }
+      ]
+    },
+    {
+      "number": 57,
+      "id": "PR_kwDOQpLumc8AAAABU5FX3Q",
+      "title": "Nits from Marc Blanchet's INTDIR review",
+      "url": "https://github.com/ietf-wg-v6ops/draft-itef-v6ops-ipv6-app-testing/pull/57",
+      "state": "MERGED",
+      "author": "philsbln",
+      "authorAssociation": "COLLABORATOR",
+      "assignees": [],
+      "labels": [],
+      "body": "",
+      "createdAt": "2026-12-07T17:46:50Z",
+      "updatedAt": "2026-12-08T07:36:09Z",
+      "baseRepository": "ietf-wg-v6ops/draft-itef-v6ops-ipv6-app-testing",
+      "baseRefName": "main",
+      "baseRefOid": "dc91463a4f7cbcc400275eadc89c970096ded02f",
+      "headRepository": "ietf-wg-v6ops/draft-itef-v6ops-ipv6-app-testing",
+      "headRefName": "int-dir-nits",
+      "headRefOid": "915a888924c6c04381fac61d209f983e16f6f96b",
+      "closedAt": "2026-12-08T07:36:09Z",
+      "mergedAt": "2026-12-08T07:36:09Z",
+      "mergedBy": "philsbln",
+      "mergeCommit": {
+        "oid": "014e814901672cb8829c0f8c9a9081341d66329d"
+      },
       "comments": [],
       "reviews": []
     }
