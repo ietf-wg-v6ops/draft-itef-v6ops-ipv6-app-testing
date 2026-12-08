@@ -75,7 +75,8 @@ Table of Contents
      2.3.  Lifecycle Functions
    3.  Testing Objectives
      3.1.  Connectivity Scenarios
-     3.2.  Testing with Intermediaries (e.g., Proxies)
+     3.2.  Testing with Intermediaries (e.g., Proxies and
+            Load-Balancers)
      3.3.  Testing Name Resolution Issues
        3.3.1.  Missing DNS Resource Records
        3.3.2.  Incorrect DNS Resource Records
@@ -384,15 +385,15 @@ Table of Contents
 
          Table 1: Connectivity scenario combinations to consider
 
-3.2.  Testing with Intermediaries (e.g., Proxies)
+3.2.  Testing with Intermediaries (e.g., Proxies and Load-Balancers)
 
    Many application protocols support communicating across
-   intermediaries, most commonly HTTP CONNECT [RFC9110], SOCKS
-   [RFC1928], or MASQUE [MASQUE] proxies.  P2P applications often
-   support TURN [RFC8656] as an intermediary to traverse NAT and provide
-   connectivity between IPv4-only and IPv6-only hosts.  When testing
-   connectivity scenarios for such an application, the additional test
-   cases including a proxy MUST also be validated.
+   intermediaries, including HTTP CONNECT [RFC9110], SOCKS [RFC1928], or
+   MASQUE [MASQUE] proxies.  P2P applications often support TURN
+   [RFC8656] as an intermediary to traverse NAT and provide connectivity
+   between IPv4-only and IPv6-only hosts.  When testing connectivity
+   scenarios for such an application, the additional test cases
+   including a proxy MUST also be validated.
 
    As a proxy can convert between address families, all combinations
    shown in Table 2, consisting of base scenarios towards the proxy and
@@ -420,6 +421,12 @@ Table of Contents
 
          Table 2: Base scenario combinations including a proxy to
                         consider for IPv6 testing
+
+   Depending on the architecture of an application to be tested,
+   communications may also cross load-balancers or reverse proxies.
+   Testing of such architectures may be carried our analogously to other
+   proxies or considered as separate communications before and after the
+   load-balancer (as discussed in Section 3.8).
 
 3.3.  Testing Name Resolution Issues
 
@@ -1436,7 +1443,7 @@ A.2.  Architecture
    analytics solution directly into the customer's browser.  The backend
    is composed of the following components:
 
-   *  a Load Balancer (LB) that terminates TLS, serves the static
+   *  a Load-Balancer (LB) that terminates TLS, serves the static
       content, and reverse-proxies API requests to the business logic;
 
    *  a Business Microservice (BMS) that implements the shop's business
