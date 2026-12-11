@@ -52,9 +52,15 @@ normative:
 informative:
   RFC7084bis: I-D.ietf-v6ops-rfc7084bis
   V6MOPS: I-D.ietf-v6ops-6mops
-  RFC6724-update: I-D.ietf-6man-rfc6724-update
   MASQUE: I-D.draft-schinazi-masque-proxy
   HEv3: I-D.ietf-happy-happyeyeballs-v3
+  PROXY-PROTO:
+    target: https://www.haproxy.org/download/3.1/doc/proxy-protocol.txt
+    title:  The PROXY protocol Versions 1 & 2
+    author:
+     -
+       ins: W. Tarreau
+       name: Willy Tarreau
   CN-CAC-2023:
     target: http://www.cac.gov.cn/2023-04/27/c_1684239012351367.htm
     title: 2023 Work Arrangement for Further Promoting Large-scale IPv6 Deployment and Application
@@ -222,10 +228,10 @@ MTU issues, as described in {{Section 7.4.5 of V6MOPS}}, that may arise from the
 
 This document also does not separate IPv4-only cases with and without NAT. While applications exist that assume NAT for IPv4 and do not work without, these issues are usually also revealed by the IPv6 scenarios.
 
-For the IPv6-only data center case, where servers may be exposed to the IPv4-only Internet using NAT46 (e.g., {{?RFC7755}}), the case marked as IPv6-only-DC in {{scn_combinations}} SHOULD also be considered. This case MAY be omitted for deployments targeting IPv6-only clients.
+For the IPv6-only data center case, where servers may be exposed to the IPv4-only Internet using NAT46 (e.g., {{?RFC7755}}), the case marked as IPv6-only-DC in {{scn_combinations}} should also be considered. This case MAY be omitted for deployments targeting IPv6-only clients.
 
 The other combinations are unlikely to exhibit additional problems for 'client/server'-based applications and, therefore, are marked as *extended* in {{scn_combinations}}.
-For P2P applications and applications with complex connection handling such as using Session Traversal Utilities for NAT (STUN) {{?RFC8489}} or Traversal Using Relays around NAT (TURN) {{?RFC8656}}, scenarios classified as *extended* SHOULD NOT be skipped.
+For P2P applications and applications with complex connection handling such as using Session Traversal Utilities for NAT (STUN) {{?RFC8489}} or Traversal Using Relays around NAT (TURN) {{?RFC8656}}, scenarios classified as *extended* should not be skipped.
 
 | Client               | Server               | Classification |
 | :---                 | :---                 | :---:          |
@@ -245,9 +251,9 @@ For P2P applications and applications with complex connection handling such as u
 
 Many application protocols support communicating across intermediaries, including HTTP CONNECT {{?RFC9110}}, SOCKS {{?RFC1928}}, or MASQUE {{MASQUE}} proxies.
 P2P applications often support TURN {{?RFC8656}} as an intermediary to traverse NAT and provide connectivity between IPv4-only and IPv6-only hosts.
-When testing connectivity scenarios for such an application, the additional test cases including a proxy MUST also be validated.
+When testing such an application, the all relevant connectivity scenario combinations before/after the proxy MUST also be validated.
 
-As a proxy can convert between address families, all combinations shown in {{scn_proxy}},
+In particular, as a proxy can convert between address families, all combinations shown in {{scn_proxy}},
 consisting of base scenarios towards the proxy and (assuming the same scenarios on both sides of the proxy) the respective base scenarios from the proxy to the server, should be considered for testing.
 
 | Client               | Proxy                | Server           |
@@ -262,9 +268,13 @@ consisting of base scenarios towards the proxy and (assuming the same scenarios 
 {: #scn_proxy title="Base scenario combinations including a proxy to consider for IPv6 testing"}
 
 Depending on the architecture of an application to be tested, communications
-may also cross load-balancers or reverse proxies. Testing of such architectures may
-be carried our analogously to other proxies or considered as separate communications
-before and after the load-balancer (as discussed in {{complex-apps}}).
+may also cross load-balancers or reverse proxies.
+As these proxies may, e.g., modify headers, effect sessions, or insert
+additional headers to preserve original IP addresses {{PROXY-PROTO}},
+load-balancers should not be considered transparent a priori.
+Testing of such architectures may be carried our analogously to other proxies or
+considered as separate communications before and after the load-balancer (as
+discussed in {{complex-apps}}).
 
 ## Testing Name Resolution Issues
 
@@ -306,14 +316,13 @@ IPv6-only clients with NAT64 that rely on DNS64 only are expected to fail, as th
 
 Testing with IPv4-Mapped IPv6 addresses {{RFC4291}} in AAAA resource records is also RECOMMENDED.
 While putting something that is technically an IPv4 address into an AAAA resource record makes no sense
-and is considered a misconfiguration, it has been seen in the wild. It SHOULD NOT confuse the client
+and is considered a misconfiguration, it has been seen in the wild. It MUST NOT confuse the client
 and MUST NOT circumvent security measures like allow/deny lists.
 
 ### DNS Delegation Issues
 
-Integration testing for cloud applications MUST verify that the necessary domain names are resolvable from IPv4-only or IPv6-only-strict DNS resolvers.
+Integration testing for applications providing endpoints MUST verify that the necessary domain names are resolvable from IPv4-only or IPv6-only-strict DNS resolvers.
 {{?RFC10001}} describes common misconfigurations breaking IPv4-only or IPv6-only-strict in detail and provides guidance how to avoid these.
-Applications providing endpoints SHOULD test against these misconfigurations.
 
 ### Testing with IP Address Literals
 
@@ -328,10 +337,10 @@ Applications SHOULD be tested whether they correctly resolve and display reverse
 
 ### Testing with Link-local Names
 
-A name such as `example.local` can resolve, e.g., through DNS-Based Service Discovery {{?RFC6762}},
-to one or both of a link-local IPv4 address {{?RFC3927}} and a link-local IPv6 address.
-The latter is incomplete and possibly ambiguous unless associated with the relevant zone identifier or zone index {{!RFC4007}}.
+A name such as `example.local` can resolve, e.g., through mDNS {{?RFC6762}}, to a link-local IPv6 address.
+This is incomplete and possibly ambiguous unless associated with the relevant zone identifier or zone index {{!RFC4007}}.
 Applications SHOULD be tested to determine whether they work as expected with link-local names, particularly on a host with multiple network interfaces.
+
 
 ## Testing with Different Transports
 
@@ -363,7 +372,7 @@ Testing applications against these scenarios can become a key enabler for users'
 especially during a transition phase where partially broken connectivity is expected more frequently.
 
 While this document provides no comprehensive guide on how to test for these network issues,
-it is  REQUIRED to check applications with dual-stack servers for partial blackholing and MTU issues by testing with IPv4-only and IPv6-only-strict clients during deployment and integration testing.
+it is  REQUIRED to check applications with dual-stack servers for inconsistent dropping/filtering of packets, and MTU issues by testing with IPv4-only and IPv6-only-strict clients during deployment and integration testing.
 Note that in some cases, connectivity issues may only become apparent late in the communication process, for example, after a successful TCP handshake / QUIC initial packet, but before a TLS handshake succeeds.
 Because these issues can occur outside the testers' control, it is advisable to simulate them and ensure the application's behavior supports detecting and analyzing these errors.
 
@@ -458,7 +467,7 @@ For example, the IPv6 address `2001:db8::1` can be written as `2001:db8:0:0:0:0:
 While custom logic to check, parse and process addresses is often error-prone and should be validated thoroughly,
 modern environments and frameworks usually provide data structures that encapsulate the canonical binary representation and include methods for parsing the various textual representations, comparing addresses, performing subnet operations, and rendering addresses in a consistent format.
 
-For situations where textual representation of IPv6 addresses is needed -- such as in user interfaces, logging output, and text-based data formats such as JSON, YAML, TOML, and XML -- {{!RFC5952}} provides recommendations on which of the valid textual representations should be used.
+For situations where textual representation of IPv6 addresses is needed -- such as in user interfaces, logging output, and text-based data formats such as JSON, YAML, TOML, and XML -- {{!RFC5952}} provides recommendations on which of the valid textual representations should be used for IPv6 addresses.
 Applications MUST be tested whether they follow {{!RFC5952}} when rendering IPv6 addresses in textual form,
 as required by national regulations such as {{US-NIST.SP.500-267Ar1}},
 while accepting all valid representations defined in {{!RFC4291}}.
@@ -466,7 +475,8 @@ while accepting all valid representations defined in {{!RFC4291}}.
 ## IPv4 Addresses Represented or Embedded in IPv6 Addresses {#ipv4-mapped}
 
 IPv4 addresses can also be represented as IPv4-mapped IPv6 addresses (see {{Section 2.5.5.2 of !RFC4291}}) or as IPv4-converted IPv6 addresses (see {{Section 1.3 of !RFC6052}}).
-Depending on the environment an application is running in, functionality concerned with IPv4 addresses (e.g., allow/deny lists or logging) MUST be tested again all representations that are expected to occur in the particular environment and SHOULD behave consistent with IPv4 addresses (e.g., deny access from IPv4 addresses listed in a deny list even when received as IPv4-mapped IPv6 address or as an IPv4-converted address when a server is expected to be deployed in an IPv6-only with NAT64 scenario).
+While IPv4-mapped IPv6 addresses MUST never be used as a source and destination address on a packet, they might occur as meta data.
+Depending on the environment an application is running in, functionality concerned with IPv4 addresses (e.g., allow/deny lists or logging) MUST be tested again all representations that are expected to occur in the particular environment and MUST behave consistent with IPv4 addresses (e.g., deny access from IPv4 addresses listed in a deny list even when received as IPv4-mapped IPv6 address or as an IPv4-converted address when a server is expected to be deployed in an IPv6-only with NAT64 scenario).
 
 
 # Testing Strategies {#strategies}
@@ -551,7 +561,7 @@ As already discussed in {{lifecycle-considerations}}, special care should be tak
 
 The destination address selection algorithm in {{!RFC6724}} filters unavailable address families (Rule 1),
 de-prioritizes non-matching address families (Rule 2), and clearly prioritizes IPv6 Global Unicast Addresses (GUAs) ({{Section 2.5.4 of !RFC4291}}) over IPv4 addresses.
-Some OSes and alternative resolver libraries, such as {{C-ARES}}, implement {{RFC6724}} correctly. However, at the time of writing this document, major operating systems are still implementing the old behavior from {{?RFC3484}} -- if an application relies on behavior updated through {{RFC6724}} or {{RFC6724-update}}, especially preference of ULA, integration testing against this behavior SHOULD be performed.
+Some OSes and alternative resolver libraries, such as {{C-ARES}}, implement {{RFC6724}} correctly. However, at the time of writing this document, major operating systems are still implementing the old behavior from {{?RFC3484}} -- if an application relies on behavior updated through {{RFC6724}} or {{?RFC10076}}, especially preference of ULA, integration testing against this behavior SHOULD be performed.
 
 Beyond that, there are several notable and widely used implementations that implement an address selection algorithm different from {{RFC6724}} or its predecessor {{?RFC3484}}, causing unexpected behavior and other hard-to-debug errors. {{rfc6424-ign-examples}} contains some prominent contemporary examples.
 
@@ -574,7 +584,7 @@ e.g., checking that an IPv6 address is in `2000::/3`.
 Therefore, test cases should include IPv6 addresses from GUA (`2000::/3`), ULA (`fc00::/7`), and NAT64 WKP (`64:ff9b::/96`), as well as link-local (`fe80::/10`) range.
 
 The link-local range needs special attention as addresses are incomplete and possibly ambiguous unless associated with the relevant zone identifier or zone index {{!RFC4007}}.
-Testing should verify that the zone identifier or zone index are correctly displayed and can be passed if endpoints may be link-local addresses.
+Testing should verify that the zone identifier or zone index are correctly displayed and can be passed as described in {{!RFC9844}} if endpoints may be link-local addresses.
 
 ## Connectivity Checks
 
