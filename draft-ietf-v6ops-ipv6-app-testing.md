@@ -111,7 +111,7 @@ informative:
 
 --- abstract
 
-This document provides guidance for application developers and Software-as-a-Service (SaaS) providers on how to approach testing for IPv4-only, Dual-stack (IPv4+IPv6), and IPv6-only scenarios, including "IPv6-only-strict" scenarios without any connectivity towards any relevant IPv4 endpoint.
+This document provides guidance for application developers and Software-as-a-Service (SaaS) providers on how to approach testing for IPv4-only, Dual-stack (IPv4+IPv6), and IPv6-only unicast scenarios, including "IPv6-only-strict" scenarios without any connectivity towards any relevant IPv4 endpoint.
 
 The document also discusses common misconceptions about the degree to which Operating Systems and libraries can abstract IPv6 issues away
 and explains common regressions to avoid when deploying IPv6 support.
@@ -139,8 +139,9 @@ Testing cloud applications poses an additional challenge, as these are typically
 Enabling these applications to communicate over IPv6 requires careful analysis of data flows towards services, between components, and towards external services as well as analysis where IPv6 addresses may occur as metadata.
 
 As the scope of applications to be guided by this document ranges from small command-line tools to huge cloud-based systems,
-not all details discussed here are relevant for all applications.
-However, the underlying idea of how to approach IPv6 application testing is the same for all of these:
+but is limited to unicast use cases as multicast applications are still far more involved with network stack implementation details and require more adoption to IPv6 and modern multicast architectures.
+While not all details discussed here are relevant for all applications,
+the underlying idea of how to approach IPv6 application testing is the same for all of these:
 Do not invent new tests for IPv6, but instead test whether the functional correctness is given irrespective of the address family used for communication. In cases where IP addresses are processed as data, make sure to update the tests to support IPv4 and IPv6 addresses.
 
 The remainder of this document is organized as follows:
@@ -217,6 +218,7 @@ While this section assumes that the communication scenarios are under full contr
 {{scn_combinations}} lists the combinations of connectivity scenarios that should be considered when testing the application for IPv6 issues.
 Not testing some of these cases may lead to failures in operations.
 While the involved parties are listed here as "client" and "server" to reflect the most common case, the combinations can be used the same way when considering Peer-to-Peer (P2P) applications -- with "client" representing the initiating or first acting party.
+Multicast applications are out of scope for this document.
 
 The first five scenarios marked as *base* should cover all major code paths and fallback conditions and MUST be validated to work as expected unless the application's architecture or deployment makes them irrelevant (see {{complex-apps}} for further discussion).
 These include Dual-stack clients combined with IPv4-only and IPv6-only-strict servers, to test whether the additional address family confuses the client.
@@ -372,7 +374,7 @@ Testing applications against these scenarios can become a key enabler for users'
 especially during a transition phase where partially broken connectivity is expected more frequently.
 
 While this document provides no comprehensive guide on how to test for these network issues,
-it is  REQUIRED to check applications with dual-stack servers for inconsistent dropping/filtering of packets, and MTU issues by testing with IPv4-only and IPv6-only-strict clients during deployment and integration testing.
+it is REQUIRED to check applications with dual-stack servers for inconsistent dropping/filtering of packets, and MTU issues by testing with IPv4-only and IPv6-only-strict clients during deployment and integration testing.
 Note that in some cases, connectivity issues may only become apparent late in the communication process, for example, after a successful TCP handshake / QUIC initial packet, but before a TLS handshake succeeds.
 Because these issues can occur outside the testers' control, it is advisable to simulate them and ensure the application's behavior supports detecting and analyzing these errors.
 
@@ -475,8 +477,9 @@ while accepting all valid representations defined in {{!RFC4291}}.
 ## IPv4 Addresses Represented or Embedded in IPv6 Addresses {#ipv4-mapped}
 
 IPv4 addresses can also be represented as IPv4-mapped IPv6 addresses (see {{Section 2.5.5.2 of !RFC4291}}) or as IPv4-converted IPv6 addresses (see {{Section 1.3 of !RFC6052}}).
-While IPv4-mapped IPv6 addresses MUST never be used as a source and destination address on a packet, they might occur as meta data.
 Depending on the environment an application is running in, functionality concerned with IPv4 addresses (e.g., allow/deny lists or logging) MUST be tested again all representations that are expected to occur in the particular environment and MUST behave consistent with IPv4 addresses (e.g., deny access from IPv4 addresses listed in a deny list even when received as IPv4-mapped IPv6 address or as an IPv4-converted address when a server is expected to be deployed in an IPv6-only with NAT64 scenario).
+
+It is RECOMMENDED to double-check that IPv4-mapped IPv6 addresses are only used to represent IPv4-addresses in internal IPv6 data structures and never used as a source or destination IPv6 address on the wire.
 
 
 # Testing Strategies {#strategies}
@@ -596,7 +599,7 @@ Applications should prefer implementing appropriate error handling for connectiv
 ## Address Bindings in Server Backends
 
 Some backend services use the remote IP address of previous requests as an additional security mechanism and prevent subsequent requests from different addresses.
-Address changes, e.g., through Happy Eyeballs implementations trying to switch address family or carrier grade NAT64 implementations mapping a subsequent request to a different source, may therefore break within a session on these events.
+Address changes, e.g., through switching temporary addresses, Happy Eyeballs implementations trying to switch address family or carrier grade NAT64 implementations mapping a subsequent request to a different source, may therefore break within a session on these events.
 
 ## Misbehaving Middleboxes
 
