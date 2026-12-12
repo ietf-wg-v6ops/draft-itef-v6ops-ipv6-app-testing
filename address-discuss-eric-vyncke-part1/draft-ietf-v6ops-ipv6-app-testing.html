@@ -9,7 +9,7 @@
 <meta content="Kyle Ouellette" name="author">
 <meta content="Ben Patton" name="author">
 <meta content='
-       This document provides guidance for application developers and Software-as-a-Service (SaaS) providers on how to approach testing for IPv4-only, Dual-stack (IPv4+IPv6), and IPv6-only scenarios, including "IPv6-only-strict" scenarios without any connectivity towards any relevant IPv4 endpoint. 
+       This document provides guidance for application developers and Software-as-a-Service (SaaS) providers on how to approach testing for IPv4-only, Dual-stack (IPv4+IPv6), and IPv6-only unicast scenarios, including "IPv6-only-strict" scenarios without any connectivity towards any relevant IPv4 endpoint. 
        The document also discusses common misconceptions about the degree to which Operating Systems and libraries can abstract IPv6 issues away
 and explains common regressions to avoid when deploying IPv6 support. 
     ' name="description">
@@ -1055,7 +1055,7 @@ svg {
 </tr></thead>
 <tfoot><tr>
 <td class="left">Tiesel, et al.</td>
-<td class="center">Expires 14 June 2027</td>
+<td class="center">Expires 15 June 2027</td>
 <td class="right">[Page]</td>
 </tr></tfoot>
 </table>
@@ -1068,12 +1068,12 @@ svg {
 <dd class="internet-draft">draft-ietf-v6ops-ipv6-app-testing-latest</dd>
 <dt class="label-published">Published:</dt>
 <dd class="published">
-<time datetime="2026-12-11" class="published">11 December 2026</time>
+<time datetime="2026-12-12" class="published">12 December 2026</time>
     </dd>
 <dt class="label-intended-status">Intended Status:</dt>
 <dd class="intended-status">Best Current Practice</dd>
 <dt class="label-expires">Expires:</dt>
-<dd class="expires"><time datetime="2027-06-14">14 June 2027</time></dd>
+<dd class="expires"><time datetime="2027-06-15">15 June 2027</time></dd>
 <dt class="label-authors">Authors:</dt>
 <dd class="authors">
 <div class="author">
@@ -1094,7 +1094,7 @@ svg {
 <h1 id="title">Recommendations for IPv6 Testing of Applications</h1>
 <section id="section-abstract">
       <h2 id="abstract"><a href="#abstract" class="selfRef">Abstract</a></h2>
-<p id="section-abstract-1">This document provides guidance for application developers and Software-as-a-Service (SaaS) providers on how to approach testing for IPv4-only, Dual-stack (IPv4+IPv6), and IPv6-only scenarios, including "IPv6-only-strict" scenarios without any connectivity towards any relevant IPv4 endpoint.<a href="#section-abstract-1" class="pilcrow">¶</a></p>
+<p id="section-abstract-1">This document provides guidance for application developers and Software-as-a-Service (SaaS) providers on how to approach testing for IPv4-only, Dual-stack (IPv4+IPv6), and IPv6-only unicast scenarios, including "IPv6-only-strict" scenarios without any connectivity towards any relevant IPv4 endpoint.<a href="#section-abstract-1" class="pilcrow">¶</a></p>
 <p id="section-abstract-2">The document also discusses common misconceptions about the degree to which Operating Systems and libraries can abstract IPv6 issues away
 and explains common regressions to avoid when deploying IPv6 support.<a href="#section-abstract-2" class="pilcrow">¶</a></p>
 </section>
@@ -1132,7 +1132,7 @@ and explains common regressions to avoid when deploying IPv6 support.<a href="#s
         time. It is inappropriate to use Internet-Drafts as reference
         material or to cite them other than as "work in progress."<a href="#section-boilerplate.1-3" class="pilcrow">¶</a></p>
 <p id="section-boilerplate.1-4">
-        This Internet-Draft will expire on 14 June 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
+        This Internet-Draft will expire on 15 June 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="copyright">
@@ -1388,8 +1388,9 @@ While many application developers assume that the network abstractions of an OS,
 <p id="section-1-4">Testing cloud applications poses an additional challenge, as these are typically composed of hundreds to thousands of micro and macroservices, forming a complex distributed system that requires intricate communication and orchestration infrastructure to operate.
 Enabling these applications to communicate over IPv6 requires careful analysis of data flows towards services, between components, and towards external services as well as analysis where IPv6 addresses may occur as metadata.<a href="#section-1-4" class="pilcrow">¶</a></p>
 <p id="section-1-5">As the scope of applications to be guided by this document ranges from small command-line tools to huge cloud-based systems,
-not all details discussed here are relevant for all applications.
-However, the underlying idea of how to approach IPv6 application testing is the same for all of these:
+but is limited to unicast use cases as multicast applications are still far more involved with network stack implementation details and require more adoption to IPv6 and modern multicast architectures.
+While not all details discussed here are relevant for all applications,
+the underlying idea of how to approach IPv6 application testing is the same for all of these:
 Do not invent new tests for IPv6, but instead test whether the functional correctness is given irrespective of the address family used for communication. In cases where IP addresses are processed as data, make sure to update the tests to support IPv4 and IPv6 addresses.<a href="#section-1-5" class="pilcrow">¶</a></p>
 <p id="section-1-6">The remainder of this document is organized as follows:
 <a href="#definitions" class="auto internal xref">Section 2</a> contains the base definitions and scenarios used throughout the document.
@@ -1525,7 +1526,8 @@ Testing for application-specific or protocol-specific issues is out of scope.<a 
         </h3>
 <p id="section-3.1-1"><a href="#scn_combinations" class="auto internal xref">Table 1</a> lists the combinations of connectivity scenarios that should be considered when testing the application for IPv6 issues.
 Not testing some of these cases may lead to failures in operations.
-While the involved parties are listed here as "client" and "server" to reflect the most common case, the combinations can be used the same way when considering Peer-to-Peer (P2P) applications -- with "client" representing the initiating or first acting party.<a href="#section-3.1-1" class="pilcrow">¶</a></p>
+While the involved parties are listed here as "client" and "server" to reflect the most common case, the combinations can be used the same way when considering Peer-to-Peer (P2P) applications -- with "client" representing the initiating or first acting party.
+Multicast applications are out of scope for this document.<a href="#section-3.1-1" class="pilcrow">¶</a></p>
 <p id="section-3.1-2">The first five scenarios marked as <em>base</em> should cover all major code paths and fallback conditions and <span class="bcp14">MUST</span> be validated to work as expected unless the application's architecture or deployment makes them irrelevant (see <a href="#complex-apps" class="auto internal xref">Section 3.8</a> for further discussion).
 These include Dual-stack clients combined with IPv4-only and IPv6-only-strict servers, to test whether the additional address family confuses the client.
 The document also includes the cases with Dual-stack server and both IPv4-only and IPv6-only-strict clients, to test whether a single address family at client side works as anticipated and to look at the transition case using NAT64.<a href="#section-3.1-2" class="pilcrow">¶</a></p>
@@ -1814,7 +1816,7 @@ Disabling either address family may therefore break a scenario that seems to fun
 Testing applications against these scenarios can become a key enabler for users' acceptance of IPv6,
 especially during a transition phase where partially broken connectivity is expected more frequently.<a href="#section-3.5-3" class="pilcrow">¶</a></p>
 <p id="section-3.5-4">While this document provides no comprehensive guide on how to test for these network issues,
-it is  <span class="bcp14">REQUIRED</span> to check applications with dual-stack servers for inconsistent dropping/filtering of packets, and MTU issues by testing with IPv4-only and IPv6-only-strict clients during deployment and integration testing.
+it is <span class="bcp14">REQUIRED</span> to check applications with dual-stack servers for inconsistent dropping/filtering of packets, and MTU issues by testing with IPv4-only and IPv6-only-strict clients during deployment and integration testing.
 Note that in some cases, connectivity issues may only become apparent late in the communication process, for example, after a successful TCP handshake / QUIC initial packet, but before a TLS handshake succeeds.
 Because these issues can occur outside the testers' control, it is advisable to simulate them and ensure the application's behavior supports detecting and analyzing these errors.<a href="#section-3.5-4" class="pilcrow">¶</a></p>
 </section>
@@ -1936,8 +1938,8 @@ while accepting all valid representations defined in <span>[<a href="#RFC4291" c
 <a href="#section-3.11" class="section-number selfRef">3.11. </a><a href="#name-ipv4-addresses-represented-" class="section-name selfRef">IPv4 Addresses Represented or Embedded in IPv6 Addresses</a>
         </h3>
 <p id="section-3.11-1">IPv4 addresses can also be represented as IPv4-mapped IPv6 addresses (see <span><a href="https://rfc-editor.org/rfc/rfc4291#section-2.5.5.2" class="relref">Section 2.5.5.2</a> of [<a href="#RFC4291" class="cite xref">RFC4291</a>]</span>) or as IPv4-converted IPv6 addresses (see <span><a href="https://rfc-editor.org/rfc/rfc6052#section-1.3" class="relref">Section 1.3</a> of [<a href="#RFC6052" class="cite xref">RFC6052</a>]</span>).
-While IPv4-mapped IPv6 addresses <span class="bcp14">MUST</span> never be used as a source and destination address on a packet, they might occur as meta data.
 Depending on the environment an application is running in, functionality concerned with IPv4 addresses (e.g., allow/deny lists or logging) <span class="bcp14">MUST</span> be tested again all representations that are expected to occur in the particular environment and <span class="bcp14">MUST</span> behave consistent with IPv4 addresses (e.g., deny access from IPv4 addresses listed in a deny list even when received as IPv4-mapped IPv6 address or as an IPv4-converted address when a server is expected to be deployed in an IPv6-only with NAT64 scenario).<a href="#section-3.11-1" class="pilcrow">¶</a></p>
+<p id="section-3.11-2">It is <span class="bcp14">RECOMMENDED</span> to double-check that IPv4-mapped IPv6 addresses are only used to represent IPv4-addresses in internal IPv6 data structures and never used as a source or destination IPv6 address on the wire.<a href="#section-3.11-2" class="pilcrow">¶</a></p>
 </section>
 </div>
 </section>
@@ -2099,7 +2101,7 @@ Applications should prefer implementing appropriate error handling for connectiv
 <a href="#section-5.7" class="section-number selfRef">5.7. </a><a href="#name-address-bindings-in-server-" class="section-name selfRef">Address Bindings in Server Backends</a>
         </h3>
 <p id="section-5.7-1">Some backend services use the remote IP address of previous requests as an additional security mechanism and prevent subsequent requests from different addresses.
-Address changes, e.g., through Happy Eyeballs implementations trying to switch address family or carrier grade NAT64 implementations mapping a subsequent request to a different source, may therefore break within a session on these events.<a href="#section-5.7-1" class="pilcrow">¶</a></p>
+Address changes, e.g., through switching temporary addresses, Happy Eyeballs implementations trying to switch address family or carrier grade NAT64 implementations mapping a subsequent request to a different source, may therefore break within a session on these events.<a href="#section-5.7-1" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="misbehaving-middleboxes">

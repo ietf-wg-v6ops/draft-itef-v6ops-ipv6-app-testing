@@ -5,9 +5,9 @@
 v6ops                                                       P. S. Tiesel
 Internet-Draft                                                    SAP SE
 Intended status: Best Current Practice                      K. Ouellette
-Expires: 14 June 2027                                          B. Patton
+Expires: 15 June 2027                                          B. Patton
                                                                  UNH-IOL
-                                                        11 December 2026
+                                                        12 December 2026
 
 
             Recommendations for IPv6 Testing of Applications
@@ -17,9 +17,9 @@ Abstract
 
    This document provides guidance for application developers and
    Software-as-a-Service (SaaS) providers on how to approach testing for
-   IPv4-only, Dual-stack (IPv4+IPv6), and IPv6-only scenarios, including
-   "IPv6-only-strict" scenarios without any connectivity towards any
-   relevant IPv4 endpoint.
+   IPv4-only, Dual-stack (IPv4+IPv6), and IPv6-only unicast scenarios,
+   including "IPv6-only-strict" scenarios without any connectivity
+   towards any relevant IPv4 endpoint.
 
    The document also discusses common misconceptions about the degree to
    which Operating Systems and libraries can abstract IPv6 issues away
@@ -55,7 +55,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 14 June 2027.
+   This Internet-Draft will expire on 15 June 2027.
 
 Copyright Notice
 
@@ -191,14 +191,17 @@ Table of Contents
    may occur as metadata.
 
    As the scope of applications to be guided by this document ranges
-   from small command-line tools to huge cloud-based systems, not all
-   details discussed here are relevant for all applications.  However,
-   the underlying idea of how to approach IPv6 application testing is
-   the same for all of these: Do not invent new tests for IPv6, but
-   instead test whether the functional correctness is given irrespective
-   of the address family used for communication.  In cases where IP
-   addresses are processed as data, make sure to update the tests to
-   support IPv4 and IPv6 addresses.
+   from small command-line tools to huge cloud-based systems, but is
+   limited to unicast use cases as multicast applications are still far
+   more involved with network stack implementation details and require
+   more adoption to IPv6 and modern multicast architectures.  While not
+   all details discussed here are relevant for all applications, the
+   underlying idea of how to approach IPv6 application testing is the
+   same for all of these: Do not invent new tests for IPv6, but instead
+   test whether the functional correctness is given irrespective of the
+   address family used for communication.  In cases where IP addresses
+   are processed as data, make sure to update the tests to support IPv4
+   and IPv6 addresses.
 
    The remainder of this document is organized as follows: Section 2
    contains the base definitions and scenarios used throughout the
@@ -332,6 +335,7 @@ Table of Contents
    to reflect the most common case, the combinations can be used the
    same way when considering Peer-to-Peer (P2P) applications -- with
    "client" representing the initiating or first acting party.
+   Multicast applications are out of scope for this document.
 
    The first five scenarios marked as _base_ should cover all major code
    paths and fallback conditions and MUST be validated to work as
@@ -784,17 +788,20 @@ Table of Contents
 
    IPv4 addresses can also be represented as IPv4-mapped IPv6 addresses
    (see Section 2.5.5.2 of [RFC4291]) or as IPv4-converted IPv6
-   addresses (see Section 1.3 of [RFC6052]).  While IPv4-mapped IPv6
-   addresses MUST never be used as a source and destination address on a
-   packet, they might occur as meta data.  Depending on the environment
-   an application is running in, functionality concerned with IPv4
-   addresses (e.g., allow/deny lists or logging) MUST be tested again
-   all representations that are expected to occur in the particular
-   environment and MUST behave consistent with IPv4 addresses (e.g.,
-   deny access from IPv4 addresses listed in a deny list even when
-   received as IPv4-mapped IPv6 address or as an IPv4-converted address
-   when a server is expected to be deployed in an IPv6-only with NAT64
-   scenario).
+   addresses (see Section 1.3 of [RFC6052]).  Depending on the
+   environment an application is running in, functionality concerned
+   with IPv4 addresses (e.g., allow/deny lists or logging) MUST be
+   tested again all representations that are expected to occur in the
+   particular environment and MUST behave consistent with IPv4 addresses
+   (e.g., deny access from IPv4 addresses listed in a deny list even
+   when received as IPv4-mapped IPv6 address or as an IPv4-converted
+   address when a server is expected to be deployed in an IPv6-only with
+   NAT64 scenario).
+
+   It is RECOMMENDED to double-check that IPv4-mapped IPv6 addresses are
+   only used to represent IPv4-addresses in internal IPv6 data
+   structures and never used as a source or destination IPv6 address on
+   the wire.
 
 4.  Testing Strategies
 
@@ -993,11 +1000,11 @@ Table of Contents
 
    Some backend services use the remote IP address of previous requests
    as an additional security mechanism and prevent subsequent requests
-   from different addresses.  Address changes, e.g., through Happy
-   Eyeballs implementations trying to switch address family or carrier
-   grade NAT64 implementations mapping a subsequent request to a
-   different source, may therefore break within a session on these
-   events.
+   from different addresses.  Address changes, e.g., through switching
+   temporary addresses, Happy Eyeballs implementations trying to switch
+   address family or carrier grade NAT64 implementations mapping a
+   subsequent request to a different source, may therefore break within
+   a session on these events.
 
 5.8.  Misbehaving Middleboxes
 
