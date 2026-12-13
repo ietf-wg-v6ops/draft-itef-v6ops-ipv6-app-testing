@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-12-08T09:50:08.144024+00:00",
+  "timestamp": "2026-12-13T11:41:49.335173+00:00",
   "repo": "ietf-wg-v6ops/draft-itef-v6ops-ipv6-app-testing",
   "labels": [
     {
@@ -3260,6 +3260,71 @@
       },
       "comments": [],
       "reviews": []
+    },
+    {
+      "number": 58,
+      "id": "PR_kwDOQpLumc8AAAABWKxVaA",
+      "title": "Changes to address Eric Vyncke's comments/DISCUSS",
+      "url": "https://github.com/ietf-wg-v6ops/draft-itef-v6ops-ipv6-app-testing/pull/58",
+      "state": "OPEN",
+      "author": "philsbln",
+      "authorAssociation": "COLLABORATOR",
+      "assignees": [],
+      "labels": [],
+      "body": "",
+      "createdAt": "2026-12-11T20:37:59Z",
+      "updatedAt": "2026-12-13T10:50:35Z",
+      "baseRepository": "ietf-wg-v6ops/draft-itef-v6ops-ipv6-app-testing",
+      "baseRefName": "main",
+      "baseRefOid": "1f601ecbe474a6bf8644a8cc2bbc5877c3e3ce8a",
+      "headRepository": "ietf-wg-v6ops/draft-itef-v6ops-ipv6-app-testing",
+      "headRefName": "address-discuss-eric-vyncke-part1",
+      "headRefOid": "83c65814c5dadca3c4feb3f8436db8ccc440e1ca",
+      "closedAt": null,
+      "mergedAt": null,
+      "mergedBy": null,
+      "mergeCommit": null,
+      "comments": [],
+      "reviews": [
+        {
+          "id": "PRR_kwDOQpLumc8AAAABeKkwcg",
+          "commit": {
+            "abbreviatedOid": "83c6581"
+          },
+          "author": "boucadair",
+          "authorAssociation": "CONTRIBUTOR",
+          "state": "CHANGES_REQUESTED",
+          "body": "",
+          "createdAt": "2026-12-13T10:45:20Z",
+          "updatedAt": "2026-12-13T10:50:34Z",
+          "comments": [
+            {
+              "originalPosition": 80,
+              "body": "```suggestion\nadditional headers to preserve original IP addresses {{?RFC6967}},\n```\n\nMaybe cite rfc6967 instead which covers not only proxy proto, but other approaches.",
+              "createdAt": "2026-12-13T10:45:20Z",
+              "updatedAt": "2026-12-13T10:50:34Z"
+            },
+            {
+              "originalPosition": 90,
+              "body": "```suggestion\nTesting with IPv4-mapped IPv6 addresses {{RFC4291}} in AAAA resource records is also RECOMMENDED.\n```",
+              "createdAt": "2026-12-13T10:45:37Z",
+              "updatedAt": "2026-12-13T10:50:34Z"
+            },
+            {
+              "originalPosition": 145,
+              "body": "```suggestion\nIt is RECOMMENDED to verify that IPv4-mapped IPv6 addresses are only used to represent IPv4-addresses in internal IPv6 data structures and never used as a source or destination IPv6 address on the wire.\n```",
+              "createdAt": "2026-12-13T10:47:47Z",
+              "updatedAt": "2026-12-13T10:50:34Z"
+            },
+            {
+              "originalPosition": 7,
+              "body": "can be removed in favor of a more generic reference, see more inline.",
+              "createdAt": "2026-12-13T10:48:58Z",
+              "updatedAt": "2026-12-13T10:50:34Z"
+            }
+          ]
+        }
+      ]
     }
   ]
 }
