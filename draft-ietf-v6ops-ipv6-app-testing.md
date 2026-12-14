@@ -222,7 +222,7 @@ MTU issues, as described in {{Section 7.4.5 of V6MOPS}}, that may arise from the
 
 This document also does not separate IPv4-only cases with and without NAT. While applications exist that assume NAT for IPv4 and do not work without, these issues are usually also revealed by the IPv6 scenarios.
 
-For the IPv6-only data center case, where servers may be exposed to the IPv4-only Internet using NAT46 (e.g., {{?RFC7755}}), the case marked as IPv6-only-DC in {{scn_combinations}} SHOULD also be considered. This case MAY be omitted for deployments targeting IPv6-only clients.
+If applications are expected to be deployed in an IPv6-only data center, where servers are be exposed to the IPv4-only Internet using NAT46 (e.g., {{?RFC7755}}), the case marked as IPv6-only-DC in {{scn_combinations}} SHOULD also be tested. This case MAY be omitted for deployments targeting only IPv6-only clients.
 
 The other combinations are unlikely to exhibit additional problems for 'client/server'-based applications and, therefore, are marked as *extended* in {{scn_combinations}}.
 For P2P applications and applications with complex connection handling such as using Session Traversal Utilities for NAT (STUN) {{?RFC8489}} or Traversal Using Relays around NAT (TURN) {{?RFC8656}}, scenarios classified as *extended* SHOULD NOT be skipped.
@@ -318,7 +318,7 @@ Applications providing endpoints SHOULD test against these misconfigurations.
 ### Testing with IP Address Literals
 
 Most name resolution libraries support IP literals, i.e., textual representations of IP addresses.
-Applications SHOULD be tested to determine whether they work as expected with IPv4 literals and all IPv6 address representations described in {{!RFC4291}}. Some applications (client or server) may not allow for IPv4 literals.
+Applications SHOULD be tested to determine whether they work as expected with IPv4 literals and all IPv6 address representations described in {{!RFC4291}} unless they intentionally do not accept IP address literals for IPv4 and IPv6.
 
 If there is a use case for link-local communication using IP literals, it MUST be tested whether the zone identifier can be entered as described in {{!RFC9844}} and works as expected.
 
@@ -376,9 +376,9 @@ For IPv6-only-strict scenarios, system administrators may choose to disable IPv4
 In such cases, applications may fail to operate correctly. Applications expecting to bind to an IPv4 loopback address may fail to start when these addresses are unavailable due to a bind failure.
 Applications expecting these addresses to be available for inter-service communication will result in these services being unable to communicate properly.
 
-Because of this, when testing applications for the IPv6-only-strict scenario, it is RECOMMENDED to test the application in an environment without IPv4 on the loopback interface.
+Because of this, when testing applications for the IPv6-only-strict scenario, it is recommended to test the application in an environment without IPv4 on the loopback interface.
 
-If applications are also expected to run on hosts with IPv6 disabled, the symmetric case where ::1 does not work as a loopback SHOULD also be tested.
+If applications are also expected to run on hosts with IPv6 disabled, the symmetric case where ::1 does not work as a loopback should also be tested.
 
 ## Testing Lifecycle Function Considerations {#lifecycle-considerations}
 
