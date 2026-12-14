@@ -54,13 +54,6 @@ informative:
   V6MOPS: I-D.ietf-v6ops-6mops
   MASQUE: I-D.draft-schinazi-masque-proxy
   HEv3: I-D.ietf-happy-happyeyeballs-v3
-  PROXY-PROTO:
-    target: https://www.haproxy.org/download/3.1/doc/proxy-protocol.txt
-    title:  The PROXY protocol Versions 1 & 2
-    author:
-     -
-       ins: W. Tarreau
-       name: Willy Tarreau
   CN-CAC-2023:
     target: http://www.cac.gov.cn/2023-04/27/c_1684239012351367.htm
     title: 2023 Work Arrangement for Further Promoting Large-scale IPv6 Deployment and Application
@@ -272,7 +265,7 @@ consisting of base scenarios towards the proxy and (assuming the same scenarios 
 Depending on the architecture of an application to be tested, communications
 may also cross load-balancers or reverse proxies.
 As these proxies may, e.g., modify headers, effect sessions, or insert
-additional headers to preserve original IP addresses {{PROXY-PROTO}},
+additional headers to preserve original IP addresses {{?RFC6967}},
 load-balancers should not be considered transparent a priori.
 Testing of such architectures may be carried our analogously to other proxies or
 considered as separate communications before and after the load-balancer (as
@@ -316,7 +309,7 @@ CLAT (should behave like Dual-stack as discussed in {{scenarios}}) or
 local IPv6 address synthesis (e.g., as part of a Happy Eyeballs v2 {{RFC8305}} implementation).
 IPv6-only clients with NAT64 that rely on DNS64 only are expected to fail, as the presence of AAAA resource records prevents synthesis of DNS64 records.
 
-Testing with IPv4-Mapped IPv6 addresses {{RFC4291}} in AAAA resource records is also RECOMMENDED.
+Testing with IPv4-mapped IPv6 addresses {{RFC4291}} in AAAA resource records is also RECOMMENDED.
 While putting something that is technically an IPv4 address into an AAAA resource record makes no sense
 and is considered a misconfiguration, it has been seen in the wild. It MUST NOT confuse the client
 and MUST NOT circumvent security measures like allow/deny lists.
@@ -479,7 +472,7 @@ while accepting all valid representations defined in {{!RFC4291}}.
 IPv4 addresses can also be represented as IPv4-mapped IPv6 addresses (see {{Section 2.5.5.2 of !RFC4291}}) or as IPv4-converted IPv6 addresses (see {{Section 1.3 of !RFC6052}}).
 Depending on the environment an application is running in, functionality concerned with IPv4 addresses (e.g., allow/deny lists or logging) MUST be tested again all representations that are expected to occur in the particular environment and MUST behave consistent with IPv4 addresses (e.g., deny access from IPv4 addresses listed in a deny list even when received as IPv4-mapped IPv6 address or as an IPv4-converted address when a server is expected to be deployed in an IPv6-only with NAT64 scenario).
 
-It is RECOMMENDED to double-check that IPv4-mapped IPv6 addresses are only used to represent IPv4-addresses in internal IPv6 data structures and never used as a source or destination IPv6 address on the wire.
+It is RECOMMENDED to verify that IPv4-mapped IPv6 addresses are only used to represent IPv4-addresses in internal IPv6 data structures and never used as a source or destination IPv6 address on the wire.
 
 
 # Testing Strategies {#strategies}
