@@ -5,9 +5,9 @@
 v6ops                                                       P. S. Tiesel
 Internet-Draft                                                    SAP SE
 Intended status: Best Current Practice                      K. Ouellette
-Expires: 15 June 2027                                          B. Patton
+Expires: 17 June 2027                                          B. Patton
                                                                  UNH-IOL
-                                                        12 December 2026
+                                                        14 December 2026
 
 
             Recommendations for IPv6 Testing of Applications
@@ -55,7 +55,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 15 June 2027.
+   This Internet-Draft will expire on 17 June 2027.
 
 Copyright Notice
 
@@ -439,11 +439,11 @@ Table of Contents
    Depending on the architecture of an application to be tested,
    communications may also cross load-balancers or reverse proxies.  As
    these proxies may, e.g., modify headers, effect sessions, or insert
-   additional headers to preserve original IP addresses [PROXY-PROTO],
-   load-balancers should not be considered transparent a priori.
-   Testing of such architectures may be carried our analogously to other
-   proxies or considered as separate communications before and after the
-   load-balancer (as discussed in Section 3.8).
+   additional headers to preserve original IP addresses [RFC6967], load-
+   balancers should not be considered transparent a priori.  Testing of
+   such architectures may be carried our analogously to other proxies or
+   considered as separate communications before and after the load-
+   balancer (as discussed in Section 3.8).
 
 3.3.  Testing Name Resolution Issues
 
@@ -502,7 +502,7 @@ Table of Contents
    the presence of AAAA resource records prevents synthesis of DNS64
    records.
 
-   Testing with IPv4-Mapped IPv6 addresses [RFC4291] in AAAA resource
+   Testing with IPv4-mapped IPv6 addresses [RFC4291] in AAAA resource
    records is also RECOMMENDED.  While putting something that is
    technically an IPv4 address into an AAAA resource record makes no
    sense and is considered a misconfiguration, it has been seen in the
@@ -798,10 +798,9 @@ Table of Contents
    address when a server is expected to be deployed in an IPv6-only with
    NAT64 scenario).
 
-   It is RECOMMENDED to double-check that IPv4-mapped IPv6 addresses are
-   only used to represent IPv4-addresses in internal IPv6 data
-   structures and never used as a source or destination IPv6 address on
-   the wire.
+   It is RECOMMENDED to verify that IPv4-mapped IPv6 addresses are only
+   used to represent IPv4-addresses in internal IPv6 data structures and
+   never used as a source or destination IPv6 address on the wire.
 
 4.  Testing Strategies
 
@@ -1213,11 +1212,6 @@ Table of Contents
               "Nginx doesn't honor net.ipv6.conf.all.disable_ipv6",
               n.d., <https://trac.nginx.org/nginx/ticket/552>.
 
-   [PROXY-PROTO]
-              Tarreau, W., "The PROXY protocol Versions 1 & 2", n.d.,
-              <https://www.haproxy.org/download/3.1/doc/proxy-
-              protocol.txt>.
-
    [RFC1928]  Leech, M., Ganis, M., Lee, Y., Kuris, R., Koblas, D., and
               L. Jones, "SOCKS Protocol Version 5", RFC 1928,
               DOI 10.17487/RFC1928, March 1996,
@@ -1251,6 +1245,12 @@ Table of Contents
               Combination of Stateful and Stateless Translation",
               RFC 6877, DOI 10.17487/RFC6877, April 2013,
               <https://www.rfc-editor.org/rfc/rfc6877>.
+
+   [RFC6967]  Boucadair, M., Touch, J., Levis, P., and R. Penno,
+              "Analysis of Potential Solutions for Revealing a Host
+              Identifier (HOST_ID) in Shared Address Deployments",
+              RFC 6967, DOI 10.17487/RFC6967, June 2013,
+              <https://www.rfc-editor.org/rfc/rfc6967>.
 
    [RFC7084bis]
               Lencse, G., Martinez, J. P., Patton, B., and T. Winters,
