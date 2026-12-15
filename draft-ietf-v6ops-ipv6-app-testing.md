@@ -181,10 +181,9 @@ IPv6-only-strict:
 
 ## Lifecycle Functions {#lifecycle-functions}
 
-Orthogonal to the base scenarios, this document defines lifecycle functions (i.e., the phases in which an application is approached during a simplified lifecycle of the application) in accordance with {{US-NIST.SP.500-267Ar1}} as follows:
+Orthogonal to the base scenarios, this document defines lifecycle functions (i.e., the phases in which an application is approached during a simplified lifecycle of the application) heavily inspired by {{US-NIST.SP.500-267Ar1}} as follows:
 
-- Installation: The installation of the application including any initial configuration required for
-  getting the application in a state where remote services are operational.
+- Installation and Decommissioning: Installing and initially configuring the application to a state where remote services are operational, and decommissioning it when it is no longer needed.
 
 - User Interface: All forms of interactive access to the application (e.g., Web User Interface (UI) or API).
 
@@ -387,17 +386,18 @@ If applications are also expected to run on hosts with IPv6 disabled, the symmet
 
 ## Testing Lifecycle Function Considerations {#lifecycle-considerations}
 
-To cover the whole lifecycle of an application including installation, user interface,
+To cover the whole lifecycle of an application including installation and decommissioning, user interface,
 management, and update, it is recommended to test that the lifecycle functions defined in {{lifecycle-functions}} are operational within the connectivity scenarios defined in {{scn_combinations}}.
 Testing the normal operations of the application is encompassed by the user interface lifecycle function.
 
 In particular, the following MUST be considered:
 
-- Installation: Installation may require communications with remote first-party services (e.g., activation/license server)
+- Installation and Decommissioning: Installation may require communications with remote first-party services (e.g., activation/license server)
   or remote third-party services (e.g., package repositories). In these scenarios, the installer acts as
   the client, and the remote service acts as the server. In cases of remote third-party services, testing
   all server scenarios in {{scn_combinations}} may not be feasible and may impact the client scenarios that
   can be supported. For example, if a third-party service is IPv4-only, testing an IPv6-only-strict scenario will fail.
+  Decommissioning may also require communications with first and third-party services, and the same considerations for installation testing apply.
 
 - User Interface: User interfaces can be incredibly complex with numerous contexts, views, API endpoints,
   CLI commands, etc. When testing an application's user interface(s), the normal operations of the application should be verified.
