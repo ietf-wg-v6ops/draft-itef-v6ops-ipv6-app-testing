@@ -134,6 +134,7 @@ Table of Contents
    Appendix B.  Examples of RFC6724 Ignorant Behaviors
    Acknowledgments
    Changelog
+     Changes from -12 to -13
      Changes from -11 to -12
      Changes from -10 to -11
      Changes from -09 to -10
@@ -1746,6 +1747,77 @@ Changelog
 
    // *Note to the RFC-Editor:* Please remove this Appendix before
    // publication
+
+Changes from -12 to -13
+
+   *  Address Eric Vyncke's comments/DISCUSS (#58)
+
+      -  Clarified that Multicast is out of scope for the document
+
+      -  Removed normative language from discussions about
+         intermediaries
+
+      -  Tightened client behavior for IPv4-mapped IPv6 addresses in
+         AAAA records from SHOULD NOT to MUST NOT confuse the client.
+
+      -  Clarified DNS delegation testing requirements from cloud
+         applications to all applications providing endpoints, and
+         removes a redundant SHOULD sentence.
+
+      -  Added RECOMMENDED to verify that IPv4-mapped IPv6 addresses are
+         only used internally and never transmitted on the wire.  - Add
+         decommissioning to lifecycle functions (#61)
+
+      -  Clarified that all relevant connectivity combinations before
+         and after a proxy must be validated, and warns that load-
+         balancers/reverse proxies should not be treated as transparent
+         a priori be cause they may alter headers, affect sessions, or
+         insert address-preserving headers (citing RFC 6967).
+
+      -  Changed link-local name testing to reference to correctly
+         mention mDNS instead of DNS-SD.
+
+      -  Replaces the term partial blackholing with inconsistent
+         dropping/filtering of packets.
+
+      -  Added temporary address switching as another cause of mid-
+         session source address changes for backend session bindings
+
+      -  Clarified RFC 5952 phrasing for IPv6 textual representations.
+
+      -  Replaced I-D.ietf-6man-rfc6724-update draft reference with RFC
+         10076
+
+      -  Added reference to RFC 9844 (passing zone identifiers/indices).
+
+      -  Fixed BCP14 phrases to adhere to minimal use case meaning
+
+   *  Address Roman Danyliw's DISCUSS
+
+      -  Replace last sentence of Section 6.2 with a clearer suggestion
+         on generalizing Happy Eyeballs.
+
+   *  Address minor issues raised by Ketan Talaulikar (#60)
+
+      -  IPv4-mapped AAAA Records: Replaces "It MUST NOT confuse the
+         client" with clearer normative wording requiring endpoints to
+         handle IPv4-mapped IPv6 addresses in AAAA records correctly and
+         prevent allow/deny list bypasses.
+
+      -  Textual Representation Citations: Explicitly cite the
+         requirement to accept any valid RFC 4291 format to Section 4 of
+         RFC 5952
+
+      -  NAT46 Fix: Corrects the server deployment example for
+         IPv4-converted IPv6 addresses to IPv6-only with NAT46.
+
+      -  RFC 6724 Rules & ULA Reference: Corrects descriptions of RFC
+         6724 and expands ULA to Unique Local Addresses (ULAs) with a
+         normative reference to RFC 4193.
+
+      -  Appendix Example Flow F5: Adds a brief note explaining that
+         only the subset of base connectivity scenarios that can
+         actually occur are tested for flow F5.
 
 Changes from -11 to -12
 

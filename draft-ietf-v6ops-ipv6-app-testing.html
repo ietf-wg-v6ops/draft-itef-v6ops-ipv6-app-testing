@@ -1349,16 +1349,19 @@ and explains common regressions to avoid when deploying IPv6 support.<a href="#s
             <p id="section-toc.1-1.13.1"><a href="#appendix-D" class="auto internal xref"></a><a href="#name-changelog" class="internal xref">Changelog</a></p>
 <ul class="compact toc ulBare ulEmpty">
 <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.13.2.1">
-                <p id="section-toc.1-1.13.2.1.1"><a href="#appendix-D.1" class="auto internal xref"></a><a href="#name-changes-from-11-to-12" class="internal xref">Changes from -11 to -12</a></p>
+                <p id="section-toc.1-1.13.2.1.1"><a href="#appendix-D.1" class="auto internal xref"></a><a href="#name-changes-from-12-to-13" class="internal xref">Changes from -12 to -13</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.13.2.2">
-                <p id="section-toc.1-1.13.2.2.1"><a href="#appendix-D.2" class="auto internal xref"></a><a href="#name-changes-from-10-to-11" class="internal xref">Changes from -10 to -11</a></p>
+                <p id="section-toc.1-1.13.2.2.1"><a href="#appendix-D.2" class="auto internal xref"></a><a href="#name-changes-from-11-to-12" class="internal xref">Changes from -11 to -12</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.13.2.3">
-                <p id="section-toc.1-1.13.2.3.1"><a href="#appendix-D.3" class="auto internal xref"></a><a href="#name-changes-from-09-to-10" class="internal xref">Changes from -09 to -10</a></p>
+                <p id="section-toc.1-1.13.2.3.1"><a href="#appendix-D.3" class="auto internal xref"></a><a href="#name-changes-from-10-to-11" class="internal xref">Changes from -10 to -11</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.13.2.4">
-                <p id="section-toc.1-1.13.2.4.1"><a href="#appendix-D.4" class="auto internal xref"></a><a href="#name-changes-from-08-to-09" class="internal xref">Changes from -08 to -09</a></p>
+                <p id="section-toc.1-1.13.2.4.1"><a href="#appendix-D.4" class="auto internal xref"></a><a href="#name-changes-from-09-to-10" class="internal xref">Changes from -09 to -10</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.13.2.5">
+                <p id="section-toc.1-1.13.2.5.1"><a href="#appendix-D.5" class="auto internal xref"></a><a href="#name-changes-from-08-to-09" class="internal xref">Changes from -08 to -09</a></p>
 </li>
             </ul>
 </li>
@@ -2935,114 +2938,195 @@ as well as Mohamed Boucadair for numerous fruitful discussions and suggestions.<
 <a href="#name-changelog" class="section-name selfRef">Changelog</a>
       </h2>
 <p id="appendix-D-1"><span class="cref" id="_99"><strong>Note to the RFC-Editor:</strong> Please remove this Appendix before publication</span><a href="#appendix-D-1" class="pilcrow">¶</a></p>
-<div id="changes-from-11-to-12">
+<div id="changes-from-12-to-13">
 <section id="appendix-D.1">
+        <h3 id="name-changes-from-12-to-13">
+<a href="#name-changes-from-12-to-13" class="section-name selfRef">Changes from -12 to -13</a>
+        </h3>
+<ul class="normal">
+<li class="normal" id="appendix-D.1-1.1">
+            <p id="appendix-D.1-1.1.1">Address Eric Vyncke's comments/DISCUSS (#58)<a href="#appendix-D.1-1.1.1" class="pilcrow">¶</a></p>
+<ul class="normal">
+<li class="normal" id="appendix-D.1-1.1.2.1">
+                <p id="appendix-D.1-1.1.2.1.1">Clarified that Multicast is out of scope for the document<a href="#appendix-D.1-1.1.2.1.1" class="pilcrow">¶</a></p>
+</li>
+              <li class="normal" id="appendix-D.1-1.1.2.2">
+                <p id="appendix-D.1-1.1.2.2.1">Removed normative language from discussions about intermediaries<a href="#appendix-D.1-1.1.2.2.1" class="pilcrow">¶</a></p>
+</li>
+              <li class="normal" id="appendix-D.1-1.1.2.3">
+                <p id="appendix-D.1-1.1.2.3.1">Tightened client behavior for IPv4-mapped IPv6 addresses in AAAA records from <span class="bcp14">SHOULD NOT</span> to <span class="bcp14">MUST NOT</span> confuse the client.<a href="#appendix-D.1-1.1.2.3.1" class="pilcrow">¶</a></p>
+</li>
+              <li class="normal" id="appendix-D.1-1.1.2.4">
+                <p id="appendix-D.1-1.1.2.4.1">Clarified DNS delegation testing requirements from cloud applications to all applications providing endpoints, and removes a redundant <span class="bcp14">SHOULD</span> sentence.<a href="#appendix-D.1-1.1.2.4.1" class="pilcrow">¶</a></p>
+</li>
+              <li class="normal" id="appendix-D.1-1.1.2.5">
+                <p id="appendix-D.1-1.1.2.5.1">Added <span class="bcp14">RECOMMENDED</span> to verify that IPv4-mapped IPv6 addresses are only used internally and never transmitted on the wire.  - Add decommissioning to lifecycle functions (#61)<a href="#appendix-D.1-1.1.2.5.1" class="pilcrow">¶</a></p>
+</li>
+              <li class="normal" id="appendix-D.1-1.1.2.6">
+                <p id="appendix-D.1-1.1.2.6.1">Clarified that all relevant connectivity combinations before and after a proxy must be validated, and warns that load-balancers/reverse proxies should not be treated as transparent a priori be cause they may alter headers, affect sessions, or insert address-preserving headers (citing RFC 6967).<a href="#appendix-D.1-1.1.2.6.1" class="pilcrow">¶</a></p>
+</li>
+              <li class="normal" id="appendix-D.1-1.1.2.7">
+                <p id="appendix-D.1-1.1.2.7.1">Changed link-local name testing to reference to correctly mention mDNS instead of DNS-SD.<a href="#appendix-D.1-1.1.2.7.1" class="pilcrow">¶</a></p>
+</li>
+              <li class="normal" id="appendix-D.1-1.1.2.8">
+                <p id="appendix-D.1-1.1.2.8.1">Replaces the term partial blackholing with inconsistent dropping/filtering of packets.<a href="#appendix-D.1-1.1.2.8.1" class="pilcrow">¶</a></p>
+</li>
+              <li class="normal" id="appendix-D.1-1.1.2.9">
+                <p id="appendix-D.1-1.1.2.9.1">Added temporary address switching as another cause of mid-session source address changes for backend session bindings<a href="#appendix-D.1-1.1.2.9.1" class="pilcrow">¶</a></p>
+</li>
+              <li class="normal" id="appendix-D.1-1.1.2.10">
+                <p id="appendix-D.1-1.1.2.10.1">Clarified RFC 5952 phrasing for IPv6 textual representations.<a href="#appendix-D.1-1.1.2.10.1" class="pilcrow">¶</a></p>
+</li>
+              <li class="normal" id="appendix-D.1-1.1.2.11">
+                <p id="appendix-D.1-1.1.2.11.1">Replaced I-D.ietf-6man-rfc6724-update draft reference with RFC 10076<a href="#appendix-D.1-1.1.2.11.1" class="pilcrow">¶</a></p>
+</li>
+              <li class="normal" id="appendix-D.1-1.1.2.12">
+                <p id="appendix-D.1-1.1.2.12.1">Added reference to RFC 9844 (passing zone identifiers/indices).<a href="#appendix-D.1-1.1.2.12.1" class="pilcrow">¶</a></p>
+</li>
+              <li class="normal" id="appendix-D.1-1.1.2.13">
+                <p id="appendix-D.1-1.1.2.13.1">Fixed BCP14 phrases to adhere to minimal use case meaning<a href="#appendix-D.1-1.1.2.13.1" class="pilcrow">¶</a></p>
+</li>
+            </ul>
+</li>
+          <li class="normal" id="appendix-D.1-1.2">
+            <p id="appendix-D.1-1.2.1">Address Roman Danyliw's DISCUSS<a href="#appendix-D.1-1.2.1" class="pilcrow">¶</a></p>
+<ul class="normal">
+<li class="normal" id="appendix-D.1-1.2.2.1">
+                <p id="appendix-D.1-1.2.2.1.1">Replace last sentence of Section 6.2 with a clearer suggestion on generalizing Happy Eyeballs.<a href="#appendix-D.1-1.2.2.1.1" class="pilcrow">¶</a></p>
+</li>
+            </ul>
+</li>
+          <li class="normal" id="appendix-D.1-1.3">
+            <p id="appendix-D.1-1.3.1">Address minor issues raised by Ketan Talaulikar (#60)<a href="#appendix-D.1-1.3.1" class="pilcrow">¶</a></p>
+<ul class="normal">
+<li class="normal" id="appendix-D.1-1.3.2.1">
+                <p id="appendix-D.1-1.3.2.1.1">IPv4-mapped AAAA Records: Replaces "It <span class="bcp14">MUST NOT</span> confuse the client" with clearer normative wording requiring endpoints to handle IPv4-mapped IPv6 addresses in AAAA records correctly and prevent allow/deny list bypasses.<a href="#appendix-D.1-1.3.2.1.1" class="pilcrow">¶</a></p>
+</li>
+              <li class="normal" id="appendix-D.1-1.3.2.2">
+                <p id="appendix-D.1-1.3.2.2.1">Textual Representation Citations: Explicitly cite the requirement to accept any valid RFC 4291 format to Section 4 of RFC 5952<a href="#appendix-D.1-1.3.2.2.1" class="pilcrow">¶</a></p>
+</li>
+              <li class="normal" id="appendix-D.1-1.3.2.3">
+                <p id="appendix-D.1-1.3.2.3.1">NAT46 Fix: Corrects the server deployment example for IPv4-converted IPv6 addresses to IPv6-only with NAT46.<a href="#appendix-D.1-1.3.2.3.1" class="pilcrow">¶</a></p>
+</li>
+              <li class="normal" id="appendix-D.1-1.3.2.4">
+                <p id="appendix-D.1-1.3.2.4.1">RFC 6724 Rules &amp; ULA Reference: Corrects descriptions of RFC 6724 and expands ULA to Unique Local Addresses (ULAs) with a normative reference to RFC 4193.<a href="#appendix-D.1-1.3.2.4.1" class="pilcrow">¶</a></p>
+</li>
+              <li class="normal" id="appendix-D.1-1.3.2.5">
+                <p id="appendix-D.1-1.3.2.5.1">Appendix Example Flow F5: Adds a brief note explaining that only the subset of base connectivity scenarios that can actually occur are tested for flow F5.<a href="#appendix-D.1-1.3.2.5.1" class="pilcrow">¶</a></p>
+</li>
+            </ul>
+</li>
+        </ul>
+</section>
+</div>
+<div id="changes-from-11-to-12">
+<section id="appendix-D.2">
         <h3 id="name-changes-from-11-to-12">
 <a href="#name-changes-from-11-to-12" class="section-name selfRef">Changes from -11 to -12</a>
         </h3>
 <ul class="normal">
-<li class="normal" id="appendix-D.1-1.1">
-            <p id="appendix-D.1-1.1.1">Rewrote Section 4.1 for more clarity about what preventing DNS64 means.<a href="#appendix-D.1-1.1.1" class="pilcrow">¶</a></p>
+<li class="normal" id="appendix-D.2-1.1">
+            <p id="appendix-D.2-1.1.1">Rewrote Section 4.1 for more clarity about what preventing DNS64 means.<a href="#appendix-D.2-1.1.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="appendix-D.1-1.2">
-            <p id="appendix-D.1-1.2.1">Removed the term "native" and replaced it with references to IPv6-ONLY throughout.<a href="#appendix-D.1-1.2.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="appendix-D.2-1.2">
+            <p id="appendix-D.2-1.2.1">Removed the term "native" and replaced it with references to IPv6-ONLY throughout.<a href="#appendix-D.2-1.2.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="appendix-D.1-1.3">
-            <p id="appendix-D.1-1.3.1">Added text about load-balancers to the intermediaries section.<a href="#appendix-D.1-1.3.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="appendix-D.2-1.3">
+            <p id="appendix-D.2-1.3.1">Added text about load-balancers to the intermediaries section.<a href="#appendix-D.2-1.3.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="appendix-D.1-1.4">
-            <p id="appendix-D.1-1.4.1">Addressed nits raised by Marc Blanchet and Miek Gieben.<a href="#appendix-D.1-1.4.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="appendix-D.2-1.4">
+            <p id="appendix-D.2-1.4.1">Addressed nits raised by Marc Blanchet and Miek Gieben.<a href="#appendix-D.2-1.4.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
 </section>
 </div>
 <div id="changes-from-10-to-11">
-<section id="appendix-D.2">
+<section id="appendix-D.3">
         <h3 id="name-changes-from-10-to-11">
 <a href="#name-changes-from-10-to-11" class="section-name selfRef">Changes from -10 to -11</a>
         </h3>
 <ul class="normal">
-<li class="normal" id="appendix-D.2-1.1">
-            <p id="appendix-D.2-1.1.1">Addressed issue from Carsten Bormann's ARTART review: Added a section about IPv4-mapped/converted addresses.<a href="#appendix-D.2-1.1.1" class="pilcrow">¶</a></p>
+<li class="normal" id="appendix-D.3-1.1">
+            <p id="appendix-D.3-1.1.1">Addressed issue from Carsten Bormann's ARTART review: Added a section about IPv4-mapped/converted addresses.<a href="#appendix-D.3-1.1.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="appendix-D.2-1.2">
-            <p id="appendix-D.2-1.2.1">Addressed issue from Tim Wicinski's DNSDIR review: Moved contemporary parts of the former Section 5.3 to the appendix.<a href="#appendix-D.2-1.2.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="appendix-D.3-1.2">
+            <p id="appendix-D.3-1.2.1">Addressed issue from Tim Wicinski's DNSDIR review: Moved contemporary parts of the former Section 5.3 to the appendix.<a href="#appendix-D.3-1.2.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="appendix-D.2-1.3">
-            <p id="appendix-D.2-1.3.1">Clarified server case using NAT46 as ingress<a href="#appendix-D.2-1.3.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="appendix-D.3-1.3">
+            <p id="appendix-D.3-1.3.1">Clarified server case using NAT46 as ingress<a href="#appendix-D.3-1.3.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="appendix-D.2-1.4">
-            <p id="appendix-D.2-1.4.1">Updated RFC6146-bis classification to normative.<a href="#appendix-D.2-1.4.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="appendix-D.3-1.4">
+            <p id="appendix-D.3-1.4.1">Updated RFC6146-bis classification to normative.<a href="#appendix-D.3-1.4.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="appendix-D.2-1.5">
-            <p id="appendix-D.2-1.5.1">Fixed minor reference and idnits issues.<a href="#appendix-D.2-1.5.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="appendix-D.3-1.5">
+            <p id="appendix-D.3-1.5.1">Fixed minor reference and idnits issues.<a href="#appendix-D.3-1.5.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="appendix-D.2-1.6">
-            <p id="appendix-D.2-1.6.1">Addressed nits raised by Carsten Bormann<a href="#appendix-D.2-1.6.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="appendix-D.3-1.6">
+            <p id="appendix-D.3-1.6.1">Addressed nits raised by Carsten Bormann<a href="#appendix-D.3-1.6.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
 </section>
 </div>
 <div id="changes-from-09-to-10">
-<section id="appendix-D.3">
+<section id="appendix-D.4">
         <h3 id="name-changes-from-09-to-10">
 <a href="#name-changes-from-09-to-10" class="section-name selfRef">Changes from -09 to -10</a>
-        </h3>
-<ul class="normal">
-<li class="normal" id="appendix-D.3-1.1">
-            <p id="appendix-D.3-1.1.1">Fixed BCP14 boilerplate.<a href="#appendix-D.3-1.1.1" class="pilcrow">¶</a></p>
-</li>
-          <li class="normal" id="appendix-D.3-1.2">
-            <p id="appendix-D.3-1.2.1">Added an test strategy example as an appendix.<a href="#appendix-D.3-1.2.1" class="pilcrow">¶</a></p>
-</li>
-        </ul>
-</section>
-</div>
-<div id="changes-from-08-to-09">
-<section id="appendix-D.4">
-        <h3 id="name-changes-from-08-to-09">
-<a href="#name-changes-from-08-to-09" class="section-name selfRef">Changes from -08 to -09</a>
         </h3>
 <ul class="normal">
 <li class="normal" id="appendix-D.4-1.1">
             <p id="appendix-D.4-1.1.1">Fixed BCP14 boilerplate.<a href="#appendix-D.4-1.1.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="appendix-D.4-1.2">
-            <p id="appendix-D.4-1.2.1">Addressed issues from Barry Leiba's SECDIR review:<a href="#appendix-D.4-1.2.1" class="pilcrow">¶</a></p>
-<ul class="normal">
-<li class="normal" id="appendix-D.4-1.2.2.1">
-                <p id="appendix-D.4-1.2.2.1.1">Updated the Introduction<a href="#appendix-D.4-1.2.2.1.1" class="pilcrow">¶</a></p>
+            <p id="appendix-D.4-1.2.1">Added an test strategy example as an appendix.<a href="#appendix-D.4-1.2.1" class="pilcrow">¶</a></p>
 </li>
-              <li class="normal" id="appendix-D.4-1.2.2.2">
-                <p id="appendix-D.4-1.2.2.2.1">Fixed BCP14 language<a href="#appendix-D.4-1.2.2.2.1" class="pilcrow">¶</a></p>
+        </ul>
+</section>
+</div>
+<div id="changes-from-08-to-09">
+<section id="appendix-D.5">
+        <h3 id="name-changes-from-08-to-09">
+<a href="#name-changes-from-08-to-09" class="section-name selfRef">Changes from -08 to -09</a>
+        </h3>
+<ul class="normal">
+<li class="normal" id="appendix-D.5-1.1">
+            <p id="appendix-D.5-1.1.1">Fixed BCP14 boilerplate.<a href="#appendix-D.5-1.1.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="appendix-D.5-1.2">
+            <p id="appendix-D.5-1.2.1">Addressed issues from Barry Leiba's SECDIR review:<a href="#appendix-D.5-1.2.1" class="pilcrow">¶</a></p>
+<ul class="normal">
+<li class="normal" id="appendix-D.5-1.2.2.1">
+                <p id="appendix-D.5-1.2.2.1.1">Updated the Introduction<a href="#appendix-D.5-1.2.2.1.1" class="pilcrow">¶</a></p>
+</li>
+              <li class="normal" id="appendix-D.5-1.2.2.2">
+                <p id="appendix-D.5-1.2.2.2.1">Fixed BCP14 language<a href="#appendix-D.5-1.2.2.2.1" class="pilcrow">¶</a></p>
 </li>
             </ul>
 </li>
-          <li class="normal" id="appendix-D.4-1.3">
-            <p id="appendix-D.4-1.3.1">Rewrote the Destination Address Selection section to address ULA behavior concerns raised by Brian Carpenter.<a href="#appendix-D.4-1.3.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="appendix-D.5-1.3">
+            <p id="appendix-D.5-1.3.1">Rewrote the Destination Address Selection section to address ULA behavior concerns raised by Brian Carpenter.<a href="#appendix-D.5-1.3.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="appendix-D.4-1.4">
-            <p id="appendix-D.4-1.4.1">Updated the document title based on Russ Housley's GENART review.<a href="#appendix-D.4-1.4.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="appendix-D.5-1.4">
+            <p id="appendix-D.5-1.4.1">Updated the document title based on Russ Housley's GENART review.<a href="#appendix-D.5-1.4.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="appendix-D.4-1.5">
-            <p id="appendix-D.4-1.5.1">Rewrote Section 3.4 based on Michael Scharf's TSVART review:<a href="#appendix-D.4-1.5.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="appendix-D.5-1.5">
+            <p id="appendix-D.5-1.5.1">Rewrote Section 3.4 based on Michael Scharf's TSVART review:<a href="#appendix-D.5-1.5.1" class="pilcrow">¶</a></p>
 <ul class="normal">
-<li class="normal" id="appendix-D.4-1.5.2.1">
-                <p id="appendix-D.4-1.5.2.1.1">Added more examples<a href="#appendix-D.4-1.5.2.1.1" class="pilcrow">¶</a></p>
+<li class="normal" id="appendix-D.5-1.5.2.1">
+                <p id="appendix-D.5-1.5.2.1.1">Added more examples<a href="#appendix-D.5-1.5.2.1.1" class="pilcrow">¶</a></p>
 </li>
-              <li class="normal" id="appendix-D.4-1.5.2.2">
-                <p id="appendix-D.4-1.5.2.2.1">Removed half-baked MTU/fragmentation text<a href="#appendix-D.4-1.5.2.2.1" class="pilcrow">¶</a></p>
+              <li class="normal" id="appendix-D.5-1.5.2.2">
+                <p id="appendix-D.5-1.5.2.2.1">Removed half-baked MTU/fragmentation text<a href="#appendix-D.5-1.5.2.2.1" class="pilcrow">¶</a></p>
 </li>
-              <li class="normal" id="appendix-D.4-1.5.2.3">
-                <p id="appendix-D.4-1.5.2.3.1">Clarified document scope limitations<a href="#appendix-D.4-1.5.2.3.1" class="pilcrow">¶</a></p>
+              <li class="normal" id="appendix-D.5-1.5.2.3">
+                <p id="appendix-D.5-1.5.2.3.1">Clarified document scope limitations<a href="#appendix-D.5-1.5.2.3.1" class="pilcrow">¶</a></p>
 </li>
-              <li class="normal" id="appendix-D.4-1.5.2.4">
-                <p id="appendix-D.4-1.5.2.4.1">Added sections on testing with different transports and on DNS reverse records.<a href="#appendix-D.4-1.5.2.4.1" class="pilcrow">¶</a></p>
+              <li class="normal" id="appendix-D.5-1.5.2.4">
+                <p id="appendix-D.5-1.5.2.4.1">Added sections on testing with different transports and on DNS reverse records.<a href="#appendix-D.5-1.5.2.4.1" class="pilcrow">¶</a></p>
 </li>
             </ul>
 </li>
-          <li class="normal" id="appendix-D.4-1.6">
-            <p id="appendix-D.4-1.6.1">Fixed reference nits.<a href="#appendix-D.4-1.6.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="appendix-D.5-1.6">
+            <p id="appendix-D.5-1.6.1">Fixed reference nits.<a href="#appendix-D.5-1.6.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
 </section>
