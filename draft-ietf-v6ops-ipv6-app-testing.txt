@@ -5,9 +5,9 @@
 v6ops                                                       P. S. Tiesel
 Internet-Draft                                                    SAP SE
 Intended status: Best Current Practice                      K. Ouellette
-Expires: 17 June 2027                                          B. Patton
+Expires: 18 June 2027                                          B. Patton
                                                                  UNH-IOL
-                                                        14 December 2026
+                                                        15 December 2026
 
 
             Recommendations for IPv6 Testing of Applications
@@ -17,9 +17,9 @@ Abstract
 
    This document provides guidance for application developers and
    Software-as-a-Service (SaaS) providers on how to approach testing for
-   IPv4-only, Dual-stack (IPv4+IPv6), and IPv6-only scenarios, including
-   "IPv6-only-strict" scenarios without any connectivity towards any
-   relevant IPv4 endpoint.
+   IPv4-only, Dual-stack (IPv4+IPv6), and IPv6-only unicast scenarios,
+   including "IPv6-only-strict" scenarios without any connectivity
+   towards any relevant IPv4 endpoint.
 
    The document also discusses common misconceptions about the degree to
    which Operating Systems and libraries can abstract IPv6 issues away
@@ -55,7 +55,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 17 June 2027.
+   This Internet-Draft will expire on 18 June 2027.
 
 Copyright Notice
 
@@ -191,14 +191,17 @@ Table of Contents
    may occur as metadata.
 
    As the scope of applications to be guided by this document ranges
-   from small command-line tools to huge cloud-based systems, not all
-   details discussed here are relevant for all applications.  However,
-   the underlying idea of how to approach IPv6 application testing is
-   the same for all of these: Do not invent new tests for IPv6, but
-   instead test whether the functional correctness is given irrespective
-   of the address family used for communication.  In cases where IP
-   addresses are processed as data, make sure to update the tests to
-   support IPv4 and IPv6 addresses.
+   from small command-line tools to huge cloud-based systems, but is
+   limited to unicast use cases as multicast applications are still far
+   more involved with network stack implementation details and require
+   more adoption to IPv6 and modern multicast architectures.  While not
+   all details discussed here are relevant for all applications, the
+   underlying idea of how to approach IPv6 application testing is the
+   same for all of these: Do not invent new tests for IPv6, but instead
+   test whether the functional correctness is given irrespective of the
+   address family used for communication.  In cases where IP addresses
+   are processed as data, make sure to update the tests to support IPv4
+   and IPv6 addresses.
 
    The remainder of this document is organized as follows: Section 2
    contains the base definitions and scenarios used throughout the
@@ -332,6 +335,7 @@ Table of Contents
    to reflect the most common case, the combinations can be used the
    same way when considering Peer-to-Peer (P2P) applications -- with
    "client" representing the initiating or first acting party.
+   Multicast applications are out of scope for this document.
 
    The first five scenarios marked as _base_ should cover all major code
    paths and fallback conditions and MUST be validated to work as
@@ -368,7 +372,7 @@ Table of Contents
    _extended_ in Table 1.  For P2P applications and applications with
    complex connection handling such as using Session Traversal Utilities
    for NAT (STUN) [RFC8489] or Traversal Using Relays around NAT (TURN)
-   [RFC8656], scenarios classified as _extended_ SHOULD NOT be skipped.
+   [RFC8656], scenarios classified as _extended_ should not be skipped.
 
      +======================+======================+================+
      | Client               | Server               | Classification |
@@ -402,15 +406,15 @@ Table of Contents
    intermediaries, including HTTP CONNECT [RFC9110], SOCKS [RFC1928], or
    MASQUE [MASQUE] proxies.  P2P applications often support TURN
    [RFC8656] as an intermediary to traverse NAT and provide connectivity
-   between IPv4-only and IPv6-only hosts.  When testing connectivity
-   scenarios for such an application, the additional test cases
-   including a proxy MUST also be validated.
+   between IPv4-only and IPv6-only hosts.  When testing such an
+   application, the all relevant connectivity scenario combinations
+   before/after the proxy MUST also be validated.
 
-   As a proxy can convert between address families, all combinations
-   shown in Table 2, consisting of base scenarios towards the proxy and
-   (assuming the same scenarios on both sides of the proxy) the
-   respective base scenarios from the proxy to the server, should be
-   considered for testing.
+   In particular, as a proxy can convert between address families, all
+   combinations shown in Table 2, consisting of base scenarios towards
+   the proxy and (assuming the same scenarios on both sides of the
+   proxy) the respective base scenarios from the proxy to the server,
+   should be considered for testing.
 
       +======================+==================+==================+
       | Client               | Proxy            | Server           |
@@ -434,10 +438,13 @@ Table of Contents
                         consider for IPv6 testing
 
    Depending on the architecture of an application to be tested,
-   communications may also cross load-balancers or reverse proxies.
-   Testing of such architectures may be carried our analogously to other
-   proxies or considered as separate communications before and after the
-   load-balancer (as discussed in Section 3.8).
+   communications may also cross load-balancers or reverse proxies.  As
+   these proxies may, e.g., modify headers, effect sessions, or insert
+   additional headers to preserve original IP addresses [RFC6967], load-
+   balancers should not be considered transparent a priori.  Testing of
+   such architectures may be carried our analogously to other proxies or
+   considered as separate communications before and after the load-
+   balancer (as discussed in Section 3.8).
 
 3.3.  Testing Name Resolution Issues
 
@@ -496,21 +503,20 @@ Table of Contents
    the presence of AAAA resource records prevents synthesis of DNS64
    records.
 
-   Testing with IPv4-Mapped IPv6 addresses [RFC4291] in AAAA resource
+   Testing with IPv4-mapped IPv6 addresses [RFC4291] in AAAA resource
    records is also RECOMMENDED.  While putting something that is
    technically an IPv4 address into an AAAA resource record makes no
    sense and is considered a misconfiguration, it has been seen in the
-   wild.  It SHOULD NOT confuse the client and MUST NOT circumvent
+   wild.  It MUST NOT confuse the client and MUST NOT circumvent
    security measures like allow/deny lists.
 
 3.3.3.  DNS Delegation Issues
 
-   Integration testing for cloud applications MUST verify that the
-   necessary domain names are resolvable from IPv4-only or IPv6-only-
-   strict DNS resolvers.  [RFC10001] describes common misconfigurations
-   breaking IPv4-only or IPv6-only-strict in detail and provides
-   guidance how to avoid these.  Applications providing endpoints SHOULD
-   test against these misconfigurations.
+   Integration testing for applications providing endpoints MUST verify
+   that the necessary domain names are resolvable from IPv4-only or
+   IPv6-only-strict DNS resolvers.  [RFC10001] describes common
+   misconfigurations breaking IPv4-only or IPv6-only-strict in detail
+   and provides guidance how to avoid these.
 
 3.3.4.  Testing with IP Address Literals
 
@@ -533,13 +539,12 @@ Table of Contents
 
 3.3.6.  Testing with Link-local Names
 
-   A name such as example.local can resolve, e.g., through DNS-Based
-   Service Discovery [RFC6762], to one or both of a link-local IPv4
-   address [RFC3927] and a link-local IPv6 address.  The latter is
-   incomplete and possibly ambiguous unless associated with the relevant
-   zone identifier or zone index [RFC4007].  Applications SHOULD be
-   tested to determine whether they work as expected with link-local
-   names, particularly on a host with multiple network interfaces.
+   A name such as example.local can resolve, e.g., through mDNS
+   [RFC6762], to a link-local IPv6 address.  This is incomplete and
+   possibly ambiguous unless associated with the relevant zone
+   identifier or zone index [RFC4007].  Applications SHOULD be tested to
+   determine whether they work as expected with link-local names,
+   particularly on a host with multiple network interfaces.
 
 3.4.  Testing with Different Transports
 
@@ -603,15 +608,15 @@ Table of Contents
 
    While this document provides no comprehensive guide on how to test
    for these network issues, it is REQUIRED to check applications with
-   dual-stack servers for partial blackholing and MTU issues by testing
-   with IPv4-only and IPv6-only-strict clients during deployment and
-   integration testing.  Note that in some cases, connectivity issues
-   may only become apparent late in the communication process, for
-   example, after a successful TCP handshake / QUIC initial packet, but
-   before a TLS handshake succeeds.  Because these issues can occur
-   outside the testers' control, it is advisable to simulate them and
-   ensure the application's behavior supports detecting and analyzing
-   these errors.
+   dual-stack servers for inconsistent dropping/filtering of packets,
+   and MTU issues by testing with IPv4-only and IPv6-only-strict clients
+   during deployment and integration testing.  Note that in some cases,
+   connectivity issues may only become apparent late in the
+   communication process, for example, after a successful TCP handshake
+   / QUIC initial packet, but before a TLS handshake succeeds.  Because
+   these issues can occur outside the testers' control, it is advisable
+   to simulate them and ensure the application's behavior supports
+   detecting and analyzing these errors.
 
 3.6.  Testing without IPv4 Loopback Addresses (127.0.0.0/8)
 
@@ -775,10 +780,10 @@ Table of Contents
    needed -- such as in user interfaces, logging output, and text-based
    data formats such as JSON, YAML, TOML, and XML -- [RFC5952] provides
    recommendations on which of the valid textual representations should
-   be used.  Applications MUST be tested whether they follow [RFC5952]
-   when rendering IPv6 addresses in textual form, as required by
-   national regulations such as [US-NIST.SP.500-267Ar1], while accepting
-   all valid representations defined in [RFC4291].
+   be used for IPv6 addresses.  Applications MUST be tested whether they
+   follow [RFC5952] when rendering IPv6 addresses in textual form, as
+   required by national regulations such as [US-NIST.SP.500-267Ar1],
+   while accepting all valid representations defined in [RFC4291].
 
 3.11.  IPv4 Addresses Represented or Embedded in IPv6 Addresses
 
@@ -788,11 +793,15 @@ Table of Contents
    environment an application is running in, functionality concerned
    with IPv4 addresses (e.g., allow/deny lists or logging) MUST be
    tested again all representations that are expected to occur in the
-   particular environment and SHOULD behave consistent with IPv4
-   addresses (e.g., deny access from IPv4 addresses listed in a deny
-   list even when received as IPv4-mapped IPv6 address or as an
-   IPv4-converted address when a server is expected to be deployed in an
-   IPv6-only with NAT64 scenario).
+   particular environment and MUST behave consistent with IPv4 addresses
+   (e.g., deny access from IPv4 addresses listed in a deny list even
+   when received as IPv4-mapped IPv6 address or as an IPv4-converted
+   address when a server is expected to be deployed in an IPv6-only with
+   NAT64 scenario).
+
+   It is RECOMMENDED to verify that IPv4-mapped IPv6 addresses are only
+   used to represent IPv4-addresses in internal IPv6 data structures and
+   never used as a source or destination IPv6 address on the wire.
 
 4.  Testing Strategies
 
@@ -929,7 +938,7 @@ Table of Contents
    [C-ARES], implement [RFC6724] correctly.  However, at the time of
    writing this document, major operating systems are still implementing
    the old behavior from [RFC3484] -- if an application relies on
-   behavior updated through [RFC6724] or [RFC6724-update], especially
+   behavior updated through [RFC6724] or [RFC10076], especially
    preference of ULA, integration testing against this behavior SHOULD
    be performed.
 
@@ -972,7 +981,8 @@ Table of Contents
    incomplete and possibly ambiguous unless associated with the relevant
    zone identifier or zone index [RFC4007].  Testing should verify that
    the zone identifier or zone index are correctly displayed and can be
-   passed if endpoints may be link-local addresses.
+   passed as described in [RFC9844] if endpoints may be link-local
+   addresses.
 
 5.6.  Connectivity Checks
 
@@ -990,11 +1000,11 @@ Table of Contents
 
    Some backend services use the remote IP address of previous requests
    as an additional security mechanism and prevent subsequent requests
-   from different addresses.  Address changes, e.g., through Happy
-   Eyeballs implementations trying to switch address family or carrier
-   grade NAT64 implementations mapping a subsequent request to a
-   different source, may therefore break within a session on these
-   events.
+   from different addresses.  Address changes, e.g., through switching
+   temporary addresses, Happy Eyeballs implementations trying to switch
+   address family or carrier grade NAT64 implementations mapping a
+   subsequent request to a different source, may therefore break within
+   a session on these events.
 
 5.8.  Misbehaving Middleboxes
 
@@ -1213,11 +1223,6 @@ Table of Contents
               DOI 10.17487/RFC3484, March 2003,
               <https://www.rfc-editor.org/rfc/rfc3484>.
 
-   [RFC3927]  Cheshire, S., Aboba, B., and E. Guttman, "Dynamic
-              Configuration of IPv4 Link-Local Addresses", RFC 3927,
-              DOI 10.17487/RFC3927, May 2005,
-              <https://www.rfc-editor.org/rfc/rfc3927>.
-
    [RFC5118]  Gurbani, V., Boulton, C., and R. Sparks, "Session
               Initiation Protocol (SIP) Torture Test Messages for
               Internet Protocol Version 6 (IPv6)", RFC 5118,
@@ -1233,14 +1238,6 @@ Table of Contents
               (NETCONF)", RFC 6241, DOI 10.17487/RFC6241, June 2011,
               <https://www.rfc-editor.org/rfc/rfc6241>.
 
-   [RFC6724-update]
-              Buraglio, N., Chown, T., and J. Duncan, "Prioritizing
-              known-local IPv6 ULAs through address selection policy",
-              Work in Progress, Internet-Draft, draft-ietf-6man-rfc6724-
-              update-25, 11 August 2025,
-              <https://datatracker.ietf.org/doc/html/draft-ietf-6man-
-              rfc6724-update-25>.
-
    [RFC6762]  Cheshire, S. and M. Krochmal, "Multicast DNS", RFC 6762,
               DOI 10.17487/RFC6762, February 2013,
               <https://www.rfc-editor.org/rfc/rfc6762>.
@@ -1249,6 +1246,12 @@ Table of Contents
               Combination of Stateful and Stateless Translation",
               RFC 6877, DOI 10.17487/RFC6877, April 2013,
               <https://www.rfc-editor.org/rfc/rfc6877>.
+
+   [RFC6967]  Boucadair, M., Touch, J., Levis, P., and R. Penno,
+              "Analysis of Potential Solutions for Revealing a Host
+              Identifier (HOST_ID) in Shared Address Deployments",
+              RFC 6967, DOI 10.17487/RFC6967, June 2013,
+              <https://www.rfc-editor.org/rfc/rfc6967>.
 
    [RFC7084bis]
               Lencse, G., Martinez, J. P., Patton, B., and T. Winters,
@@ -1322,6 +1325,11 @@ Table of Contents
               Transport in Mixed IPv4/IPv6 Environments", BCP 91,
               RFC 10001, DOI 10.17487/RFC10001, August 2026,
               <https://www.rfc-editor.org/rfc/rfc10001>.
+
+   [RFC10076] Buraglio, N., Chown, T., and J. Duncan, "Prioritizing
+              Known-Local IPv6 ULAs Through Address Selection Policy",
+              RFC 10076, DOI 10.17487/RFC10076, November 2026,
+              <https://www.rfc-editor.org/rfc/rfc10076>.
 
    [Selenium] "Selenium WebDriver", n.d., <https://www.selenium.dev/>.
 

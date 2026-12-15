@@ -9,7 +9,7 @@
 <meta content="Kyle Ouellette" name="author">
 <meta content="Ben Patton" name="author">
 <meta content='
-       This document provides guidance for application developers and Software-as-a-Service (SaaS) providers on how to approach testing for IPv4-only, Dual-stack (IPv4+IPv6), and IPv6-only scenarios, including "IPv6-only-strict" scenarios without any connectivity towards any relevant IPv4 endpoint. 
+       This document provides guidance for application developers and Software-as-a-Service (SaaS) providers on how to approach testing for IPv4-only, Dual-stack (IPv4+IPv6), and IPv6-only unicast scenarios, including "IPv6-only-strict" scenarios without any connectivity towards any relevant IPv4 endpoint. 
        The document also discusses common misconceptions about the degree to which Operating Systems and libraries can abstract IPv6 issues away
 and explains common regressions to avoid when deploying IPv6 support. 
     ' name="description">
@@ -1055,7 +1055,7 @@ svg {
 </tr></thead>
 <tfoot><tr>
 <td class="left">Tiesel, et al.</td>
-<td class="center">Expires 17 June 2027</td>
+<td class="center">Expires 18 June 2027</td>
 <td class="right">[Page]</td>
 </tr></tfoot>
 </table>
@@ -1068,12 +1068,12 @@ svg {
 <dd class="internet-draft">draft-ietf-v6ops-ipv6-app-testing-latest</dd>
 <dt class="label-published">Published:</dt>
 <dd class="published">
-<time datetime="2026-12-14" class="published">14 December 2026</time>
+<time datetime="2026-12-15" class="published">15 December 2026</time>
     </dd>
 <dt class="label-intended-status">Intended Status:</dt>
 <dd class="intended-status">Best Current Practice</dd>
 <dt class="label-expires">Expires:</dt>
-<dd class="expires"><time datetime="2027-06-17">17 June 2027</time></dd>
+<dd class="expires"><time datetime="2027-06-18">18 June 2027</time></dd>
 <dt class="label-authors">Authors:</dt>
 <dd class="authors">
 <div class="author">
@@ -1094,7 +1094,7 @@ svg {
 <h1 id="title">Recommendations for IPv6 Testing of Applications</h1>
 <section id="section-abstract">
       <h2 id="abstract"><a href="#abstract" class="selfRef">Abstract</a></h2>
-<p id="section-abstract-1">This document provides guidance for application developers and Software-as-a-Service (SaaS) providers on how to approach testing for IPv4-only, Dual-stack (IPv4+IPv6), and IPv6-only scenarios, including "IPv6-only-strict" scenarios without any connectivity towards any relevant IPv4 endpoint.<a href="#section-abstract-1" class="pilcrow">¶</a></p>
+<p id="section-abstract-1">This document provides guidance for application developers and Software-as-a-Service (SaaS) providers on how to approach testing for IPv4-only, Dual-stack (IPv4+IPv6), and IPv6-only unicast scenarios, including "IPv6-only-strict" scenarios without any connectivity towards any relevant IPv4 endpoint.<a href="#section-abstract-1" class="pilcrow">¶</a></p>
 <p id="section-abstract-2">The document also discusses common misconceptions about the degree to which Operating Systems and libraries can abstract IPv6 issues away
 and explains common regressions to avoid when deploying IPv6 support.<a href="#section-abstract-2" class="pilcrow">¶</a></p>
 </section>
@@ -1132,7 +1132,7 @@ and explains common regressions to avoid when deploying IPv6 support.<a href="#s
         time. It is inappropriate to use Internet-Drafts as reference
         material or to cite them other than as "work in progress."<a href="#section-boilerplate.1-3" class="pilcrow">¶</a></p>
 <p id="section-boilerplate.1-4">
-        This Internet-Draft will expire on 17 June 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
+        This Internet-Draft will expire on 18 June 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="copyright">
@@ -1388,8 +1388,9 @@ While many application developers assume that the network abstractions of an OS,
 <p id="section-1-4">Testing cloud applications poses an additional challenge, as these are typically composed of hundreds to thousands of micro and macroservices, forming a complex distributed system that requires intricate communication and orchestration infrastructure to operate.
 Enabling these applications to communicate over IPv6 requires careful analysis of data flows towards services, between components, and towards external services as well as analysis where IPv6 addresses may occur as metadata.<a href="#section-1-4" class="pilcrow">¶</a></p>
 <p id="section-1-5">As the scope of applications to be guided by this document ranges from small command-line tools to huge cloud-based systems,
-not all details discussed here are relevant for all applications.
-However, the underlying idea of how to approach IPv6 application testing is the same for all of these:
+but is limited to unicast use cases as multicast applications are still far more involved with network stack implementation details and require more adoption to IPv6 and modern multicast architectures.
+While not all details discussed here are relevant for all applications,
+the underlying idea of how to approach IPv6 application testing is the same for all of these:
 Do not invent new tests for IPv6, but instead test whether the functional correctness is given irrespective of the address family used for communication. In cases where IP addresses are processed as data, make sure to update the tests to support IPv4 and IPv6 addresses.<a href="#section-1-5" class="pilcrow">¶</a></p>
 <p id="section-1-6">The remainder of this document is organized as follows:
 <a href="#definitions" class="auto internal xref">Section 2</a> contains the base definitions and scenarios used throughout the document.
@@ -1525,7 +1526,8 @@ Testing for application-specific or protocol-specific issues is out of scope.<a 
         </h3>
 <p id="section-3.1-1"><a href="#scn_combinations" class="auto internal xref">Table 1</a> lists the combinations of connectivity scenarios that should be considered when testing the application for IPv6 issues.
 Not testing some of these cases may lead to failures in operations.
-While the involved parties are listed here as "client" and "server" to reflect the most common case, the combinations can be used the same way when considering Peer-to-Peer (P2P) applications -- with "client" representing the initiating or first acting party.<a href="#section-3.1-1" class="pilcrow">¶</a></p>
+While the involved parties are listed here as "client" and "server" to reflect the most common case, the combinations can be used the same way when considering Peer-to-Peer (P2P) applications -- with "client" representing the initiating or first acting party.
+Multicast applications are out of scope for this document.<a href="#section-3.1-1" class="pilcrow">¶</a></p>
 <p id="section-3.1-2">The first five scenarios marked as <em>base</em> should cover all major code paths and fallback conditions and <span class="bcp14">MUST</span> be validated to work as expected unless the application's architecture or deployment makes them irrelevant (see <a href="#complex-apps" class="auto internal xref">Section 3.8</a> for further discussion).
 These include Dual-stack clients combined with IPv4-only and IPv6-only-strict servers, to test whether the additional address family confuses the client.
 The document also includes the cases with Dual-stack server and both IPv4-only and IPv6-only-strict clients, to test whether a single address family at client side works as anticipated and to look at the transition case using NAT64.<a href="#section-3.1-2" class="pilcrow">¶</a></p>
@@ -1534,7 +1536,7 @@ The document also includes the cases with Dual-stack server and both IPv4-only a
 <p id="section-3.1-5">This document also does not separate IPv4-only cases with and without NAT. While applications exist that assume NAT for IPv4 and do not work without, these issues are usually also revealed by the IPv6 scenarios.<a href="#section-3.1-5" class="pilcrow">¶</a></p>
 <p id="section-3.1-6">If applications are expected to be deployed in an IPv6-only data center, where servers are be exposed to the IPv4-only Internet using NAT46 (e.g., <span>[<a href="#RFC7755" class="cite xref">RFC7755</a>]</span>), the case marked as IPv6-only-DC in <a href="#scn_combinations" class="auto internal xref">Table 1</a> <span class="bcp14">SHOULD</span> also be tested. This case <span class="bcp14">MAY</span> be omitted for deployments targeting only IPv6-only clients.<a href="#section-3.1-6" class="pilcrow">¶</a></p>
 <p id="section-3.1-7">The other combinations are unlikely to exhibit additional problems for 'client/server'-based applications and, therefore, are marked as <em>extended</em> in <a href="#scn_combinations" class="auto internal xref">Table 1</a>.
-For P2P applications and applications with complex connection handling such as using Session Traversal Utilities for NAT (STUN) <span>[<a href="#RFC8489" class="cite xref">RFC8489</a>]</span> or Traversal Using Relays around NAT (TURN) <span>[<a href="#RFC8656" class="cite xref">RFC8656</a>]</span>, scenarios classified as <em>extended</em> <span class="bcp14">SHOULD NOT</span> be skipped.<a href="#section-3.1-7" class="pilcrow">¶</a></p>
+For P2P applications and applications with complex connection handling such as using Session Traversal Utilities for NAT (STUN) <span>[<a href="#RFC8489" class="cite xref">RFC8489</a>]</span> or Traversal Using Relays around NAT (TURN) <span>[<a href="#RFC8656" class="cite xref">RFC8656</a>]</span>, scenarios classified as <em>extended</em> should not be skipped.<a href="#section-3.1-7" class="pilcrow">¶</a></p>
 <span id="name-connectivity-scenario-combi"></span><div id="scn_combinations">
 <table class="center" id="table-1">
           <caption>
@@ -1611,8 +1613,8 @@ For P2P applications and applications with complex connection handling such as u
         </h3>
 <p id="section-3.2-1">Many application protocols support communicating across intermediaries, including HTTP CONNECT <span>[<a href="#RFC9110" class="cite xref">RFC9110</a>]</span>, SOCKS <span>[<a href="#RFC1928" class="cite xref">RFC1928</a>]</span>, or MASQUE <span>[<a href="#MASQUE" class="cite xref">MASQUE</a>]</span> proxies.
 P2P applications often support TURN <span>[<a href="#RFC8656" class="cite xref">RFC8656</a>]</span> as an intermediary to traverse NAT and provide connectivity between IPv4-only and IPv6-only hosts.
-When testing connectivity scenarios for such an application, the additional test cases including a proxy <span class="bcp14">MUST</span> also be validated.<a href="#section-3.2-1" class="pilcrow">¶</a></p>
-<p id="section-3.2-2">As a proxy can convert between address families, all combinations shown in <a href="#scn_proxy" class="auto internal xref">Table 2</a>,
+When testing such an application, the all relevant connectivity scenario combinations before/after the proxy <span class="bcp14">MUST</span> also be validated.<a href="#section-3.2-1" class="pilcrow">¶</a></p>
+<p id="section-3.2-2">In particular, as a proxy can convert between address families, all combinations shown in <a href="#scn_proxy" class="auto internal xref">Table 2</a>,
 consisting of base scenarios towards the proxy and (assuming the same scenarios on both sides of the proxy) the respective base scenarios from the proxy to the server, should be considered for testing.<a href="#section-3.2-2" class="pilcrow">¶</a></p>
 <span id="name-base-scenario-combinations-"></span><div id="scn_proxy">
 <table class="center" id="table-2">
@@ -1667,9 +1669,13 @@ consisting of base scenarios towards the proxy and (assuming the same scenarios 
         </table>
 </div>
 <p id="section-3.2-4">Depending on the architecture of an application to be tested, communications
-may also cross load-balancers or reverse proxies. Testing of such architectures may
-be carried our analogously to other proxies or considered as separate communications
-before and after the load-balancer (as discussed in <a href="#complex-apps" class="auto internal xref">Section 3.8</a>).<a href="#section-3.2-4" class="pilcrow">¶</a></p>
+may also cross load-balancers or reverse proxies.
+As these proxies may, e.g., modify headers, effect sessions, or insert
+additional headers to preserve original IP addresses <span>[<a href="#RFC6967" class="cite xref">RFC6967</a>]</span>,
+load-balancers should not be considered transparent a priori.
+Testing of such architectures may be carried our analogously to other proxies or
+considered as separate communications before and after the load-balancer (as
+discussed in <a href="#complex-apps" class="auto internal xref">Section 3.8</a>).<a href="#section-3.2-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="testing-name-resolution-issues">
@@ -1713,9 +1719,9 @@ Note that Happy Eyeballs v3 <span>[<a href="#HEv3" class="cite xref">HEv3</a>]</
 CLAT (should behave like Dual-stack as discussed in <a href="#scenarios" class="auto internal xref">Section 3.1</a>) or
 local IPv6 address synthesis (e.g., as part of a Happy Eyeballs v2 <span>[<a href="#RFC8305" class="cite xref">RFC8305</a>]</span> implementation).
 IPv6-only clients with NAT64 that rely on DNS64 only are expected to fail, as the presence of AAAA resource records prevents synthesis of DNS64 records.<a href="#section-3.3.2-4" class="pilcrow">¶</a></p>
-<p id="section-3.3.2-5">Testing with IPv4-Mapped IPv6 addresses <span>[<a href="#RFC4291" class="cite xref">RFC4291</a>]</span> in AAAA resource records is also <span class="bcp14">RECOMMENDED</span>.
+<p id="section-3.3.2-5">Testing with IPv4-mapped IPv6 addresses <span>[<a href="#RFC4291" class="cite xref">RFC4291</a>]</span> in AAAA resource records is also <span class="bcp14">RECOMMENDED</span>.
 While putting something that is technically an IPv4 address into an AAAA resource record makes no sense
-and is considered a misconfiguration, it has been seen in the wild. It <span class="bcp14">SHOULD NOT</span> confuse the client
+and is considered a misconfiguration, it has been seen in the wild. It <span class="bcp14">MUST NOT</span> confuse the client
 and <span class="bcp14">MUST NOT</span> circumvent security measures like allow/deny lists.<a href="#section-3.3.2-5" class="pilcrow">¶</a></p>
 </section>
 </div>
@@ -1724,9 +1730,8 @@ and <span class="bcp14">MUST NOT</span> circumvent security measures like allow/
           <h4 id="name-dns-delegation-issues">
 <a href="#section-3.3.3" class="section-number selfRef">3.3.3. </a><a href="#name-dns-delegation-issues" class="section-name selfRef">DNS Delegation Issues</a>
           </h4>
-<p id="section-3.3.3-1">Integration testing for cloud applications <span class="bcp14">MUST</span> verify that the necessary domain names are resolvable from IPv4-only or IPv6-only-strict DNS resolvers.
-<span>[<a href="#RFC10001" class="cite xref">RFC10001</a>]</span> describes common misconfigurations breaking IPv4-only or IPv6-only-strict in detail and provides guidance how to avoid these.
-Applications providing endpoints <span class="bcp14">SHOULD</span> test against these misconfigurations.<a href="#section-3.3.3-1" class="pilcrow">¶</a></p>
+<p id="section-3.3.3-1">Integration testing for applications providing endpoints <span class="bcp14">MUST</span> verify that the necessary domain names are resolvable from IPv4-only or IPv6-only-strict DNS resolvers.
+<span>[<a href="#RFC10001" class="cite xref">RFC10001</a>]</span> describes common misconfigurations breaking IPv4-only or IPv6-only-strict in detail and provides guidance how to avoid these.<a href="#section-3.3.3-1" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="testing-with-ip-address-literals">
@@ -1752,9 +1757,8 @@ Applications <span class="bcp14">SHOULD</span> be tested to determine whether th
           <h4 id="name-testing-with-link-local-nam">
 <a href="#section-3.3.6" class="section-number selfRef">3.3.6. </a><a href="#name-testing-with-link-local-nam" class="section-name selfRef">Testing with Link-local Names</a>
           </h4>
-<p id="section-3.3.6-1">A name such as <code>example.local</code> can resolve, e.g., through DNS-Based Service Discovery <span>[<a href="#RFC6762" class="cite xref">RFC6762</a>]</span>,
-to one or both of a link-local IPv4 address <span>[<a href="#RFC3927" class="cite xref">RFC3927</a>]</span> and a link-local IPv6 address.
-The latter is incomplete and possibly ambiguous unless associated with the relevant zone identifier or zone index <span>[<a href="#RFC4007" class="cite xref">RFC4007</a>]</span>.
+<p id="section-3.3.6-1">A name such as <code>example.local</code> can resolve, e.g., through mDNS <span>[<a href="#RFC6762" class="cite xref">RFC6762</a>]</span>, to a link-local IPv6 address.
+This is incomplete and possibly ambiguous unless associated with the relevant zone identifier or zone index <span>[<a href="#RFC4007" class="cite xref">RFC4007</a>]</span>.
 Applications <span class="bcp14">SHOULD</span> be tested to determine whether they work as expected with link-local names, particularly on a host with multiple network interfaces.<a href="#section-3.3.6-1" class="pilcrow">¶</a></p>
 </section>
 </div>
@@ -1812,7 +1816,7 @@ Disabling either address family may therefore break a scenario that seems to fun
 Testing applications against these scenarios can become a key enabler for users' acceptance of IPv6,
 especially during a transition phase where partially broken connectivity is expected more frequently.<a href="#section-3.5-3" class="pilcrow">¶</a></p>
 <p id="section-3.5-4">While this document provides no comprehensive guide on how to test for these network issues,
-it is  <span class="bcp14">REQUIRED</span> to check applications with dual-stack servers for partial blackholing and MTU issues by testing with IPv4-only and IPv6-only-strict clients during deployment and integration testing.
+it is <span class="bcp14">REQUIRED</span> to check applications with dual-stack servers for inconsistent dropping/filtering of packets, and MTU issues by testing with IPv4-only and IPv6-only-strict clients during deployment and integration testing.
 Note that in some cases, connectivity issues may only become apparent late in the communication process, for example, after a successful TCP handshake / QUIC initial packet, but before a TLS handshake succeeds.
 Because these issues can occur outside the testers' control, it is advisable to simulate them and ensure the application's behavior supports detecting and analyzing these errors.<a href="#section-3.5-4" class="pilcrow">¶</a></p>
 </section>
@@ -1922,7 +1926,7 @@ It allows several valid textual representations for the same address, which make
 For example, the IPv6 address <code>2001:db8::1</code> can be written as <code>2001:db8:0:0:0:0:0:1</code>, <code>2001:0db8::0.0.0.1</code>, or in several other forms.<a href="#section-3.10-2" class="pilcrow">¶</a></p>
 <p id="section-3.10-3">While custom logic to check, parse and process addresses is often error-prone and should be validated thoroughly,
 modern environments and frameworks usually provide data structures that encapsulate the canonical binary representation and include methods for parsing the various textual representations, comparing addresses, performing subnet operations, and rendering addresses in a consistent format.<a href="#section-3.10-3" class="pilcrow">¶</a></p>
-<p id="section-3.10-4">For situations where textual representation of IPv6 addresses is needed -- such as in user interfaces, logging output, and text-based data formats such as JSON, YAML, TOML, and XML -- <span>[<a href="#RFC5952" class="cite xref">RFC5952</a>]</span> provides recommendations on which of the valid textual representations should be used.
+<p id="section-3.10-4">For situations where textual representation of IPv6 addresses is needed -- such as in user interfaces, logging output, and text-based data formats such as JSON, YAML, TOML, and XML -- <span>[<a href="#RFC5952" class="cite xref">RFC5952</a>]</span> provides recommendations on which of the valid textual representations should be used for IPv6 addresses.
 Applications <span class="bcp14">MUST</span> be tested whether they follow <span>[<a href="#RFC5952" class="cite xref">RFC5952</a>]</span> when rendering IPv6 addresses in textual form,
 as required by national regulations such as <span>[<a href="#US-NIST.SP.500-267Ar1" class="cite xref">US-NIST.SP.500-267Ar1</a>]</span>,
 while accepting all valid representations defined in <span>[<a href="#RFC4291" class="cite xref">RFC4291</a>]</span>.<a href="#section-3.10-4" class="pilcrow">¶</a></p>
@@ -1934,7 +1938,8 @@ while accepting all valid representations defined in <span>[<a href="#RFC4291" c
 <a href="#section-3.11" class="section-number selfRef">3.11. </a><a href="#name-ipv4-addresses-represented-" class="section-name selfRef">IPv4 Addresses Represented or Embedded in IPv6 Addresses</a>
         </h3>
 <p id="section-3.11-1">IPv4 addresses can also be represented as IPv4-mapped IPv6 addresses (see <span><a href="https://rfc-editor.org/rfc/rfc4291#section-2.5.5.2" class="relref">Section 2.5.5.2</a> of [<a href="#RFC4291" class="cite xref">RFC4291</a>]</span>) or as IPv4-converted IPv6 addresses (see <span><a href="https://rfc-editor.org/rfc/rfc6052#section-1.3" class="relref">Section 1.3</a> of [<a href="#RFC6052" class="cite xref">RFC6052</a>]</span>).
-Depending on the environment an application is running in, functionality concerned with IPv4 addresses (e.g., allow/deny lists or logging) <span class="bcp14">MUST</span> be tested again all representations that are expected to occur in the particular environment and <span class="bcp14">SHOULD</span> behave consistent with IPv4 addresses (e.g., deny access from IPv4 addresses listed in a deny list even when received as IPv4-mapped IPv6 address or as an IPv4-converted address when a server is expected to be deployed in an IPv6-only with NAT64 scenario).<a href="#section-3.11-1" class="pilcrow">¶</a></p>
+Depending on the environment an application is running in, functionality concerned with IPv4 addresses (e.g., allow/deny lists or logging) <span class="bcp14">MUST</span> be tested again all representations that are expected to occur in the particular environment and <span class="bcp14">MUST</span> behave consistent with IPv4 addresses (e.g., deny access from IPv4 addresses listed in a deny list even when received as IPv4-mapped IPv6 address or as an IPv4-converted address when a server is expected to be deployed in an IPv6-only with NAT64 scenario).<a href="#section-3.11-1" class="pilcrow">¶</a></p>
+<p id="section-3.11-2">It is <span class="bcp14">RECOMMENDED</span> to verify that IPv4-mapped IPv6 addresses are only used to represent IPv4-addresses in internal IPv6 data structures and never used as a source or destination IPv6 address on the wire.<a href="#section-3.11-2" class="pilcrow">¶</a></p>
 </section>
 </div>
 </section>
@@ -2049,7 +2054,7 @@ As already discussed in <a href="#lifecycle-considerations" class="auto internal
         </h3>
 <p id="section-5.3-1">The destination address selection algorithm in <span>[<a href="#RFC6724" class="cite xref">RFC6724</a>]</span> filters unavailable address families (Rule 1),
 de-prioritizes non-matching address families (Rule 2), and clearly prioritizes IPv6 Global Unicast Addresses (GUAs) (<span><a href="https://rfc-editor.org/rfc/rfc4291#section-2.5.4" class="relref">Section 2.5.4</a> of [<a href="#RFC4291" class="cite xref">RFC4291</a>]</span>) over IPv4 addresses.
-Some OSes and alternative resolver libraries, such as <span>[<a href="#C-ARES" class="cite xref">C-ARES</a>]</span>, implement <span>[<a href="#RFC6724" class="cite xref">RFC6724</a>]</span> correctly. However, at the time of writing this document, major operating systems are still implementing the old behavior from <span>[<a href="#RFC3484" class="cite xref">RFC3484</a>]</span> -- if an application relies on behavior updated through <span>[<a href="#RFC6724" class="cite xref">RFC6724</a>]</span> or <span>[<a href="#RFC6724-update" class="cite xref">RFC6724-update</a>]</span>, especially preference of ULA, integration testing against this behavior <span class="bcp14">SHOULD</span> be performed.<a href="#section-5.3-1" class="pilcrow">¶</a></p>
+Some OSes and alternative resolver libraries, such as <span>[<a href="#C-ARES" class="cite xref">C-ARES</a>]</span>, implement <span>[<a href="#RFC6724" class="cite xref">RFC6724</a>]</span> correctly. However, at the time of writing this document, major operating systems are still implementing the old behavior from <span>[<a href="#RFC3484" class="cite xref">RFC3484</a>]</span> -- if an application relies on behavior updated through <span>[<a href="#RFC6724" class="cite xref">RFC6724</a>]</span> or <span>[<a href="#RFC10076" class="cite xref">RFC10076</a>]</span>, especially preference of ULA, integration testing against this behavior <span class="bcp14">SHOULD</span> be performed.<a href="#section-5.3-1" class="pilcrow">¶</a></p>
 <p id="section-5.3-2">Beyond that, there are several notable and widely used implementations that implement an address selection algorithm different from <span>[<a href="#RFC6724" class="cite xref">RFC6724</a>]</span> or its predecessor <span>[<a href="#RFC3484" class="cite xref">RFC3484</a>]</span>, causing unexpected behavior and other hard-to-debug errors. <a href="#rfc6424-ign-examples" class="auto internal xref">Appendix B</a> contains some prominent contemporary examples.<a href="#section-5.3-2" class="pilcrow">¶</a></p>
 </section>
 </div>
@@ -2076,7 +2081,7 @@ Checking whether user input is a valid IPv4 address or rendering output under th
 e.g., checking that an IPv6 address is in <code>2000::/3</code>.
 Therefore, test cases should include IPv6 addresses from GUA (<code>2000::/3</code>), ULA (<code>fc00::/7</code>), and NAT64 WKP (<code>64:ff9b::/96</code>), as well as link-local (<code>fe80::/10</code>) range.<a href="#section-5.5-2" class="pilcrow">¶</a></p>
 <p id="section-5.5-3">The link-local range needs special attention as addresses are incomplete and possibly ambiguous unless associated with the relevant zone identifier or zone index <span>[<a href="#RFC4007" class="cite xref">RFC4007</a>]</span>.
-Testing should verify that the zone identifier or zone index are correctly displayed and can be passed if endpoints may be link-local addresses.<a href="#section-5.5-3" class="pilcrow">¶</a></p>
+Testing should verify that the zone identifier or zone index are correctly displayed and can be passed as described in <span>[<a href="#RFC9844" class="cite xref">RFC9844</a>]</span> if endpoints may be link-local addresses.<a href="#section-5.5-3" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="connectivity-checks">
@@ -2096,7 +2101,7 @@ Applications should prefer implementing appropriate error handling for connectiv
 <a href="#section-5.7" class="section-number selfRef">5.7. </a><a href="#name-address-bindings-in-server-" class="section-name selfRef">Address Bindings in Server Backends</a>
         </h3>
 <p id="section-5.7-1">Some backend services use the remote IP address of previous requests as an additional security mechanism and prevent subsequent requests from different addresses.
-Address changes, e.g., through Happy Eyeballs implementations trying to switch address family or carrier grade NAT64 implementations mapping a subsequent request to a different source, may therefore break within a session on these events.<a href="#section-5.7-1" class="pilcrow">¶</a></p>
+Address changes, e.g., through switching temporary addresses, Happy Eyeballs implementations trying to switch address family or carrier grade NAT64 implementations mapping a subsequent request to a different source, may therefore break within a session on these events.<a href="#section-5.7-1" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="misbehaving-middleboxes">
@@ -2300,10 +2305,6 @@ Some security-related issues that should be considered and ruled out by appropri
         <dd>
 <span class="refAuthor">Draves, R.</span>, <span class="refTitle">"Default Address Selection for Internet Protocol version 6 (IPv6)"</span>, <span class="seriesInfo">RFC 3484</span>, <span class="seriesInfo">DOI 10.17487/RFC3484</span>, <time datetime="2003-03" class="refDate">March 2003</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc3484">https://www.rfc-editor.org/rfc/rfc3484</a>&gt;</span>. </dd>
 <dd class="break"></dd>
-<dt id="RFC3927">[RFC3927]</dt>
-        <dd>
-<span class="refAuthor">Cheshire, S.</span>, <span class="refAuthor">Aboba, B.</span>, and <span class="refAuthor">E. Guttman</span>, <span class="refTitle">"Dynamic Configuration of IPv4 Link-Local Addresses"</span>, <span class="seriesInfo">RFC 3927</span>, <span class="seriesInfo">DOI 10.17487/RFC3927</span>, <time datetime="2005-05" class="refDate">May 2005</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc3927">https://www.rfc-editor.org/rfc/rfc3927</a>&gt;</span>. </dd>
-<dd class="break"></dd>
 <dt id="RFC5118">[RFC5118]</dt>
         <dd>
 <span class="refAuthor">Gurbani, V.</span>, <span class="refAuthor">Boulton, C.</span>, and <span class="refAuthor">R. Sparks</span>, <span class="refTitle">"Session Initiation Protocol (SIP) Torture Test Messages for Internet Protocol Version 6 (IPv6)"</span>, <span class="seriesInfo">RFC 5118</span>, <span class="seriesInfo">DOI 10.17487/RFC5118</span>, <time datetime="2008-02" class="refDate">February 2008</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc5118">https://www.rfc-editor.org/rfc/rfc5118</a>&gt;</span>. </dd>
@@ -2316,10 +2317,6 @@ Some security-related issues that should be considered and ruled out by appropri
         <dd>
 <span class="refAuthor">Enns, R., Ed.</span>, <span class="refAuthor">Bjorklund, M., Ed.</span>, <span class="refAuthor">Schoenwaelder, J., Ed.</span>, and <span class="refAuthor">A. Bierman, Ed.</span>, <span class="refTitle">"Network Configuration Protocol (NETCONF)"</span>, <span class="seriesInfo">RFC 6241</span>, <span class="seriesInfo">DOI 10.17487/RFC6241</span>, <time datetime="2011-06" class="refDate">June 2011</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc6241">https://www.rfc-editor.org/rfc/rfc6241</a>&gt;</span>. </dd>
 <dd class="break"></dd>
-<dt id="RFC6724-update">[RFC6724-update]</dt>
-        <dd>
-<span class="refAuthor">Buraglio, N.</span>, <span class="refAuthor">Chown, T.</span>, and <span class="refAuthor">J. Duncan</span>, <span class="refTitle">"Prioritizing known-local IPv6 ULAs through address selection policy"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ietf-6man-rfc6724-update-25</span>, <time datetime="2025-08-11" class="refDate">11 August 2025</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ietf-6man-rfc6724-update-25">https://datatracker.ietf.org/doc/html/draft-ietf-6man-rfc6724-update-25</a>&gt;</span>. </dd>
-<dd class="break"></dd>
 <dt id="RFC6762">[RFC6762]</dt>
         <dd>
 <span class="refAuthor">Cheshire, S.</span> and <span class="refAuthor">M. Krochmal</span>, <span class="refTitle">"Multicast DNS"</span>, <span class="seriesInfo">RFC 6762</span>, <span class="seriesInfo">DOI 10.17487/RFC6762</span>, <time datetime="2013-02" class="refDate">February 2013</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc6762">https://www.rfc-editor.org/rfc/rfc6762</a>&gt;</span>. </dd>
@@ -2327,6 +2324,10 @@ Some security-related issues that should be considered and ruled out by appropri
 <dt id="RFC6877">[RFC6877]</dt>
         <dd>
 <span class="refAuthor">Mawatari, M.</span>, <span class="refAuthor">Kawashima, M.</span>, and <span class="refAuthor">C. Byrne</span>, <span class="refTitle">"464XLAT: Combination of Stateful and Stateless Translation"</span>, <span class="seriesInfo">RFC 6877</span>, <span class="seriesInfo">DOI 10.17487/RFC6877</span>, <time datetime="2013-04" class="refDate">April 2013</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc6877">https://www.rfc-editor.org/rfc/rfc6877</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC6967">[RFC6967]</dt>
+        <dd>
+<span class="refAuthor">Boucadair, M.</span>, <span class="refAuthor">Touch, J.</span>, <span class="refAuthor">Levis, P.</span>, and <span class="refAuthor">R. Penno</span>, <span class="refTitle">"Analysis of Potential Solutions for Revealing a Host Identifier (HOST_ID) in Shared Address Deployments"</span>, <span class="seriesInfo">RFC 6967</span>, <span class="seriesInfo">DOI 10.17487/RFC6967</span>, <time datetime="2013-06" class="refDate">June 2013</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc6967">https://www.rfc-editor.org/rfc/rfc6967</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="RFC7084bis">[RFC7084bis]</dt>
         <dd>
@@ -2387,6 +2388,10 @@ Some security-related issues that should be considered and ruled out by appropri
 <dt id="RFC10001">[RFC10001]</dt>
         <dd>
 <span class="refAuthor">Momoka</span> and <span class="refAuthor">T. Fiebig</span>, <span class="refTitle">"Operational Guidelines for DNS Transport in Mixed IPv4/IPv6 Environments"</span>, <span class="seriesInfo">BCP 91</span>, <span class="seriesInfo">RFC 10001</span>, <span class="seriesInfo">DOI 10.17487/RFC10001</span>, <time datetime="2026-08" class="refDate">August 2026</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc10001">https://www.rfc-editor.org/rfc/rfc10001</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC10076">[RFC10076]</dt>
+        <dd>
+<span class="refAuthor">Buraglio, N.</span>, <span class="refAuthor">Chown, T.</span>, and <span class="refAuthor">J. Duncan</span>, <span class="refTitle">"Prioritizing Known-Local IPv6 ULAs Through Address Selection Policy"</span>, <span class="seriesInfo">RFC 10076</span>, <span class="seriesInfo">DOI 10.17487/RFC10076</span>, <time datetime="2026-11" class="refDate">November 2026</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc10076">https://www.rfc-editor.org/rfc/rfc10076</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="Selenium">[Selenium]</dt>
         <dd>
