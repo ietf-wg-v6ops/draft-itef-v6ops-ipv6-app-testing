@@ -507,8 +507,10 @@ Table of Contents
    records is also RECOMMENDED.  While putting something that is
    technically an IPv4 address into an AAAA resource record makes no
    sense and is considered a misconfiguration, it has been seen in the
-   wild.  It MUST NOT confuse the client and MUST NOT circumvent
-   security measures like allow/deny lists.
+   wild.  Endpoints MUST be able to handle IPv4-mapped IPv6 addresses in
+   AAAA resource records correctly and MUST NOT allow circumventing
+   security measures like allow/deny lists by using IPv4-mapped IPv6
+   addresses.
 
 3.3.3.  DNS Delegation Issues
 
@@ -761,13 +763,13 @@ Table of Contents
 
    One challenge to consider is that the textual representation of IPv4
    and IPv6 addresses are not canonical.  Although [RFC5952] recommends
-   a canonical format, all implementations MUST accept and be able to
-   handle any legitimate [RFC4291] address format.  It allows several
-   valid textual representations for the same address, which makes
-   direct string comparison and arithmetic operations on addresses
-   error-prone and slow.  For example, the IPv6 address 2001:db8::1 can
-   be written as 2001:db8:0:0:0:0:0:1, 2001:0db8::0.0.0.1, or in several
-   other forms.
+   a canonical format, Section 4 of [RFC5952] also states "all
+   implementations MUST accept and be able to handle any legitimate
+   [RFC4291] format".  [RFC4291] allows several valid textual
+   representations for the same address, which makes direct string
+   comparison and arithmetic operations on addresses error-prone and
+   slow.  For example, the IPv6 address 2001:db8::1 can be written as
+   2001:db8:0:0:0:0:0:1, 2001:0db8::0.0.0.1, or in several other forms.
 
    While custom logic to check, parse and process addresses is often
    error-prone and should be validated thoroughly, modern environments
@@ -790,14 +792,14 @@ Table of Contents
    IPv4 addresses can also be represented as IPv4-mapped IPv6 addresses
    (see Section 2.5.5.2 of [RFC4291]) or as IPv4-converted IPv6
    addresses (see Section 1.3 of [RFC6052]).  Depending on the
-   environment an application is running in, functionality concerned
-   with IPv4 addresses (e.g., allow/deny lists or logging) MUST be
-   tested again all representations that are expected to occur in the
-   particular environment and MUST behave consistent with IPv4 addresses
-   (e.g., deny access from IPv4 addresses listed in a deny list even
-   when received as IPv4-mapped IPv6 address or as an IPv4-converted
-   address when a server is expected to be deployed in an IPv6-only with
-   NAT64 scenario).
+   environment on which an application is running, functionality
+   concerned with IPv4 addresses (e.g., allow/deny lists or logging)
+   MUST be tested again all representations that are expected to occur
+   in the particular environment and MUST behave consistent with IPv4
+   addresses (e.g., deny access from IPv4 addresses listed in a deny
+   list even when received as IPv4-mapped IPv6 address or as an
+   IPv4-converted address when a server is expected to be deployed in an
+   IPv6-only with NAT46 scenario).
 
    It is RECOMMENDED to verify that IPv4-mapped IPv6 addresses are only
    used to represent IPv4-addresses in internal IPv6 data structures and
@@ -930,17 +932,18 @@ Table of Contents
 
 5.3.  Destination Address Selection Preference and Address Filtering
 
-   The destination address selection algorithm in [RFC6724] filters
-   unavailable address families (Rule 1), de-prioritizes non-matching
-   address families (Rule 2), and clearly prioritizes IPv6 Global
-   Unicast Addresses (GUAs) (Section 2.5.4 of [RFC4291]) over IPv4
-   addresses.  Some OSes and alternative resolver libraries, such as
-   [C-ARES], implement [RFC6724] correctly.  However, at the time of
-   writing this document, major operating systems are still implementing
-   the old behavior from [RFC3484] -- if an application relies on
-   behavior updated through [RFC6724] or [RFC10076], especially
-   preference of ULA, integration testing against this behavior SHOULD
-   be performed.
+   The destination address selection algorithm in [RFC6724] sorts
+   unusable destinations last (Rule 1), de-prioritizes non-matching
+   address scopes (Rule 2 -- e.g, GUA destinations using ULA source),
+   and clearly prioritizes IPv6 Global Unicast Addresses (GUAs)
+   (Section 2.5.4 of [RFC4291]) over IPv4 addresses.  Some OSes and
+   alternative resolver libraries, such as [C-ARES], implement [RFC6724]
+   correctly.  However, at the time of writing this document, major
+   operating systems are still implementing the old behavior from
+   [RFC3484] -- if an application relies on behavior updated through
+   [RFC6724] or [RFC10076], especially preference of Unique Local
+   Addresses (ULAs) ([RFC4193]), integration testing against this
+   behavior SHOULD be performed.
 
    Beyond that, there are several notable and widely used
    implementations that implement an address selection algorithm
@@ -1104,9 +1107,9 @@ Table of Contents
 
    [IPv6-ONLY]
               Martinez, J. P., "IPv6 Terminology Definitions", Work in
-              Progress, Internet-Draft, draft-ietf-v6ops-ipv6-only-08,
-              16 November 2026, <https://datatracker.ietf.org/doc/html/
-              draft-ietf-v6ops-ipv6-only-08>.
+              Progress, Internet-Draft, draft-ietf-v6ops-ipv6-only-09,
+              15 December 2026, <https://datatracker.ietf.org/doc/html/
+              draft-ietf-v6ops-ipv6-only-09>.
 
    [RFC2119]  Bradner, S., "Key words for use in RFCs to Indicate
               Requirement Levels", BCP 14, RFC 2119,
@@ -1117,6 +1120,10 @@ Table of Contents
               B. Zill, "IPv6 Scoped Address Architecture", RFC 4007,
               DOI 10.17487/RFC4007, March 2005,
               <https://www.rfc-editor.org/rfc/rfc4007>.
+
+   [RFC4193]  Hinden, R. and B. Haberman, "Unique Local IPv6 Unicast
+              Addresses", RFC 4193, DOI 10.17487/RFC4193, October 2005,
+              <https://www.rfc-editor.org/rfc/rfc4193>.
 
    [RFC4291]  Hinden, R. and S. Deering, "IP Version 6 Addressing
               Architecture", RFC 4291, DOI 10.17487/RFC4291, February
@@ -1399,9 +1406,9 @@ Table of Contents
 
    [V6MOPS]   Buraglio, N., Caletka, O., and J. Linkova, "IPv6-mostly
               Networks: Deployment and Operations Considerations", Work
-              in Progress, Internet-Draft, draft-ietf-v6ops-6mops-14, 7
+              in Progress, Internet-Draft, draft-ietf-v6ops-6mops-15, 15
               December 2026, <https://datatracker.ietf.org/doc/html/
-              draft-ietf-v6ops-6mops-14>.
+              draft-ietf-v6ops-6mops-15>.
 
    [Wireshark]
               "Wireshark packet tracer", n.d.,
@@ -1664,6 +1671,9 @@ A.5.  Scenarios and Data Tests for the Remaining Flows
 
    F5:  The BMS is an IPv6-only with NAT64 client, so present the server
       as IPv4-only (exercising NAT64), Dual-stack, and IPv6-only-strict.
+
+      As not all base scenarios from Table 1 can occur, the test covers
+      only few combinations that actually can occur.
 
    The data tests for F3 and F6 do not need their own connectivity
    setup; they are driven by the client addresses that the F1 scenarios
