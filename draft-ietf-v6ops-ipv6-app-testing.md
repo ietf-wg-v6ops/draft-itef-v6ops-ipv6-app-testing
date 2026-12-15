@@ -623,7 +623,8 @@ Happy Eyeballs as defined in {{?RFC8305}} does not solve the problem as allow li
 
 To prevent unintended exposure of services and mitigate allow or deny lists causing service disruptions when enabling IPv6,
 it is RECOMMENDED to enable including IPv6 addresses in allow and deny lists way before rolling out IPv6 on the transport and communicated towards the users.
-To further limit the probability of service disruptions, generalizing Happy Eyeballs to re-try using IPv4 after certain error conditions should be evaluated.
+
+To further limit the probability of service disruptions, application developers may consider generalizing Happy Eyeballs to re-try using a different address family when being denied access.
 
 ## Component and Service Reuse
 
