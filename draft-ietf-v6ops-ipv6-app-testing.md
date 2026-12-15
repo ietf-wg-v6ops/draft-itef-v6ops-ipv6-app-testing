@@ -456,8 +456,8 @@ When applications process IP addresses as data (e.g., as part of logging or mana
 this functionality MUST work for all possible address families and representations.
 Ignoring IP addresses as data in the testing may result in malfunctions (e.g., always denying access over IPv6) or security issues (e.g., not logging access from IPv6 clients).
 
-One challenge to consider is that the textual representation of IPv4 and IPv6 addresses are not canonical. Although {{!RFC5952}} recommends a canonical format, {{Section 4 of RFC5952}} also states all implementations MUST accept and be able to handle any legitimate {{!RFC4291}} address format.
-the latter allows several valid textual representations for the same address, which makes direct string comparison and arithmetic operations on addresses error-prone and slow.
+One challenge to consider is that the textual representation of IPv4 and IPv6 addresses are not canonical. Although {{!RFC5952}} recommends a canonical format, {{Section 4 of RFC5952}} also states "all implementations MUST accept and be able to handle any legitimate {{!RFC4291}} format".
+{{!RFC4291}} allows several valid textual representations for the same address, which makes direct string comparison and arithmetic operations on addresses error-prone and slow.
 For example, the IPv6 address `2001:db8::1` can be written as `2001:db8:0:0:0:0:0:1`, `2001:0db8::0.0.0.1`, or in several other forms.
 
 While custom logic to check, parse and process addresses is often error-prone and should be validated thoroughly,
@@ -471,7 +471,7 @@ while accepting all valid representations defined in {{!RFC4291}}.
 ## IPv4 Addresses Represented or Embedded in IPv6 Addresses {#ipv4-mapped}
 
 IPv4 addresses can also be represented as IPv4-mapped IPv6 addresses (see {{Section 2.5.5.2 of !RFC4291}}) or as IPv4-converted IPv6 addresses (see {{Section 1.3 of !RFC6052}}).
-Depending on the environment an application is running in, functionality concerned with IPv4 addresses (e.g., allow/deny lists or logging) MUST be tested again all representations that are expected to occur in the particular environment and MUST behave consistent with IPv4 addresses (e.g., deny access from IPv4 addresses listed in a deny list even when received as IPv4-mapped IPv6 address or as an IPv4-converted address when a server is expected to be deployed in an IPv6-only with NAT46 scenario).
+Depending on the environment on which an application is running, functionality concerned with IPv4 addresses (e.g., allow/deny lists or logging) MUST be tested again all representations that are expected to occur in the particular environment and MUST behave consistent with IPv4 addresses (e.g., deny access from IPv4 addresses listed in a deny list even when received as IPv4-mapped IPv6 address or as an IPv4-converted address when a server is expected to be deployed in an IPv6-only with NAT46 scenario).
 
 It is RECOMMENDED to verify that IPv4-mapped IPv6 addresses are only used to represent IPv4-addresses in internal IPv6 data structures and never used as a source or destination IPv6 address on the wire.
 
@@ -800,7 +800,7 @@ F2:
 
 F5:
 : The BMS is an IPv6-only with NAT64 client, so present the server as IPv4-only (exercising NAT64), Dual-stack, and IPv6-only-strict.
-: As not all base scenarios from {{scn_combinations}} can occur, we only test the few combinations that actually can occur.
+: As not all base scenarios from {{scn_combinations}} can occur, the test covers only few combinations that actually can occur.
 
 The data tests for F3 and F6 do not need their own connectivity setup; they are driven by the client addresses that the F1 scenarios above produce.
 The IPv4-only browser scenario yields an IPv4 client address and the IPv6 browser scenarios yield an IPv6 GUA, and each must be carried unchanged into the `Forwarded` header on F3 and into the audit record on F6.
