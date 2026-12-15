@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-12-13T11:41:49.335173+00:00",
+  "timestamp": "2026-12-15T18:19:03.399137+00:00",
   "repo": "ietf-wg-v6ops/draft-itef-v6ops-ipv6-app-testing",
   "labels": [
     {
@@ -3266,24 +3266,26 @@
       "id": "PR_kwDOQpLumc8AAAABWKxVaA",
       "title": "Changes to address Eric Vyncke's comments/DISCUSS",
       "url": "https://github.com/ietf-wg-v6ops/draft-itef-v6ops-ipv6-app-testing/pull/58",
-      "state": "OPEN",
+      "state": "MERGED",
       "author": "philsbln",
       "authorAssociation": "COLLABORATOR",
       "assignees": [],
       "labels": [],
       "body": "",
       "createdAt": "2026-12-11T20:37:59Z",
-      "updatedAt": "2026-12-13T10:50:35Z",
+      "updatedAt": "2026-12-15T09:59:05Z",
       "baseRepository": "ietf-wg-v6ops/draft-itef-v6ops-ipv6-app-testing",
       "baseRefName": "main",
-      "baseRefOid": "1f601ecbe474a6bf8644a8cc2bbc5877c3e3ce8a",
+      "baseRefOid": "69e9b536284728602151347e3c4dce3fc2ec52a8",
       "headRepository": "ietf-wg-v6ops/draft-itef-v6ops-ipv6-app-testing",
       "headRefName": "address-discuss-eric-vyncke-part1",
-      "headRefOid": "83c65814c5dadca3c4feb3f8436db8ccc440e1ca",
-      "closedAt": null,
-      "mergedAt": null,
-      "mergedBy": null,
-      "mergeCommit": null,
+      "headRefOid": "6d6a50151893f1e1506f99b73f9e02fd4051218b",
+      "closedAt": "2026-12-15T09:59:05Z",
+      "mergedAt": "2026-12-15T09:59:05Z",
+      "mergedBy": "philsbln",
+      "mergeCommit": {
+        "oid": "63c09d3314b6eb79c25d23bb5f86d0bd8913b93f"
+      },
       "comments": [],
       "reviews": [
         {
@@ -3321,6 +3323,234 @@
               "body": "can be removed in favor of a more generic reference, see more inline.",
               "createdAt": "2026-12-13T10:48:58Z",
               "updatedAt": "2026-12-13T10:50:34Z"
+            }
+          ]
+        },
+        {
+          "id": "PRR_kwDOQpLumc8AAAABeTImuQ",
+          "commit": {
+            "abbreviatedOid": "83c6581"
+          },
+          "author": "philsbln",
+          "authorAssociation": "COLLABORATOR",
+          "state": "COMMENTED",
+          "body": "",
+          "createdAt": "2026-12-14T10:00:40Z",
+          "updatedAt": "2026-12-14T10:00:40Z",
+          "comments": [
+            {
+              "originalPosition": 13,
+              "body": "```suggestion\r\n```",
+              "createdAt": "2026-12-14T10:00:40Z",
+              "updatedAt": "2026-12-14T10:00:40Z"
+            }
+          ]
+        },
+        {
+          "id": "PRR_kwDOQpLumc8AAAABeTJSxg",
+          "commit": {
+            "abbreviatedOid": "83c6581"
+          },
+          "author": "philsbln",
+          "authorAssociation": "COLLABORATOR",
+          "state": "COMMENTED",
+          "body": "",
+          "createdAt": "2026-12-14T10:01:22Z",
+          "updatedAt": "2026-12-14T10:01:22Z",
+          "comments": [
+            {
+              "originalPosition": 80,
+              "body": "That's a good idea \u2013 Thanks!",
+              "createdAt": "2026-12-14T10:01:22Z",
+              "updatedAt": "2026-12-14T10:01:22Z"
+            }
+          ]
+        },
+        {
+          "id": "PRR_kwDOQpLumc8AAAABeke5PQ",
+          "commit": {
+            "abbreviatedOid": "6d6a501"
+          },
+          "author": "boucadair",
+          "authorAssociation": "CONTRIBUTOR",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-12-15T07:38:31Z",
+          "updatedAt": "2026-12-15T07:38:31Z",
+          "comments": []
+        }
+      ]
+    },
+    {
+      "number": 59,
+      "id": "PR_kwDOQpLumc8AAAABWvdKlw",
+      "title": "BCP14 due diligence",
+      "url": "https://github.com/ietf-wg-v6ops/draft-itef-v6ops-ipv6-app-testing/pull/59",
+      "state": "MERGED",
+      "author": "philsbln",
+      "authorAssociation": "COLLABORATOR",
+      "assignees": [],
+      "labels": [],
+      "body": "Make sure BCP14 phrases adhere to the benchmarking/minimal formal language use case.",
+      "createdAt": "2026-12-14T12:15:11Z",
+      "updatedAt": "2026-12-14T16:33:29Z",
+      "baseRepository": "ietf-wg-v6ops/draft-itef-v6ops-ipv6-app-testing",
+      "baseRefName": "main",
+      "baseRefOid": "1f601ecbe474a6bf8644a8cc2bbc5877c3e3ce8a",
+      "headRepository": "ietf-wg-v6ops/draft-itef-v6ops-ipv6-app-testing",
+      "headRefName": "bcp14-due-dilligence",
+      "headRefOid": "ed5ec84717bbddfbab062b158d901f74ef21384c",
+      "closedAt": "2026-12-14T16:33:29Z",
+      "mergedAt": "2026-12-14T16:33:29Z",
+      "mergedBy": "philsbln",
+      "mergeCommit": {
+        "oid": "69e9b536284728602151347e3c4dce3fc2ec52a8"
+      },
+      "comments": [],
+      "reviews": [
+        {
+          "id": "PRR_kwDOQpLumc8AAAABeVyPJA",
+          "commit": {
+            "abbreviatedOid": "ed5ec84"
+          },
+          "author": "boucadair",
+          "authorAssociation": "CONTRIBUTOR",
+          "state": "CHANGES_REQUESTED",
+          "body": "",
+          "createdAt": "2026-12-14T13:04:01Z",
+          "updatedAt": "2026-12-14T13:04:21Z",
+          "comments": [
+            {
+              "originalPosition": 23,
+              "body": "OLD makes more sense. The implication for not following is clearly mentioned in the sentence right before.",
+              "createdAt": "2026-12-14T13:04:01Z",
+              "updatedAt": "2026-12-14T13:04:21Z"
+            }
+          ]
+        },
+        {
+          "id": "PRR_kwDOQpLumc8AAAABeYhqaw",
+          "commit": {
+            "abbreviatedOid": "ed5ec84"
+          },
+          "author": "philsbln",
+          "authorAssociation": "COLLABORATOR",
+          "state": "COMMENTED",
+          "body": "",
+          "createdAt": "2026-12-14T15:43:05Z",
+          "updatedAt": "2026-12-14T15:43:05Z",
+          "comments": [
+            {
+              "originalPosition": 23,
+              "body": "My reasons to prefer lower case are:\r\n- Impossible to follow on Linux today (IPv4 can't be disabled without experimental patches)\r\n- I would not include this test into a minimal test set \u2026 it's rather in the optional nitpicker edition",
+              "createdAt": "2026-12-14T15:43:05Z",
+              "updatedAt": "2026-12-14T15:43:06Z"
+            }
+          ]
+        },
+        {
+          "id": "PRR_kwDOQpLumc8AAAABeYlRkw",
+          "commit": {
+            "abbreviatedOid": "ed5ec84"
+          },
+          "author": "boucadair",
+          "authorAssociation": "CONTRIBUTOR",
+          "state": "COMMENTED",
+          "body": "",
+          "createdAt": "2026-12-14T15:46:20Z",
+          "updatedAt": "2026-12-14T15:46:20Z",
+          "comments": [
+            {
+              "originalPosition": 23,
+              "body": "Aaah, I see. \n\nPlease proceed with your change, then. Thanks.",
+              "createdAt": "2026-12-14T15:46:20Z",
+              "updatedAt": "2026-12-14T15:46:20Z"
+            }
+          ]
+        },
+        {
+          "id": "PRR_kwDOQpLumc8AAAABeYlbCw",
+          "commit": {
+            "abbreviatedOid": "ed5ec84"
+          },
+          "author": "boucadair",
+          "authorAssociation": "CONTRIBUTOR",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-12-14T15:46:28Z",
+          "updatedAt": "2026-12-14T15:46:28Z",
+          "comments": []
+        }
+      ]
+    },
+    {
+      "number": 60,
+      "id": "PR_kwDOQpLumc8AAAABXENJkA",
+      "title": "Address minor issues raised by Ketan Talaulikar",
+      "url": "https://github.com/ietf-wg-v6ops/draft-itef-v6ops-ipv6-app-testing/pull/60",
+      "state": "MERGED",
+      "author": "philsbln",
+      "authorAssociation": "COLLABORATOR",
+      "assignees": [],
+      "labels": [],
+      "body": "- IPv4-mapped AAAA Records: Replaces \"It MUST NOT confuse the client\" with clearer normative wording requiring endpoints to handle IPv4-mapped IPv6 addresses in AAAA records correctly and prevent allow/deny list bypasses.\r\n- Textual Representation Citations: Explicitly attributes the requirement to accept any valid RFC 4291 format to Section 4 of RFC 5952, and clarifies that RFC 4291 (\"the latter\") permits multiple valid representations (note: introduces a minor capitalization typo at the start of the sentence: the latter...).\r\n- NAT46 Fix: Corrects the server deployment example for IPv4-converted IPv6 addresses to IPv6-only with NAT46.\r\n- RFC 6724 Rules & ULA Reference: Corrects descriptions of RFC 6724 Rule 1 (sorts unusable destinations last) and Rule 2 (de-prioritizes non-matching address scopes, with a GUA/ULA example), and expands ULA to Unique Local Addresses (ULAs) with a normative reference to RFC 4193.\r\n- Appendix Example Flow F5: Adds a brief note explaining that only the subset of base connectivity scenarios that can actually occur are tested for F5.",
+      "createdAt": "2026-12-15T12:07:41Z",
+      "updatedAt": "2026-12-15T15:08:46Z",
+      "baseRepository": "ietf-wg-v6ops/draft-itef-v6ops-ipv6-app-testing",
+      "baseRefName": "main",
+      "baseRefOid": "ec9f4198753d96101fdfbfcc0d54e019326957b4",
+      "headRepository": "ietf-wg-v6ops/draft-itef-v6ops-ipv6-app-testing",
+      "headRefName": "issues-ketan",
+      "headRefOid": "d50cafd4008feaf3d3db7ab476047507a19026ab",
+      "closedAt": "2026-12-15T15:08:46Z",
+      "mergedAt": "2026-12-15T15:08:45Z",
+      "mergedBy": "philsbln",
+      "mergeCommit": {
+        "oid": "2335b939b355c18848404df40961251ed42eae45"
+      },
+      "comments": [],
+      "reviews": [
+        {
+          "id": "PRR_kwDOQpLumc8AAAABeqJTdg",
+          "commit": {
+            "abbreviatedOid": "6805474"
+          },
+          "author": "boucadair",
+          "authorAssociation": "CONTRIBUTOR",
+          "state": "CHANGES_REQUESTED",
+          "body": "",
+          "createdAt": "2026-12-15T13:53:26Z",
+          "updatedAt": "2026-12-15T13:56:53Z",
+          "comments": [
+            {
+              "originalPosition": 18,
+              "body": "```suggestion\nOne challenge to consider is that the textual representation of IPv4 and IPv6 addresses are not canonical. Although {{!RFC5952}} recommends a canonical format, {{Section 4 of RFC5952}} also states \"all implementations MUST accept and be able to handle any legitimate {{!RFC4291}} format\".\n```",
+              "createdAt": "2026-12-15T13:53:26Z",
+              "updatedAt": "2026-12-15T13:56:53Z"
+            },
+            {
+              "originalPosition": 18,
+              "body": "to match the exact text in 5952 and thus avoid making it a new requirement.",
+              "createdAt": "2026-12-15T13:54:15Z",
+              "updatedAt": "2026-12-15T13:56:54Z"
+            },
+            {
+              "originalPosition": 19,
+              "body": "```suggestion\n{{!RFC4291}} allows several valid textual representations for the same address, which makes direct string comparison and arithmetic operations on addresses error-prone and slow.\n```",
+              "createdAt": "2026-12-15T13:54:56Z",
+              "updatedAt": "2026-12-15T13:56:54Z"
+            },
+            {
+              "originalPosition": 28,
+              "body": "```suggestion\nDepending on the environment on which an application is running, functionality concerned with IPv4 addresses (e.g., allow/deny lists or logging) MUST be tested again all representations that are expected to occur in the particular environment and MUST behave consistent with IPv4 addresses (e.g., deny access from IPv4 addresses listed in a deny list even when received as IPv4-mapped IPv6 address or as an IPv4-converted address when a server is expected to be deployed in an IPv6-only with NAT46 scenario).\n```",
+              "createdAt": "2026-12-15T13:55:44Z",
+              "updatedAt": "2026-12-15T13:56:54Z"
+            },
+            {
+              "originalPosition": 49,
+              "body": "```suggestion\n: As not all base scenarios from {{scn_combinations}} can occur, the test covers only few combinations that actually can occur.\n```",
+              "createdAt": "2026-12-15T13:56:48Z",
+              "updatedAt": "2026-12-15T14:27:06Z"
             }
           ]
         }
