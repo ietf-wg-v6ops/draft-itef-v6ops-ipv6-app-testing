@@ -2144,8 +2144,8 @@ As users may already have IPv6 connectivity, adding IPv6 support to the server m
 Having no allow list entry for the users' IPv6 addresses results in service disruptions.
 Happy Eyeballs as defined in <span>[<a href="#RFC8305" class="cite xref">RFC8305</a>]</span> does not solve the problem as allow list checks usually take place after the transport connection has already been established.<a href="#section-6.2-1" class="pilcrow">¶</a></p>
 <p id="section-6.2-2">To prevent unintended exposure of services and mitigate allow or deny lists causing service disruptions when enabling IPv6,
-it is <span class="bcp14">RECOMMENDED</span> to enable including IPv6 addresses in allow and deny lists way before rolling out IPv6 on the transport and communicated towards the users.
-To further limit the probability of service disruptions, generalizing Happy Eyeballs to re-try using IPv4 after certain error conditions should be evaluated.<a href="#section-6.2-2" class="pilcrow">¶</a></p>
+it is <span class="bcp14">RECOMMENDED</span> to enable including IPv6 addresses in allow and deny lists way before rolling out IPv6 on the transport and communicated towards the users.<a href="#section-6.2-2" class="pilcrow">¶</a></p>
+<p id="section-6.2-3">To further limit the probability of service disruptions, application developers may consider generalizing Happy Eyeballs to re-try using a different address family when being denied access.<a href="#section-6.2-3" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="component-and-service-reuse">
