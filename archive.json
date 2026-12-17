@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-12-15T18:19:03.399137+00:00",
+  "timestamp": "2026-12-17T04:40:14.380287+00:00",
   "repo": "ietf-wg-v6ops/draft-itef-v6ops-ipv6-app-testing",
   "labels": [
     {
@@ -3553,6 +3553,48 @@
               "updatedAt": "2026-12-15T14:27:06Z"
             }
           ]
+        }
+      ]
+    },
+    {
+      "number": 61,
+      "id": "PR_kwDOQpLumc8AAAABXK85hA",
+      "title": "Add decommissioning to lifecycle functions",
+      "url": "https://github.com/ietf-wg-v6ops/draft-itef-v6ops-ipv6-app-testing/pull/61",
+      "state": "MERGED",
+      "author": "kouellette",
+      "authorAssociation": "COLLABORATOR",
+      "assignees": [],
+      "labels": [],
+      "body": "",
+      "createdAt": "2026-12-15T18:37:54Z",
+      "updatedAt": "2026-12-15T18:42:11Z",
+      "baseRepository": "ietf-wg-v6ops/draft-itef-v6ops-ipv6-app-testing",
+      "baseRefName": "main",
+      "baseRefOid": "2335b939b355c18848404df40961251ed42eae45",
+      "headRepository": "ietf-wg-v6ops/draft-itef-v6ops-ipv6-app-testing",
+      "headRefName": "kouellette/uninstallation-lifecycle",
+      "headRefOid": "fae108449b3729560330a6a5f556215efa84c416",
+      "closedAt": "2026-12-15T18:42:11Z",
+      "mergedAt": "2026-12-15T18:42:11Z",
+      "mergedBy": "philsbln",
+      "mergeCommit": {
+        "oid": "6f933c0bcd9352d4ead1d369e33d6917af01382b"
+      },
+      "comments": [],
+      "reviews": [
+        {
+          "id": "PRR_kwDOQpLumc8AAAABevTJ2Q",
+          "commit": {
+            "abbreviatedOid": "fae1084"
+          },
+          "author": "philsbln",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "LGTM",
+          "createdAt": "2026-12-15T18:41:43Z",
+          "updatedAt": "2026-12-15T18:41:43Z",
+          "comments": []
         }
       ]
     }
