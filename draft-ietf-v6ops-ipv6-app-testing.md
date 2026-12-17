@@ -222,7 +222,7 @@ MTU issues, as described in {{Section 7.4.5 of V6MOPS}}, that may arise from the
 
 This document also does not separate IPv4-only cases with and without NAT. While applications exist that assume NAT for IPv4 and do not work without, these issues are usually also revealed by the IPv6 scenarios.
 
-If applications are expected to be deployed in an IPv6-only data center, where servers are be exposed to the IPv4-only Internet using NAT46 (e.g., {{?RFC7755}}), the case marked as IPv6-only-DC in {{scn_combinations}} SHOULD also be tested. This case MAY be omitted for deployments targeting only IPv6-only clients.
+If applications are expected to be deployed in an IPv6-only network/data center, where applications are be exposed to the IPv4-only Internet using NAT46 (e.g., {{?RFC7755}}), the case marked as IPv6-only-DC in {{scn_combinations}} should also be tested. This case may be omitted for deployments targeting only IPv6-only clients.
 
 The other combinations are unlikely to exhibit additional problems for 'client/server'-based applications and, therefore, are marked as *extended* in {{scn_combinations}}.
 For P2P applications and applications with complex connection handling such as using Session Traversal Utilities for NAT (STUN) {{?RFC8489}} or Traversal Using Relays around NAT (TURN) {{?RFC8656}}, scenarios classified as *extended* should not be skipped.
@@ -860,6 +860,11 @@ as well as Mohamed Boucadair for numerous fruitful discussions and suggestions.
 [^99]
 
 [^99]: **Note to the RFC-Editor:** Please remove this Appendix before publication
+
+## Changes from -13 to -14
+{:unnumbered}
+
+- Update guidance for IPv6-only-DC case in Section 3.1 based on feedback from Gorry Fairhurst and Erik Vyncke.
 
 ## Changes from -12 to -13
 {:unnumbered}
