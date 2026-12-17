@@ -780,6 +780,10 @@ Table of Contents
    canonical binary representation and include methods for parsing the
    various textual representations, comparing addresses, performing
    subnet operations, and rendering addresses in a consistent format.
+   Implementers should check storage requirements for IPv6 addresses and
+   make sure data types, e.g., in databases, are large enough to hold
+   IPv6 addresses and allow all required operations at reasonable
+   performance.
 
    For situations where textual representation of IPv6 addresses is
    needed -- such as in user interfaces, logging output, and text-based
@@ -1759,6 +1763,9 @@ Changes from -13 to -14
 
    *  Fixed Open Telemetry reference in Section 3.7 raised by Mike
       Bishop.
+
+   *  Add sentence about storing IPv6 addresses as suggested by Andy
+      Newton.
 
    *  Removed BCP14 language in about checking usage of IPv4-mapped IPv6
       addresses in Section 3.11 as suggested by Erik Vyncke.
