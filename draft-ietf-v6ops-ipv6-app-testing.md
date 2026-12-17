@@ -466,6 +466,7 @@ For example, the IPv6 address `2001:db8::1` can be written as `2001:db8:0:0:0:0:
 
 While custom logic to check, parse and process addresses is often error-prone and should be validated thoroughly,
 modern environments and frameworks usually provide data structures that encapsulate the canonical binary representation and include methods for parsing the various textual representations, comparing addresses, performing subnet operations, and rendering addresses in a consistent format.
+Implementers should check storage requirements for IPv6 addresses and make sure data types, e.g., in databases, are large enough to hold IPv6 addresses and allow all required operations at reasonable performance.
 
 For situations where textual representation of IPv6 addresses is needed -- such as in user interfaces, logging output, and text-based data formats such as JSON, YAML, TOML, and XML -- {{!RFC5952}} provides recommendations on which of the valid textual representations should be used for IPv6 addresses.
 It MUST be tested whether applications follow {{!RFC5952}} when rendering IPv6 addresses in textual form,
@@ -874,6 +875,7 @@ as well as Mohamed Boucadair for numerous fruitful discussions and suggestions.
 - Update guidance for IPv6-only-DC case in Section 3.1 based on feedback from Gorry Fairhurst and Erik Vyncke.
 - Explicitly mention tunnel case for Dual-stack in Section 2.2 based on feedback from Mike Bishop.
 - Fixed Open Telemetry reference in Section 3.7 raised by Mike Bishop.
+- Add sentence about storing IPv6 addresses as suggested by Andy Newton.
 - Removed BCP14 language in about checking usage of IPv4-mapped IPv6 addresses in Section 3.11 as suggested by Erik Vyncke.
 - Added note on IPv6 host names in Section 4.2 based on feedback from Mike Bishop.
 - Remove Dual-stack test case from Flow F5 and fixed description of F3 + F6 in Appendix A.5 based on feedback from Mike Bishop and Ketan Talaulikar.
