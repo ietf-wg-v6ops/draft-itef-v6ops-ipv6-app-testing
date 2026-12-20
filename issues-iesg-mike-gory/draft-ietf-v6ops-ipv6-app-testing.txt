@@ -1783,6 +1783,8 @@ Changes from -13 to -14
    *  Added note on IPv6 host names in Section 4.2 based on feedback
       from Mike Bishop.
 
+   *  Add introduction to Section 5.8 as suggested by Mohamed Boucadair.
+
    *  Remove Dual-stack test case from Flow F5 and fixed description of
       F3 + F6 in Appendix A.5 based on feedback from Mike Bishop and
       Ketan Talaulikar.
