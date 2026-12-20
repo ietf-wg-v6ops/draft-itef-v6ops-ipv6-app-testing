@@ -880,6 +880,7 @@ as well as Mohamed Boucadair for numerous fruitful discussions and suggestions.
 - Add sentence about storing IPv6 addresses as suggested by Andy Newton.
 - Removed BCP14 language in about checking usage of IPv4-mapped IPv6 addresses in Section 3.11 as suggested by Erik Vyncke.
 - Added note on IPv6 host names in Section 4.2 based on feedback from Mike Bishop.
+- Add introduction to Section 5.8 as suggested by Mohamed Boucadair.
 - Remove Dual-stack test case from Flow F5 and fixed description of F3 + F6 in Appendix A.5 based on feedback from Mike Bishop and Ketan Talaulikar.
 - Addressed various nits and spelling suggestions raised by Mike Bishop.
 
