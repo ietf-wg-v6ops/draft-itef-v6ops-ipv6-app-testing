@@ -134,7 +134,7 @@ While many application developers assume that the network abstractions of an OS,
 Testing cloud applications poses an additional challenge, as these are typically composed of hundreds to thousands of micro and macroservices, forming a complex distributed system that requires intricate communication and orchestration infrastructure to operate.
 Enabling these applications to communicate over IPv6 requires careful analysis of data flows towards services, between components, and towards external services as well as analysis where IPv6 addresses may occur as metadata.
 
-As the scope of applications to be guided by this document ranges from small command-line tools to huge cloud-based systems,
+The scope of applications to be guided by this document ranges from small command-line tools to huge cloud-based systems,
 but is limited to unicast use cases as multicast applications are still far more involved with network stack implementation details and require more adoption to IPv6 and modern multicast architectures.
 While not all details discussed here are relevant for all applications,
 the underlying idea of how to approach IPv6 application testing is the same for all of these:
@@ -270,7 +270,7 @@ may also cross load-balancers or reverse proxies.
 As these proxies may, e.g., modify headers, affect sessions, or insert
 additional headers to preserve original IP addresses {{?RFC6967}},
 load-balancers should not be considered transparent a priori.
-Testing of such architectures may be carried our analogously to other proxies or
+Testing of such architectures may be carried out analogously to other proxies or
 considered as separate communications before and after the load-balancer (as
 discussed in {{complex-apps}}).
 
@@ -596,8 +596,8 @@ Testing should verify that the zone identifier or zone index are correctly displ
 
 Some applications perform connectivity checks to determine whether Internet access is available by trying to connect to one or more well-known endpoints.
 If the connectivity check endpoints differ from the actual endpoints used by the application, this approach can lead to incorrect conclusions -
-especially in IPv6-only environments when connectivity checks are IPv4-only or in environments with strict network polices or split-tunnel VPNs.
-Applications should prefer implementing appropriate error handling for connectivity issues than relying on connectivity pre-checks.
+especially in IPv6-only environments when connectivity checks are IPv4-only or in environments with strict network policies or split-tunnel VPNs.
+Applications should prefer implementing appropriate error handling for connectivity issues to relying on connectivity pre-checks.
 
 ## Address Bindings in Server Backends
 
@@ -620,7 +620,7 @@ This section discusses some issues to keep in mind when planning and executing I
 
 ## Operational Scope & Software Lifecycle
 
-Depending on the application and deployment model, the timing of deploying IPv6 support may be in control of the users' organization, the developers' organization, or neither of them.
+Depending on the application and deployment model, the timing of deploying IPv6 support may be in the control of the users' organization, the developers' organization, or neither of them.
 
 Based on this setup, certain combinations of IPv6-enabled clients, servers, and infrastructure in between may or may not be excluded from consideration.
 Therefore, it may be necessary to add test cases for old software versions with known and already fixed bugs against newly IPv6-enabled servers.
@@ -634,7 +634,7 @@ Having no allow list entry for the users' IPv6 addresses results in service disr
 Happy Eyeballs as defined in {{?RFC8305}} does not solve the problem as allow list checks usually take place after the transport connection has already been established.
 
 To prevent unintended exposure of services and mitigate allow or deny lists causing service disruptions when enabling IPv6,
-it is RECOMMENDED to enable including IPv6 addresses in allow and deny lists way before rolling out IPv6 on the transport and communicated towards the users.
+it is RECOMMENDED to enable including IPv6 addresses in allow and deny lists way before IPv6 is rolled out on the transport and communicated towards the users.
 
 To further limit the probability of service disruptions, application developers may consider generalizing Happy Eyeballs to re-try, if feasible, using a different address family when being denied access.
 
