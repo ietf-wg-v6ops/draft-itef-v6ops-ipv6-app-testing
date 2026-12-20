@@ -5,9 +5,9 @@
 v6ops                                                       P. S. Tiesel
 Internet-Draft                                                    SAP SE
 Intended status: Best Current Practice                      K. Ouellette
-Expires: 20 June 2027                                          B. Patton
+Expires: 23 June 2027                                          B. Patton
                                                                  UNH-IOL
-                                                        17 December 2026
+                                                        20 December 2026
 
 
             Recommendations for IPv6 Testing of Applications
@@ -55,7 +55,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 20 June 2027.
+   This Internet-Draft will expire on 23 June 2027.
 
 Copyright Notice
 
@@ -251,8 +251,8 @@ Table of Contents
       with NAT64_ case.
 
    Dual-stack:  A node or application that has connectivity towards all
-      endpoints relevant for the test scenario using IPv4 as well as
-      using IPv6, irrespectively whether natively or using a tunnel.
+      endpoints relevant for a test scenario using IPv4 as well as using
+      IPv6, irrespectively whether natively or using a tunnel.
 
       This case covers the _Dual-stack_ and _IPv6-mostly_ (for clients
       not supporting DHCP Option 108 [RFC8925]) cases in Sections 6 and
@@ -363,11 +363,11 @@ Table of Contents
    work without, these issues are usually also revealed by the IPv6
    scenarios.
 
-   If applications are expected to be deployed in an IPv6-only network/
-   data center and being exposed to the IPv4-only Internet using NAT46
-   (e.g., [RFC7755]), the case marked as IPv6-only-DC in Table 1 should
-   also be tested.  This case may be omitted for deployments targeting
-   only IPv6-only clients.
+   If applications are expected to be deployed in an IPv6-only network
+   (including data center) and being exposed to the IPv4-only Internet
+   using NAT46 (e.g., [RFC7755]), the case marked as IPv6-only-DC in
+   Table 1 should also be tested.  This case may be omitted for
+   deployments targeting only IPv6-only clients.
 
    The other combinations are unlikely to exhibit additional problems
    for 'client/server'-based applications and, therefore, are marked as
@@ -1023,10 +1023,14 @@ Table of Contents
 
 5.8.  Misbehaving Middleboxes
 
+   Operators are deploying middleboxes [RFC8517] that execute functions
+   beyond normal IP forwarding to achieve various objectives such as
+   firewalling, detecting and protecting against Distributed Denial of
+   Service (DDoS) attacks, etc.
+
    In practice, many IPv6-related regressions uncovered during testing
    turn out to be caused by hidden components outside of the application
-   developers' control.  Middleboxes (e.g., firewalls, virus scanners,
-   and intrusion detection systems) can break end-to-end tests in
+   developers' control.  Some middleboxes can break end-to-end tests in
    surprising ways, such as terminating TLS sessions over IPv6 with
    certain extensions in the TLS ClientHello while correctly passing the
    same flow over IPv4.
@@ -1310,6 +1314,12 @@ Table of Contents
    [RFC8504]  Chown, T., Loughney, J., and T. Winters, "IPv6 Node
               Requirements", BCP 220, RFC 8504, DOI 10.17487/RFC8504,
               January 2019, <https://www.rfc-editor.org/rfc/rfc8504>.
+
+   [RFC8517]  Dolson, D., Ed., Snellman, J., Boucadair, M., Ed., and C.
+              Jacquenet, "An Inventory of Transport-Centric Functions
+              Provided by Middleboxes: An Operator Perspective",
+              RFC 8517, DOI 10.17487/RFC8517, February 2019,
+              <https://www.rfc-editor.org/rfc/rfc8517>.
 
    [RFC8656]  Reddy, T., Ed., Johnston, A., Ed., Matthews, P., and J.
               Rosenberg, "Traversal Using Relays around NAT (TURN):
@@ -1642,7 +1652,7 @@ A.4.  Deriving the IPv6 Test Cases
    data.
 
    *  F3 carries the originating client's address in the Forwarded
-      [RFC7239] header field the LB adds when proxying to the BMS.
+      [RFC7239] header field that the LB adds when proxying to the BMS.
 
    *  F6 carries that same address where the BMS writes it to the audit
       log.
