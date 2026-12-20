@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-12-17T04:40:14.380287+00:00",
+  "timestamp": "2026-12-20T03:40:21.220416+00:00",
   "repo": "ietf-wg-v6ops/draft-itef-v6ops-ipv6-app-testing",
   "labels": [
     {
@@ -3594,6 +3594,130 @@
           "body": "LGTM",
           "createdAt": "2026-12-15T18:41:43Z",
           "updatedAt": "2026-12-15T18:41:43Z",
+          "comments": []
+        }
+      ]
+    },
+    {
+      "number": 62,
+      "id": "PR_kwDOQpLumc8AAAABX1PjiQ",
+      "title": "Addressed issues raised by Mike Bishop Andy Newton, and Gorry Fairhurst.",
+      "url": "https://github.com/ietf-wg-v6ops/draft-itef-v6ops-ipv6-app-testing/pull/62",
+      "state": "OPEN",
+      "author": "philsbln",
+      "authorAssociation": "COLLABORATOR",
+      "assignees": [],
+      "labels": [],
+      "body": "- Update guidance for IPv6-only-DC case in Section 3.1 based on feedback from Gorry Fairhurst and Erik Vyncke.\r\n- Explicitly mention tunnel case for Dual-stack in Section 2.2 based on feedback from Mike Bishop.\r\n- Fixed Open Telemetry reference in Section 3.7 raised by Mike Bishop.\r\n- Add sentence about storing IPv6 addresses as suggested by Andy Newton.\r\n- Removed BCP14 language in about checking usage of IPv4-mapped IPv6 addresses in Section 3.11 as suggested by Erik Vyncke.\r\n- Added note on IPv6 host names in Section 4.2 based on feedback from Mike Bishop.\r\n- Remove Dual-stack test case from Flow F5 and fixed description of F3 + F6 in Appendix A.5 based on feedback from Mike Bishop and Ketan Talaulikar.\r\n- Addressed various nits and spelling suggestions raised by Mike Bishop.",
+      "createdAt": "2026-12-17T19:48:58Z",
+      "updatedAt": "2026-12-18T16:09:02Z",
+      "baseRepository": "ietf-wg-v6ops/draft-itef-v6ops-ipv6-app-testing",
+      "baseRefName": "main",
+      "baseRefOid": "736a355d31a18afb900ef5ce6cb9e769df0ad406",
+      "headRepository": "ietf-wg-v6ops/draft-itef-v6ops-ipv6-app-testing",
+      "headRefName": "issues-iesg-mike-gory",
+      "headRefOid": "a9da36c82d4f8f61f45d4552b597c0808ae2f7fb",
+      "closedAt": null,
+      "mergedAt": null,
+      "mergedBy": null,
+      "mergeCommit": null,
+      "comments": [],
+      "reviews": [
+        {
+          "id": "PRR_kwDOQpLumc8AAAABfc2meQ",
+          "commit": {
+            "abbreviatedOid": "a9da36c"
+          },
+          "author": "boucadair",
+          "authorAssociation": "CONTRIBUTOR",
+          "state": "APPROVED",
+          "body": "Some few tweaks.",
+          "createdAt": "2026-12-18T06:12:40Z",
+          "updatedAt": "2026-12-18T06:28:57Z",
+          "comments": [
+            {
+              "originalPosition": 30,
+              "body": "```suggestion\n: A node or application that has connectivity towards all endpoints relevant for a test scenario using IPv4 as well as using IPv6,\n```",
+              "createdAt": "2026-12-18T06:12:40Z",
+              "updatedAt": "2026-12-18T06:28:57Z"
+            },
+            {
+              "originalPosition": 40,
+              "body": "```suggestion\nIf applications are expected to be deployed in an IPv6-only network (including data center) and being exposed to the IPv4-only Internet using NAT46 (e.g., {{?RFC7755}}), the case marked as IPv6-only-DC in {{scn_combinations}} should also be tested. This case may be omitted for deployments targeting only IPv6-only clients.\n```",
+              "createdAt": "2026-12-18T06:13:26Z",
+              "updatedAt": "2026-12-18T06:28:57Z"
+            },
+            {
+              "originalPosition": 172,
+              "body": "```suggestion\nSome middleboxes can break end-to-end tests in surprising ways, such as terminating TLS sessions over IPv6 with certain extensions in the TLS ClientHello while correctly passing the same flow over IPv4.\n```",
+              "createdAt": "2026-12-18T06:18:46Z",
+              "updatedAt": "2026-12-18T06:28:57Z"
+            },
+            {
+              "originalPosition": 190,
+              "body": "```suggestion\n- F3 carries the originating client's address in the `Forwarded` {{?RFC7239}} header field that the LB adds when proxying to the BMS.\n```",
+              "createdAt": "2026-12-18T06:19:57Z",
+              "updatedAt": "2026-12-18T06:28:57Z"
+            },
+            {
+              "originalPosition": 168,
+              "body": "```suggestion\n## Misbehaving Middleboxes\n\nOperators are deploying middleboxes {{?RFC8517}} that execute functions beyond normal IP forwarding to achieve various objectives such as firewalling, detecting and protecting against Distributed Denial of Service (DDoS) attacks, etc.\n```",
+              "createdAt": "2026-12-18T06:28:07Z",
+              "updatedAt": "2026-12-18T06:28:57Z"
+            }
+          ]
+        },
+        {
+          "id": "PRR_kwDOQpLumc8AAAABfkpF0A",
+          "commit": {
+            "abbreviatedOid": "a9da36c"
+          },
+          "author": "kouellette",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-12-18T16:09:01Z",
+          "updatedAt": "2026-12-18T16:09:01Z",
+          "comments": []
+        }
+      ]
+    },
+    {
+      "number": 63,
+      "id": "PR_kwDOQpLumc8AAAABYIh00A",
+      "title": "Tiny typos/grammar changes after a careful last-minute re-read",
+      "url": "https://github.com/ietf-wg-v6ops/draft-itef-v6ops-ipv6-app-testing/pull/63",
+      "state": "OPEN",
+      "author": "blp1004",
+      "authorAssociation": "COLLABORATOR",
+      "assignees": [],
+      "labels": [],
+      "body": "",
+      "createdAt": "2026-12-18T20:33:06Z",
+      "updatedAt": "2026-12-18T20:48:52Z",
+      "baseRepository": "ietf-wg-v6ops/draft-itef-v6ops-ipv6-app-testing",
+      "baseRefName": "main",
+      "baseRefOid": "736a355d31a18afb900ef5ce6cb9e769df0ad406",
+      "headRepository": "ietf-wg-v6ops/draft-itef-v6ops-ipv6-app-testing",
+      "headRefName": "bpatton-last-minute-typos",
+      "headRefOid": "1e096a475a7e7932e97d449a870488278d903588",
+      "closedAt": null,
+      "mergedAt": null,
+      "mergedBy": null,
+      "mergeCommit": null,
+      "comments": [],
+      "reviews": [
+        {
+          "id": "PRR_kwDOQpLumc8AAAABfoj2eA",
+          "commit": {
+            "abbreviatedOid": "1e096a4"
+          },
+          "author": "kouellette",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-12-18T20:48:52Z",
+          "updatedAt": "2026-12-18T20:48:52Z",
           "comments": []
         }
       ]
