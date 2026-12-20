@@ -168,7 +168,7 @@ IPv4-only:
 : This document refrains from calling the scenario *IPv4-only-strict* for the sake of simplicity, as transition technologies allowing IPv4-only endpoints to talk to arbitrary IPv6-only endpoints are not widely deployed. Transition technologies using encapsulation are covered by either the *Dual-stack* or *IPv6-only with NAT64* case.
 
 Dual-stack:
-: A node or application that has connectivity towards all endpoints relevant for the test scenario using IPv4 as well as using IPv6,
+: A node or application that has connectivity towards all endpoints relevant for a test scenario using IPv4 as well as using IPv6,
 irrespectively whether natively or using a tunnel.
 : This case covers the *Dual-stack* and *IPv6-mostly* (for clients not supporting DHCP Option 108 {{?RFC8925}}) cases in {{Sections 6 and 8 of IPv6-ONLY}} and
 narrows it down by defining the scope as test-relevant endpoints.
@@ -226,7 +226,7 @@ MTU issues, as described in {{Section 7.4.5 of V6MOPS}}, that may arise from the
 
 This document also does not separate IPv4-only cases with and without NAT. While applications exist that assume NAT for IPv4 and do not work without, these issues are usually also revealed by the IPv6 scenarios.
 
-If applications are expected to be deployed in an IPv6-only network/data center and being exposed to the IPv4-only Internet using NAT46 (e.g., {{?RFC7755}}), the case marked as IPv6-only-DC in {{scn_combinations}} should also be tested. This case may be omitted for deployments targeting only IPv6-only clients.
+If applications are expected to be deployed in an IPv6-only network (including data center) and being exposed to the IPv4-only Internet using NAT46 (e.g., {{?RFC7755}}), the case marked as IPv6-only-DC in {{scn_combinations}} should also be tested. This case may be omitted for deployments targeting only IPv6-only clients.
 
 The other combinations are unlikely to exhibit additional problems for 'client/server'-based applications and, therefore, are marked as *extended* in {{scn_combinations}}.
 For P2P applications and applications with complex connection handling such as using Session Traversal Utilities for NAT (STUN) {{?RFC8489}} or Traversal Using Relays around NAT (TURN) {{?RFC8656}}, scenarios classified as *extended* should not be skipped.
@@ -606,8 +606,10 @@ Address changes, e.g., through switching temporary addresses, Happy Eyeballs imp
 
 ## Misbehaving Middleboxes
 
+Operators are deploying middleboxes {{?RFC8517}} that execute functions beyond normal IP forwarding to achieve various objectives such as firewalling, detecting and protecting against Distributed Denial of Service (DDoS) attacks, etc.
+
 In practice, many IPv6-related regressions uncovered during testing turn out to be caused by hidden components outside of the application developers' control.
-Middleboxes (e.g., firewalls, virus scanners, and intrusion detection systems) can break end-to-end tests in surprising ways, such as terminating TLS sessions over IPv6 with certain extensions in the TLS ClientHello while correctly passing the same flow over IPv4.
+Some middleboxes can break end-to-end tests in surprising ways, such as terminating TLS sessions over IPv6 with certain extensions in the TLS ClientHello while correctly passing the same flow over IPv4.
 
 # Operational Considerations {#ops}
 
@@ -784,7 +786,7 @@ Following {{complex-apps}}, their connectivity only needs to be validated in the
 
 Two of these flows, however, carry an IP address as data and must be tested with all connectivity scenarios that might occur on F1 in the data.
 
-- F3 carries the originating client's address in the `Forwarded` {{?RFC7239}} header field the LB adds when proxying to the BMS.
+- F3 carries the originating client's address in the `Forwarded` {{?RFC7239}} header field that the LB adds when proxying to the BMS.
 - F6 carries that same address where the BMS writes it to the audit log.
 
 This leaves F1, F2, and F5 for connectivity-scenario testing, plus data tests on F3 and F6.
