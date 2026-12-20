@@ -54,6 +54,9 @@ informative:
   V6MOPS: I-D.ietf-v6ops-6mops
   MASQUE: I-D.draft-schinazi-masque-proxy
   HEv3: I-D.ietf-happy-happyeyeballs-v3
+  OTEL:
+    title: OpenTelemetry
+    target: https://opentelemetry.io/
   CN-CAC-2023:
     target: http://www.cac.gov.cn/2023-04/27/c_1684239012351367.htm
     title: 2023 Work Arrangement for Further Promoting Large-scale IPv6 Deployment and Application
@@ -124,17 +127,17 @@ IPv6 support, thus, means being fully functional in the absence of IPv4 and tran
 Therefore, applications are expected to function regardless of whether they are used in an IPv4-only environment, a Dual-stack environment, or an IPv6-only environment, with or without connectivity to the IPv4 Internet. To achieve this, applications need to be verified against all these scenarios.
 
 The availability of IPv6 support in applications, from small command-line tools to huge cloud-based distributed applications such as Enterprise Resource Planning (ERP) systems, has a considerable impact on the success of IPv6 deployment.
-While the IETF does not define compliance tests, best current practices exist for the behavior of general IPv6 nodes {{?RFC8504}} and Customer Edge (CE) routers {{RFC7084bis}}, as well as for test SIP-based applications {{?RFC5118}}.
+While the IETF does not define compliance tests, best practices exist for the behavior of general IPv6 nodes {{?RFC8504}} and Customer Edge (CE) routers {{RFC7084bis}}, as well as for test SIP-based applications {{?RFC5118}}.
 However, at the time of writing this document, there exists no documented best current practices on how to test whether applications are ready for Dual-stack and IPv6-only environments.
 
 To fill that gap, this document provides guidance for application developers and cloud application providers on how to approach IPv6 testing.
 It describes the parts of an application lifecycle to include, which communication scenarios they should consider validating against, and which common regressions to avoid when adding IPv6 support.
-While many application developers assume that the network abstractions of an OS, communication libraries, application frameworks, or embedded platforms will handle the transition towards IPv6 transparently, leaky abstractions within these frameworks will make it difficult for an application developer to write address family-independent code for features such as allow/deny lists, tracing, and logging.
+While many application developers assume that the network abstractions of an OS, communication libraries, application frameworks, or embedded platforms will handle the transition towards IPv6 transparently, leaky abstractions within these frameworks will make it difficult for an application developer to write address-family-independent code for features such as allow/deny lists, tracing, and logging.
 
 Testing cloud applications poses an additional challenge, as these are typically composed of hundreds to thousands of micro and macroservices, forming a complex distributed system that requires intricate communication and orchestration infrastructure to operate.
 Enabling these applications to communicate over IPv6 requires careful analysis of data flows towards services, between components, and towards external services as well as analysis where IPv6 addresses may occur as metadata.
 
-As the scope of applications to be guided by this document ranges from small command-line tools to huge cloud-based systems,
+The scope of applications to be guided by this document ranges from small command-line tools to huge cloud-based systems,
 but is limited to unicast use cases as multicast applications are still far more involved with network stack implementation details and require more adoption to IPv6 and modern multicast architectures.
 While not all details discussed here are relevant for all applications,
 the underlying idea of how to approach IPv6 application testing is the same for all of these:
@@ -168,7 +171,8 @@ IPv4-only:
 : This document refrains from calling the scenario *IPv4-only-strict* for the sake of simplicity, as transition technologies allowing IPv4-only endpoints to talk to arbitrary IPv6-only endpoints are not widely deployed. Transition technologies using encapsulation are covered by either the *Dual-stack* or *IPv6-only with NAT64* case.
 
 Dual-stack:
-: A node or application that has connectivity towards all endpoints relevant for the test scenario using IPv4 as well as using IPv6.
+: A node or application that has connectivity towards all endpoints relevant for a test scenario using IPv4 as well as using IPv6,
+irrespectively whether natively or using a tunnel.
 : This case covers the *Dual-stack* and *IPv6-mostly* (for clients not supporting DHCP Option 108 {{?RFC8925}}) cases in {{Sections 6 and 8 of IPv6-ONLY}} and
 narrows it down by defining the scope as test-relevant endpoints.
 
@@ -225,7 +229,7 @@ MTU issues, as described in {{Section 7.4.5 of V6MOPS}}, that may arise from the
 
 This document also does not separate IPv4-only cases with and without NAT. While applications exist that assume NAT for IPv4 and do not work without, these issues are usually also revealed by the IPv6 scenarios.
 
-If applications are expected to be deployed in an IPv6-only data center, where servers are be exposed to the IPv4-only Internet using NAT46 (e.g., {{?RFC7755}}), the case marked as IPv6-only-DC in {{scn_combinations}} SHOULD also be tested. This case MAY be omitted for deployments targeting only IPv6-only clients.
+If applications are expected to be deployed in an IPv6-only network (including data center) and being exposed to the IPv4-only Internet using NAT46 (e.g., {{?RFC7755}}), the case marked as IPv6-only-DC in {{scn_combinations}} should also be tested. This case may be omitted for deployments targeting only IPv6-only clients.
 
 The other combinations are unlikely to exhibit additional problems for 'client/server'-based applications and, therefore, are marked as *extended* in {{scn_combinations}}.
 For P2P applications and applications with complex connection handling such as using Session Traversal Utilities for NAT (STUN) {{?RFC8489}} or Traversal Using Relays around NAT (TURN) {{?RFC8656}}, scenarios classified as *extended* should not be skipped.
@@ -248,7 +252,7 @@ For P2P applications and applications with complex connection handling such as u
 
 Many application protocols support communicating across intermediaries, including HTTP CONNECT {{?RFC9110}}, SOCKS {{?RFC1928}}, or MASQUE {{MASQUE}} proxies.
 P2P applications often support TURN {{?RFC8656}} as an intermediary to traverse NAT and provide connectivity between IPv4-only and IPv6-only hosts.
-When testing such an application, the all relevant connectivity scenario combinations before/after the proxy MUST also be validated.
+When testing such an application, all relevant connectivity scenario combinations before/after the proxy MUST also be validated.
 
 In particular, as a proxy can convert between address families, all combinations shown in {{scn_proxy}},
 consisting of base scenarios towards the proxy and (assuming the same scenarios on both sides of the proxy) the respective base scenarios from the proxy to the server, should be considered for testing.
@@ -266,10 +270,10 @@ consisting of base scenarios towards the proxy and (assuming the same scenarios 
 
 Depending on the architecture of an application to be tested, communications
 may also cross load-balancers or reverse proxies.
-As these proxies may, e.g., modify headers, effect sessions, or insert
+As these proxies may, e.g., modify headers, affect sessions, or insert
 additional headers to preserve original IP addresses {{?RFC6967}},
 load-balancers should not be considered transparent a priori.
-Testing of such architectures may be carried our analogously to other proxies or
+Testing of such architectures may be carried out analogously to other proxies or
 considered as separate communications before and after the load-balancer (as
 discussed in {{complex-apps}}).
 
@@ -331,7 +335,7 @@ If there is a use case for link-local communication using IP literals, it MUST b
 
 ### Testing Reverse DNS Lookups
 
-Applications SHOULD be tested whether they correctly resolve and display reverse DNS lookups for all address families and deal correctly with missing DNS records if reverse DNS is used anywhere in the code or runtime environment.
+It SHOULD be tested whether applications correctly resolve and display reverse DNS lookups for all address families and deal correctly with missing DNS records if reverse DNS is used anywhere in the code or runtime environment.
 
 ### Testing with Link-local Names
 
@@ -346,8 +350,8 @@ Some applications can employ different transports or protocol variants for their
 Typical examples include HTTP-based applications running over TCP or QUIC {{?RFC9114}} (over UDP) and SIP-based applications that can do signaling over UDP, TCP, and SCTP.
 While Transport Layer Security (TLS) {{?RFC9846}} or similar security layers are used for most application flows today, they may be optional from an application protocol's point of view.
 IPv6-related issues that only arise with certain transports or protocol variants are usually hard to identify and debug in production. Because TCP transport is usually implemented in the OS, while UDP/QUIC transport is usually implemented in the application or a library shipped with it, diverging behaviors and failures in IP-family-specific corner cases are more likely.
-Therefore, an IP connectivity testing strategy MUST also exercise all transport and protocol variants supported by the application and that might be available at the endpoints.
-Testers have to assess whether these test cases use the expected transport protocol (or variant) or fall back to a less preferable transport under specific forwarding conditions.
+Therefore, an IP connectivity testing strategy MUST also exercise all transport and protocol variants supported by the application and
+whether these test cases use the expected transport protocol (or variant) or fall back to a less preferable transport under specific forwarding conditions.
 
 ## Testing with Partially Broken Connectivity, MTU, and Fragmentation Issues {#partially-broken}
 
@@ -371,7 +375,7 @@ especially during a transition phase where partially broken connectivity is expe
 
 While this document provides no comprehensive guide on how to test for these network issues,
 it is REQUIRED to check applications with dual-stack servers for inconsistent dropping/filtering of packets, and MTU issues by testing with IPv4-only and IPv6-only-strict clients during deployment and integration testing.
-Note that in some cases, connectivity issues may only become apparent late in the communication process, for example, after a successful TCP handshake / QUIC initial packet, but before a TLS handshake succeeds.
+Note that in some cases, connectivity issues may only become apparent late in the communication process, for example, after a successful TCP handshake / QUIC initial packet, but before a TLS handshake succeeds or when sending large payloads.
 Because these issues can occur outside the testers' control, it is advisable to simulate them and ensure the application's behavior supports detecting and analyzing these errors.
 
 ## Testing without IPv4 Loopback Addresses (127.0.0.0/8)
@@ -410,7 +414,7 @@ In particular, the following MUST be considered:
   For testing web-based user interfaces, see {{web-app-considerations}}.
 
 - Management: Depending on the application, management functions may be provided via the user interface.
-  However, the application may have additional management functions (Network Configuration Protocol (NETCONF) {{?RFC6241}}, RESTCONF {{?RFC8040}}, SNMP {{?STD62}}, Open Telemetry {{?RFC9232}}, syslog {{?RFC5424}}, etc.) that should be tested.
+  However, the application may have additional management functions (Network Configuration Protocol (NETCONF) {{?RFC6241}}, RESTCONF {{?RFC8040}}, SNMP {{?STD62}}, Open Telemetry {{OTEL}}, syslog {{?RFC5424}}, etc.) that should be tested.
   As the source triggering application behavior is crucial for logging and auditing functionality,
   addresses recorded need to be verified to be represented correctly. See {{addr-as-data}} about representation of addresses.
 
@@ -425,7 +429,7 @@ while being a client in others.
 Therefore, test cases need to cover each data flow in all relevant scenarios.
 
 As functional and integration tests are often defined as end-to-end test cases,
-they often involve several components, e.g., micro-services, load-balancers, application gateways, logging, authentication, and authorization services, which use IP-based protocols between the components.
+they often involve several components, e.g., microservices, load-balancers, application gateways, logging, authentication, and authorization services, which use IP-based protocols between the components.
 Therefore, an end-to-end test case breaks down to a series of flows between components, and for each of these flows,
 it MUST be determined whether it is necessary to apply the connectivity scenarios from {{scn_combinations}} to it,
 or whether the connectivity scenarios are only controlled by the deployment of the application.
@@ -465,18 +469,19 @@ For example, the IPv6 address `2001:db8::1` can be written as `2001:db8:0:0:0:0:
 
 While custom logic to check, parse and process addresses is often error-prone and should be validated thoroughly,
 modern environments and frameworks usually provide data structures that encapsulate the canonical binary representation and include methods for parsing the various textual representations, comparing addresses, performing subnet operations, and rendering addresses in a consistent format.
+Implementers should check storage requirements for IPv6 addresses and make sure data types, e.g., in databases, are large enough to hold IPv6 addresses and allow all required operations at reasonable performance.
 
 For situations where textual representation of IPv6 addresses is needed -- such as in user interfaces, logging output, and text-based data formats such as JSON, YAML, TOML, and XML -- {{!RFC5952}} provides recommendations on which of the valid textual representations should be used for IPv6 addresses.
-Applications MUST be tested whether they follow {{!RFC5952}} when rendering IPv6 addresses in textual form,
-as required by national regulations such as {{US-NIST.SP.500-267Ar1}},
+It MUST be tested whether applications follow {{!RFC5952}} when rendering IPv6 addresses in textual form,
 while accepting all valid representations defined in {{!RFC4291}}.
+Note that following {{!RFC5952}} is also highlighted as a requirement in {{US-NIST.SP.500-267Ar1}}.
 
 ## IPv4 Addresses Represented or Embedded in IPv6 Addresses {#ipv4-mapped}
 
 IPv4 addresses can also be represented as IPv4-mapped IPv6 addresses (see {{Section 2.5.5.2 of !RFC4291}}) or as IPv4-converted IPv6 addresses (see {{Section 1.3 of !RFC6052}}).
-Depending on the environment on which an application is running, functionality concerned with IPv4 addresses (e.g., allow/deny lists or logging) MUST be tested again all representations that are expected to occur in the particular environment and MUST behave consistent with IPv4 addresses (e.g., deny access from IPv4 addresses listed in a deny list even when received as IPv4-mapped IPv6 address or as an IPv4-converted address when a server is expected to be deployed in an IPv6-only with NAT46 scenario).
+Depending on the environment on which an application is running, functionality concerned with IPv4 addresses (e.g., allow/deny lists or logging) MUST be tested against all representations that are expected to occur in the particular environment and MUST behave consistent with IPv4 addresses (e.g., deny access from IPv4 addresses listed in a deny list even when received as IPv4-mapped IPv6 address or as an IPv4-converted address when a server is expected to be deployed in an IPv6-only with NAT46 scenario).
 
-It is RECOMMENDED to verify that IPv4-mapped IPv6 addresses are only used to represent IPv4-addresses in internal IPv6 data structures and never used as a source or destination IPv6 address on the wire.
+It is recommended to verify that IPv4-mapped IPv6 addresses are only used to represent IPv4-addresses in internal IPv6 data structures and never used as a source or destination IPv6 address on the wire.
 
 
 # Testing Strategies {#strategies}
@@ -488,7 +493,7 @@ especially for complex cloud applications, application platforms, or when dealin
 This section gives recommendations how to set up scenarios defined in {{scenarios}} and
 presents strategies to meet the relevant testing objective by modifying Dual-stack clients and servers to conclude the results for other scenario combinations (e.g., by tracing whether the right address family is used).
 
-## IPv6-only-strict Clients
+## IPv6-only-strict Clients {#v6only-clients}
 
 Testing from an IPv6-only-strict client is the most natural way to test whether an application behaves correctly in an IPv6-only-strict scenario.
 The client device is either placed in a network without IPv4 connectivity or the IPv4 stack is disabled on the device while it is in a Dual-stack network.
@@ -508,9 +513,12 @@ Some corporate environments may render the machines unusable as they require IPv
 ## IPv6-only Servers
 
 IPv6-only servers are a good option when setting up an IPv6-only-strict client environment is infeasible and
-it is clear that clients only contact a single server or a small number of servers under the testers' control.
+it is clear that clients only contact a few servers under the testers' control.
 Even if setting up an IPv6-only-strict server environment is infeasible,
 most testing is also achievable by setting up a dedicated DNS name only containing an AAAA resource record pointing to the IPv6 addresses of an otherwise Dual-stack server.
+
+Note that, for HTTP, a different hostname implies a different origin, which may break some application assumptions.
+DNS filtering, as described in {{v6only-clients}}, might be preferable.
 
 ## Client-based Tracing
 
@@ -550,7 +558,8 @@ In cases where this is not possible or where developers choose not to implement 
 
 Some applications completely ignore IPv6 unless explicitly configured to enable IPv6.
 This adds another class of user or configuration errors, such as deploying an application without enabled IPv6 support in an IPv6-only environment.
-As these feature gates are often buried deeply in the documentation and are often vendor, product, or component specific, every component needs to be checked to determine whether IPv6 support needs extra configuration.
+As these feature gates are often buried deeply in the documentation and are often vendor-, product-, or component-specific,
+every component needs to be checked to determine whether IPv6 support needs extra configuration.
 
 ## Neglecting to Test Management and Control Interfaces
 
@@ -590,8 +599,8 @@ Testing should verify that the zone identifier or zone index are correctly displ
 
 Some applications perform connectivity checks to determine whether Internet access is available by trying to connect to one or more well-known endpoints.
 If the connectivity check endpoints differ from the actual endpoints used by the application, this approach can lead to incorrect conclusions -
-especially in IPv6-only environments when connectivity checks are IPv4-only or in environments with strict network polices or split-tunnel VPNs.
-Applications should prefer implementing appropriate error handling for connectivity issues than relying on connectivity pre-checks.
+especially in IPv6-only environments when connectivity checks are IPv4-only or in environments with strict network policies or split-tunnel VPNs.
+Applications should prefer implementing appropriate error handling for connectivity issues to relying on connectivity pre-checks.
 
 ## Address Bindings in Server Backends
 
@@ -600,8 +609,10 @@ Address changes, e.g., through switching temporary addresses, Happy Eyeballs imp
 
 ## Misbehaving Middleboxes
 
+Operators are deploying middleboxes {{?RFC8517}} that execute functions beyond normal IP forwarding to achieve various objectives such as firewalling, detecting and protecting against Distributed Denial of Service (DDoS) attacks, etc.
+
 In practice, many IPv6-related regressions uncovered during testing turn out to be caused by hidden components outside of the application developers' control.
-Middleboxes (e.g., firewalls, virus scanners, and intrusion detection systems) can break end-to-end tests in surprising ways, such as terminating TLS sessions over IPv6 with certain extensions in the _TLS client hello_ while correctly passing the same flow over IPv4.
+Some middleboxes can break end-to-end tests in surprising ways, such as terminating TLS sessions over IPv6 with certain extensions in the TLS ClientHello while correctly passing the same flow over IPv4.
 
 # Operational Considerations {#ops}
 
@@ -612,7 +623,7 @@ This section discusses some issues to keep in mind when planning and executing I
 
 ## Operational Scope & Software Lifecycle
 
-Depending on the application and deployment model, the timing of deploying IPv6 support may be in control of the users' organization, the developers' organization, or neither of them.
+Depending on the application and deployment model, the timing of deploying IPv6 support may be in the control of the users' organization, the developers' organization, or neither of them.
 
 Based on this setup, certain combinations of IPv6-enabled clients, servers, and infrastructure in between may or may not be excluded from consideration.
 Therefore, it may be necessary to add test cases for old software versions with known and already fixed bugs against newly IPv6-enabled servers.
@@ -626,9 +637,9 @@ Having no allow list entry for the users' IPv6 addresses results in service disr
 Happy Eyeballs as defined in {{?RFC8305}} does not solve the problem as allow list checks usually take place after the transport connection has already been established.
 
 To prevent unintended exposure of services and mitigate allow or deny lists causing service disruptions when enabling IPv6,
-it is RECOMMENDED to enable including IPv6 addresses in allow and deny lists way before rolling out IPv6 on the transport and communicated towards the users.
+it is RECOMMENDED to enable including IPv6 addresses in allow and deny lists way before IPv6 is rolled out on the transport and communicated towards the users.
 
-To further limit the probability of service disruptions, application developers may consider generalizing Happy Eyeballs to re-try using a different address family when being denied access.
+To further limit the probability of service disruptions, application developers may consider generalizing Happy Eyeballs to re-try, if feasible, using a different address family when being denied access.
 
 ## Component and Service Reuse
 
@@ -778,7 +789,7 @@ Following {{complex-apps}}, their connectivity only needs to be validated in the
 
 Two of these flows, however, carry an IP address as data and must be tested with all connectivity scenarios that might occur on F1 in the data.
 
-- F3 carries the originating client's address in the `Forwarded` {{?RFC7239}} header the LB adds when proxying to the BMS.
+- F3 carries the originating client's address in the `Forwarded` {{?RFC7239}} header field that the LB adds when proxying to the BMS.
 - F6 carries that same address where the BMS writes it to the audit log.
 
 This leaves F1, F2, and F5 for connectivity-scenario testing, plus data tests on F3 and F6.
@@ -802,12 +813,11 @@ F2:
 : Whether the loss of analytics capabilities is critical is a business decision.
 
 F5:
-: The BMS is an IPv6-only with NAT64 client, so present the server as IPv4-only (exercising NAT64), Dual-stack, and IPv6-only-strict.
+: The BMS is an IPv6-only with NAT64 client, so present the server as IPv4-only (exercising NAT64), and IPv6-only-strict.
 : As not all base scenarios from {{scn_combinations}} can occur, the test covers only few combinations that actually can occur.
 
 The data tests for F3 and F6 do not need their own connectivity setup; they are driven by the client addresses that the F1 scenarios above produce.
-The IPv4-only browser scenario yields an IPv4 client address and the IPv6 browser scenarios yield an IPv6 GUA, and each must be carried unchanged into the `Forwarded` header on F3 and into the audit record on F6.
-For every input, verify that the BMS parses the header correctly (F3) and that the ALS stores it.
+The IPv4-only browser scenario yields an IPv4 client address and the IPv6 browser scenarios yield an IPv6 address, and each must be correctly serialized/deserialized from the `Forwarded` header on F3 and correctly stored and formatted in audit records on F6.
 
 In case the Logistics backend (F5) is dual stack, a trick from {{strategies}} can be applied to avoid testing against a mocked endpoint:
 Point the BMS at a controlled DNS recursor that can filter A or AAAA resource records to simulate IPv4-only and IPv6-only servers.
@@ -867,7 +877,16 @@ as well as Mohamed Boucadair for numerous fruitful discussions and suggestions.
 ## Changes from -13 to -14
 {:unnumbered}
 
+- Update guidance for IPv6-only-DC case in Section 3.1 based on feedback from Gorry Fairhurst and Erik Vyncke.
+- Explicitly mention tunnel case for Dual-stack in Section 2.2 based on feedback from Mike Bishop.
+- Fixed Open Telemetry reference in Section 3.7 raised by Mike Bishop.
+- Add sentence about storing IPv6 addresses as suggested by Andy Newton.
+- Removed BCP14 language in about checking usage of IPv4-mapped IPv6 addresses in Section 3.11 as suggested by Erik Vyncke.
+- Added note on IPv6 host names in Section 4.2 based on feedback from Mike Bishop.
+- Add introduction to Section 5.8 as suggested by Mohamed Boucadair.
 - Added reference to {{Webres6}}.
+- Remove Dual-stack test case from Flow F5 and fixed description of F3 + F6 in Appendix A.5 based on feedback from Mike Bishop and Ketan Talaulikar.
+- Addressed various nits and spelling suggestions raised by Mike Bishop.
 
 ## Changes from -12 to -13
 {:unnumbered}
