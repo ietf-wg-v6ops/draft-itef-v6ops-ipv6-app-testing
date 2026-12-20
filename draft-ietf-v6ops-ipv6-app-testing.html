@@ -1393,7 +1393,7 @@ It describes the parts of an application lifecycle to include, which communicati
 While many application developers assume that the network abstractions of an OS, communication libraries, application frameworks, or embedded platforms will handle the transition towards IPv6 transparently, leaky abstractions within these frameworks will make it difficult for an application developer to write address-family-independent code for features such as allow/deny lists, tracing, and logging.<a href="#section-1-3" class="pilcrow">¶</a></p>
 <p id="section-1-4">Testing cloud applications poses an additional challenge, as these are typically composed of hundreds to thousands of micro and macroservices, forming a complex distributed system that requires intricate communication and orchestration infrastructure to operate.
 Enabling these applications to communicate over IPv6 requires careful analysis of data flows towards services, between components, and towards external services as well as analysis where IPv6 addresses may occur as metadata.<a href="#section-1-4" class="pilcrow">¶</a></p>
-<p id="section-1-5">As the scope of applications to be guided by this document ranges from small command-line tools to huge cloud-based systems,
+<p id="section-1-5">The scope of applications to be guided by this document ranges from small command-line tools to huge cloud-based systems,
 but is limited to unicast use cases as multicast applications are still far more involved with network stack implementation details and require more adoption to IPv6 and modern multicast architectures.
 While not all details discussed here are relevant for all applications,
 the underlying idea of how to approach IPv6 application testing is the same for all of these:
@@ -1679,7 +1679,7 @@ may also cross load-balancers or reverse proxies.
 As these proxies may, e.g., modify headers, affect sessions, or insert
 additional headers to preserve original IP addresses <span>[<a href="#RFC6967" class="cite xref">RFC6967</a>]</span>,
 load-balancers should not be considered transparent a priori.
-Testing of such architectures may be carried our analogously to other proxies or
+Testing of such architectures may be carried out analogously to other proxies or
 considered as separate communications before and after the load-balancer (as
 discussed in <a href="#complex-apps" class="auto internal xref">Section 3.8</a>).<a href="#section-3.2-4" class="pilcrow">¶</a></p>
 </section>
@@ -2103,8 +2103,8 @@ Testing should verify that the zone identifier or zone index are correctly displ
         </h3>
 <p id="section-5.6-1">Some applications perform connectivity checks to determine whether Internet access is available by trying to connect to one or more well-known endpoints.
 If the connectivity check endpoints differ from the actual endpoints used by the application, this approach can lead to incorrect conclusions -
-especially in IPv6-only environments when connectivity checks are IPv4-only or in environments with strict network polices or split-tunnel VPNs.
-Applications should prefer implementing appropriate error handling for connectivity issues than relying on connectivity pre-checks.<a href="#section-5.6-1" class="pilcrow">¶</a></p>
+especially in IPv6-only environments when connectivity checks are IPv4-only or in environments with strict network policies or split-tunnel VPNs.
+Applications should prefer implementing appropriate error handling for connectivity issues to relying on connectivity pre-checks.<a href="#section-5.6-1" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="address-bindings-in-server-backends">
@@ -2141,7 +2141,7 @@ Therefore, end-to-end tests, especially of cloud applications, should also keep 
         <h3 id="name-operational-scope-software-">
 <a href="#section-6.1" class="section-number selfRef">6.1. </a><a href="#name-operational-scope-software-" class="section-name selfRef">Operational Scope &amp; Software Lifecycle</a>
         </h3>
-<p id="section-6.1-1">Depending on the application and deployment model, the timing of deploying IPv6 support may be in control of the users' organization, the developers' organization, or neither of them.<a href="#section-6.1-1" class="pilcrow">¶</a></p>
+<p id="section-6.1-1">Depending on the application and deployment model, the timing of deploying IPv6 support may be in the control of the users' organization, the developers' organization, or neither of them.<a href="#section-6.1-1" class="pilcrow">¶</a></p>
 <p id="section-6.1-2">Based on this setup, certain combinations of IPv6-enabled clients, servers, and infrastructure in between may or may not be excluded from consideration.
 Therefore, it may be necessary to add test cases for old software versions with known and already fixed bugs against newly IPv6-enabled servers.
 If regressions and service disruptions cannot be ruled out by the tests, a per-user or per-customer tenant opt-in/opt-out/roll-back scheme for the IPv6 enablement <span class="bcp14">SHOULD</span> be considered.<a href="#section-6.1-2" class="pilcrow">¶</a></p>
@@ -2157,7 +2157,7 @@ As users may already have IPv6 connectivity, adding IPv6 support to the server m
 Having no allow list entry for the users' IPv6 addresses results in service disruptions.
 Happy Eyeballs as defined in <span>[<a href="#RFC8305" class="cite xref">RFC8305</a>]</span> does not solve the problem as allow list checks usually take place after the transport connection has already been established.<a href="#section-6.2-1" class="pilcrow">¶</a></p>
 <p id="section-6.2-2">To prevent unintended exposure of services and mitigate allow or deny lists causing service disruptions when enabling IPv6,
-it is <span class="bcp14">RECOMMENDED</span> to enable including IPv6 addresses in allow and deny lists way before rolling out IPv6 on the transport and communicated towards the users.<a href="#section-6.2-2" class="pilcrow">¶</a></p>
+it is <span class="bcp14">RECOMMENDED</span> to enable including IPv6 addresses in allow and deny lists way before IPv6 is rolled out on the transport and communicated towards the users.<a href="#section-6.2-2" class="pilcrow">¶</a></p>
 <p id="section-6.2-3">To further limit the probability of service disruptions, application developers may consider generalizing Happy Eyeballs to re-try, if feasible, using a different address family when being denied access.<a href="#section-6.2-3" class="pilcrow">¶</a></p>
 </section>
 </div>
