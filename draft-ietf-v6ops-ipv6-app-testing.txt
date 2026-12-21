@@ -1750,10 +1750,12 @@ Appendix B.  Examples of RFC6724 Ignorant Behaviors
 
 Acknowledgments
 
-   Thanks to Andrew Yourtchenko, Axel Schemberg, Brian E Carpenter,
-   Holger Fuessler, Jeremy Duncan, Jordi Palet, Michael Perscheid,
-   Michael Richardson, Nathan Sherrard, Sulabh Soneji, and Tommy Jensen
-   for the discussions, the input, and all contribution.
+   Thanks to Andrew Yourtchenko, Axel Schemberg, Barry Leiba, Brian E
+   Carpenter, Carsten Bormann, Éric Vyncke, Holger Fuessler, Jeremy
+   Duncan, Jordi Palet, Ketan Talaulikar, Marc Blanchet, Michael
+   Perscheid, Michael Richardson, Michael Scharf, Mike Bishop, Nathan
+   Sherrard, Sulabh Soneji, and Tommy Jensen for the discussions, the
+   input, and all contribution.
 
    Special thanks to Jen Linkova and Timothy Winters for advise on how
    to shape the document and finding the right set of authors as well as
@@ -1797,6 +1799,8 @@ Changes from -13 to -14
 
    *  Addressed various nits and spelling suggestions raised by Mike
       Bishop.
+
+   *  Added authors of extended reviews to the Acknowledgments.
 
 Changes from -12 to -13
 
