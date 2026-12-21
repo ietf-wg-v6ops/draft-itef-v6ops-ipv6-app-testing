@@ -92,6 +92,9 @@ informative:
       -
         ins: P. Marks
         name: Paul Marks
+  Webres6:
+    target: https://github.com/SAP/webres6
+    title: IPv6 Web Resource Checker
   Wireshark:
     target: https://www.wireshark.org/
     title: Wireshark packet tracer
@@ -525,7 +528,7 @@ Client-based tracing is especially useful when Dual-stack servers and clients ar
 By using the clients' logging/tracing/debugging functionality, the tester can verify that the actual data flows happen over IPv6, which is preferred by most network abstractions. If the client allows changing the preference between IPv6 and IPv4, IPv4-only testing is also possible.
 
 The most relevant case for this strategy is testing Web applications.
-By examining the Web browser performance log or using a plugin such as {{IPvFoo}} that visualizes connectivity information, the tester can determine whether all resources are available using IPv6.
+By examining the Web browser performance log like demonstrated in {{Webres6}} or using a plugin such as {{IPvFoo}} that visualizes connectivity information, the tester can determine whether all resources are available using IPv6.
 
 ## Server-based Tracing
 
@@ -881,6 +884,7 @@ as well as Mohamed Boucadair for numerous fruitful discussions and suggestions.
 - Removed BCP14 language in about checking usage of IPv4-mapped IPv6 addresses in Section 3.11 as suggested by Erik Vyncke.
 - Added note on IPv6 host names in Section 4.2 based on feedback from Mike Bishop.
 - Add introduction to Section 5.8 as suggested by Mohamed Boucadair.
+- Added reference to {{Webres6}}.
 - Remove Dual-stack test case from Flow F5 and fixed description of F3 + F6 in Appendix A.5 based on feedback from Mike Bishop and Ketan Talaulikar.
 - Addressed various nits and spelling suggestions raised by Mike Bishop.
 
