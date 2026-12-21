@@ -5,9 +5,9 @@
 v6ops                                                       P. S. Tiesel
 Internet-Draft                                                    SAP SE
 Intended status: Best Current Practice                      K. Ouellette
-Expires: 23 June 2027                                          B. Patton
+Expires: 24 June 2027                                          B. Patton
                                                                  UNH-IOL
-                                                        20 December 2026
+                                                        21 December 2026
 
 
             Recommendations for IPv6 Testing of Applications
@@ -55,7 +55,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 23 June 2027.
+   This Internet-Draft will expire on 24 June 2027.
 
 Copyright Notice
 
@@ -885,9 +885,10 @@ Table of Contents
    IPv4-only testing is also possible.
 
    The most relevant case for this strategy is testing Web applications.
-   By examining the Web browser performance log or using a plugin such
-   as [IPvFoo] that visualizes connectivity information, the tester can
-   determine whether all resources are available using IPv6.
+   By examining the Web browser performance log like demonstrated in
+   [Webres6] or using a plugin such as [IPvFoo] that visualizes
+   connectivity information, the tester can determine whether all
+   resources are available using IPv6.
 
 4.4.  Server-based Tracing
 
@@ -1429,6 +1430,9 @@ Table of Contents
               December 2026, <https://datatracker.ietf.org/doc/html/
               draft-ietf-v6ops-6mops-16>.
 
+   [Webres6]  "IPv6 Web Resource Checker", n.d.,
+              <https://github.com/SAP/webres6>.
+
    [Wireshark]
               "Wireshark packet tracer", n.d.,
               <https://www.wireshark.org/>.
@@ -1784,6 +1788,8 @@ Changes from -13 to -14
       from Mike Bishop.
 
    *  Add introduction to Section 5.8 as suggested by Mohamed Boucadair.
+
+   *  Added reference to [Webres6].
 
    *  Remove Dual-stack test case from Flow F5 and fixed description of
       F3 + F6 in Appendix A.5 based on feedback from Mike Bishop and
