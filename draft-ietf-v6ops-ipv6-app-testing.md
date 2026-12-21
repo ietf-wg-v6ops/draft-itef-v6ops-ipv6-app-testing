@@ -850,12 +850,19 @@ At the time of writing, the following notable and widely used implementations im
 Thanks to
 Andrew Yourtchenko,
 Axel Schemberg,
+Barry Leiba,
 Brian E Carpenter,
+Carsten Bormann,
+Éric Vyncke,
 Holger Fuessler,
 Jeremy Duncan,
 Jordi Palet,
+Ketan Talaulikar,
+Marc Blanchet,
 Michael Perscheid,
 Michael Richardson,
+Michael Scharf,
+Mike Bishop,
 Nathan Sherrard,
 Sulabh Soneji,
 and
@@ -887,6 +894,7 @@ as well as Mohamed Boucadair for numerous fruitful discussions and suggestions.
 - Added reference to {{Webres6}}.
 - Remove Dual-stack test case from Flow F5 and fixed description of F3 + F6 in Appendix A.5 based on feedback from Mike Bishop and Ketan Talaulikar.
 - Addressed various nits and spelling suggestions raised by Mike Bishop.
+- Added authors of extended reviews to the Acknowledgments.
 
 ## Changes from -12 to -13
 {:unnumbered}
