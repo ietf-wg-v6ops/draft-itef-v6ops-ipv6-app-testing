@@ -1751,7 +1751,7 @@ Appendix B.  Examples of RFC6724 Ignorant Behaviors
 Acknowledgments
 
    Thanks to Andrew Yourtchenko, Axel Schemberg, Barry Leiba, Brian E
-   Carpenter, Carsten Bormann, Éric Vyncke, Holger Fuessler, Jeremy
+   Carpenter, Carsten Bormann, Eric Vyncke, Holger Fuessler, Jeremy
    Duncan, Jordi Palet, Ketan Talaulikar, Marc Blanchet, Michael
    Perscheid, Michael Richardson, Michael Scharf, Mike Bishop, Nathan
    Sherrard, Sulabh Soneji, and Tommy Jensen for the discussions, the
