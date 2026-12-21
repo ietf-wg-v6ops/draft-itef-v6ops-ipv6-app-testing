@@ -5,9 +5,9 @@
 v6ops                                                       P. S. Tiesel
 Internet-Draft                                                    SAP SE
 Intended status: Best Current Practice                      K. Ouellette
-Expires: 23 June 2027                                          B. Patton
+Expires: 24 June 2027                                          B. Patton
                                                                  UNH-IOL
-                                                        20 December 2026
+                                                        21 December 2026
 
 
             Recommendations for IPv6 Testing of Applications
@@ -55,7 +55,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 23 June 2027.
+   This Internet-Draft will expire on 24 June 2027.
 
 Copyright Notice
 
@@ -1747,11 +1747,11 @@ Appendix B.  Examples of RFC6724 Ignorant Behaviors
 Acknowledgments
 
    Thanks to Andrew Yourtchenko, Axel Schemberg, Barry Leiba, Brian E
-   Carpenter, Éric Vyncke, Holger Fuessler, Jeremy Duncan, Jordi Palet,
-   Ketan Talaulikar, Marc Blanchet, Michael Perscheid, Michael
-   Richardson, Michael Scharf, Mike Bishop, Nathan Sherrard, Sulabh
-   Soneji, and Tommy Jensen for the discussions, the input, and all
-   contribution.
+   Carpenter, Carsten Bormann, Éric Vyncke, Holger Fuessler, Jeremy
+   Duncan, Jordi Palet, Ketan Talaulikar, Marc Blanchet, Michael
+   Perscheid, Michael Richardson, Michael Scharf, Mike Bishop, Nathan
+   Sherrard, Sulabh Soneji, and Tommy Jensen for the discussions, the
+   input, and all contribution.
 
    Special thanks to Jen Linkova and Timothy Winters for advise on how
    to shape the document and finding the right set of authors as well as
